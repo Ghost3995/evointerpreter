@@ -1,0 +1,3069 @@
+{
+ "_note": "v3.40 machine translation (Hy-MT3-1.8B + glossary) with hand fixes; keys = Traditional Chinese UI text",
+ "strings": {
+  " 秒": " s",
+  " 緒": " fios",
+  "AI 離線翻譯這句沒有翻出來，下一句會繼續翻譯": "A Tradução offline por IA não conseguiu traduzir esta frase; a próxima será traduzida como de costume.",
+  "%（拖曳或滾動滾輪以每 1% 調整；此模式數值將自動記憶）": "% (caixa de seleção ou rolagem para alterar em 1%; memorizado para este modo)",
+  "1. GPU / 音訊": "1. GPU / Áudio",
+  "1. 發生了什麼事（或想要什麼功能）": "1. O que aconteceu (ou o recurso que você quer)",
+  "2. 你原本預期應該怎樣": "2. O que você esperava em vez disso",
+  "2. 語音偵測": "2. Detecção de voz",
+  "3. Whisper 模型": "3. Modelo Whisper",
+  "3. 怎麼做會出現（重現步驟）": "3. Como fazer isso acontecer (etapas para reproduzir)",
+  "4. 發生時間（大約幾點幾分，方便對照 log）": "4. Quando isso aconteceu (tempo aproximado, para coincidir com os registros)",
+  "4. 翻譯引擎": "4. Mecanismo de tradução",
+  "API Base URL：": "URL base da API:",
+  "API Key（本機/免設定免填）：": "Chave API (não necessária para modelos locais):",
+  "CPU 執行緒上限：": "Limite de threads da CPU:",
+  "Ctrl+Alt+G　快速加入專有名詞（先複製詞彙再按，或直接點選最新字幕）": "Ctrl+Alt+G – Adicionar rapidamente um termo do glossário (copiar uma palavra primeiro ou escolher entre as legendas mais recentes)",
+  "Ctrl+Alt+T　切換滑鼠穿透": "Ctrl+Alt+T　Alternar Clique através do mouse",
+  "Ctrl+Alt+X　強制中斷目前辨識與翻譯": "Ctrl+Alt+X – Parar forçadamente o reconhecimento e a tradução atual",
+  "Ctrl+Alt+Z　快速隱藏／顯示字幕視窗": "Ctrl+Alt+Z　Esconder rapidamente/mostrar a janela de legendas",
+  "Google Gemini (OpenAI相容)": "Google Gemini (compatível com OpenAI)",
+  "Google 翻譯 (GTX)": "Google Tradutor (GTX)",
+  "Google 翻譯 (免 Key・GTX 高速節點)": "Google Tradutor (sem chave, ponto de entrega GTX rápido)",
+  "Google 翻譯備援節點 (Clients5 免 Key)": "Ponto de entrega de backup do Google Tradutor (Clientes5, sem chave)",
+  "LLM 回應逾時：": "Tempo de espera da resposta do LLM:",
+  "LLM 或 OpenAI 相容端點網址（例如 LM Studio 預設 http://127.0.0.1:1234/v1）。": "URL de endpoint compatível com LLM ou OpenAI (por exemplo, a configuração padrão do LM Studio: http://127.0.0.1:1234/v1).",
+  "LM Studio 本機模型（免費離線）": "Modelo local do LM Studio (gratuito, offline)",
+  "MyMemory 回傳空結果": "MyMemory retornou um resultado vazio",
+  "MyMemory 線上翻譯 (免費公開 API)": "Tradução online MyMemory (API pública gratuita)",
+  "Ollama 本機模型（免費離線）": "Modelo local Ollama (gratuito, offline)",
+  "譯活 — 診斷與 Log 解析": "EvoInterpreter — Diagnóstico e análise de registros",
+  "譯活 — 雙語逐字稿紀錄": "EvoInterpreter — transcriação bilíngue",
+  "譯活 EvoInterpreter": "EvoInterpreter",
+  "譯活 EvoInterpreter v3.2.0": "EvoInterpreter v3.2.0",
+  "譯活設定": "Configurações do EvoInterpreter",
+  "Teams 專屬音訊 (ms-teams.exe 隔離側錄)": "Áudio exclusivo para Teams (captura isolada de ms-teams.exe)",
+  "Teams 行程已重啟，重新連接音訊…": "O processo do Teams foi reiniciado, reconectando áudio…",
+  "Teams專屬": "Somente Teams",
+  "base 模型 CPU 辨識、拉長原文更新週期、關閉聲紋與畫面 OCR，優先保持流暢與低記憶體。": "modelo básico em CPU, atualização de texto original mais longa, impressões vocais e OCR na tela desativados — prioriza fluidez e baixo uso de memória.",
+  "large-v3-turbo 以 GPU 完整半精度辨識、最短原文更新週期並即時翻譯未定稿句子。": "large-v3-turbo em GPU com precisão parcial completa, atualização mais rápida do original-text, e tradução ao vivo de frases incompletas.",
+  "large-v3-turbo 以 GPU 混合精度辨識，開啟全部講者辨識功能。": "large-v3-turbo no GPU em precisão mista, com todas as funções de reconhecimento de locutor ativadas.",
+  "base 模型 CPU 辨識，保留聲紋分人，關閉畫面 OCR；一般文書筆電的平衡選擇。": "Modelo básico em CPU, mantém separação do locutor por impressão vocal, OCR na tela desligado — uma escolha equilibrada para laptops cotidianos.",
+  "|  字級": "|  Fonte",
+  "• LM Studio / Ollama：強制使用本機 LLM 翻譯（斷網可用）。": "• LM Studio / Ollama: sempre use um LLM local (funciona off-line).",
+  "• OpenAI / Gemini 等：使用外部付費 API。": "• OpenAI / Gemini etc.: use uma API externa paga.",
+  "• Teams專屬：只收 Microsoft Teams 的聲音；會議中有人講話時，同一個喇叭上其他程式的聲音也會一起收進來。": "• Somente Teams: captura o áudio do Microsoft Teams; enquanto alguém fala na reunião, o som de outros programas no mesmo alto-falante também é capturado.",
+  "• float16：保留原始半精度權重，占用記憶體較大。": "• float16: mantém os pesos originalmente de precisão semi: usa mais memória.",
+  "• int8_float16：可減少約 1GB~1.7GB 記憶體佔用並加快推論速度（推薦）。": "• int8_float16: economiza cerca de 1–1,7 GB de memória e acelera a inferência (recomendado).",
+  "• medium/large-v3-turbo：多語精度最高但佔較多記憶體與顯存。": "• medium/large-v3-turbo: melhor precisão multilingue, mas requer mais RAM e VRAM.",
+  "• tiny/base/small：載入快、省記憶體（推薦 small）。": "• tiny/base/small: carrega rapidamente, consome pouca memória (recomenda-se o pequeno).",
+  "• 僅調整視窗大小時縮放：只有在拖拉視窗大小或溢出保護時才變動字級。": "• Redimensionar apenas: o tamanho da fonte muda somente quando você redimensiona a janela ou quando o texto transborda.",
+  "• 免費線上翻譯 / 指定線上服務：不需開 LM Studio 或 API Key 直接線上翻譯。": "• Online grátis / serviço online específico: traduzir online sem o LM Studio ou uma chave de API.",
+  "• 入門：內顯、記憶體 8GB 以下": "• Entrada: gráficos integrados, 8 GB de RAM ou menos",
+  "• 即時緊貼視窗：每句定稿即緊密塞滿畫面。": "• Ajuste em tempo real: cada frase terminada preenche imediatamente a janela.",
+  "• 句子到達長度上限時，會切在最近最安靜的位置，不會切在字中間，剩下的內容接到下一句。": "• No limite de extensão, a sentença é cortada no ponto mais silencioso recente, em vez de no meio da palavra; o restante continua na frase seguinte.",
+  "• 句子超過「目標句長」後，只要出現較短的停頓（換氣、短句間隙）就先送出翻譯。": "• Quando uma frase ultrapassa o \"comprimento-alvo\", qualquer pausa mais curta (uma respiração ou um intervalo entre frases) a envia para tradução.",
+  "• 建議優先下載「英文 → 繁體中文 (67.5 MB)」；日／韓／德／法等語言可搭配「英→繁中」自動轉譯成繁體中文。": "• Faça o download primeiro de \"Inglês → Chinês tradicional (67,5 MB)\"; japonês/koreanês/alemão/francês etc. são direcionados automaticamente por meio de \"EN→chinês tradicional\".",
+  "• 指定 LM Studio／Ollama：逾時只退回離線翻譯包（不會把內容送到線上服務）。": "• Selecionado por LM Studio/Ollama: apenas ao atingir o tempo limite, recorre ao pacote offline (o texto nunca é enviado online).",
+  "• 數值越低反應越快但容易切碎長句。": "• Valores mais baixos respondem mais rapidamente, mas dividem frases longas com mais facilidade.",
+  "• 數值越高句子越完整但出字稍慢（建議 700~900 ms）。": "• Valores maiores mantêm as frases completas, mas as legendas aparecem um pouco mais tarde (recomenda-se 700–900 ms).",
+  "• 旗艦：NVIDIA 顯卡 12GB 以上": "• Principais: GPU NVIDIA com 12 GB ou mais",
+  "• 智慧自動：逾時後 60 秒內改用免費線上翻譯，再不行用離線翻譯包，翻譯不會停住。": "• Automático inteligente: após um tempo limite, utiliza tradução Online grátis por 60 s (depois pacotes offline), para que a tradução nunca fique parada.",
+  "• 本機 Whisper：免聯網費用且保障隱私。": "• Sussurro Local: sem custos online, mantém o seu áudio privado.",
+  "• 標準：內顯、記憶體 16GB": "• Padrão: gráficos integrados, 16 GB de RAM",
+  "• 模型很大或電腦較慢時可調高（建議 8～20 秒）。": "• Elevar para modelos grandes ou PCs mais lentos (recomenda-se 8–20 s).",
+  "• 目標句長越短，字幕出得越快但句子越零碎（建議 4～6 秒）。": "• Um alvo mais curto oferece legendas mais rápidas, mas frases mais fragmentadas (recomenda-se 4–6 s).",
+  "• 穩定防抖動（推薦）：只在確實溢出或長時間留白時平滑微調，講話停頓預覽期間保持固定大小。": "• Estável, sem jitter (recomendado): ajusta-se suavemente apenas em sobrecarga real ou espaços longos vazios; permanece fixo durante a pré-visualização em pausas.",
+  "• 系統音訊：擷取目前喇叭/耳機播放的聲音（最穩定，涵蓋 Teams/瀏覽器）。": "• Áudio do sistema: captura o que está sendo reproduzido nos seus locutores/fones de ouvido (mais confiável; cobre o Teams e navegadores).",
+  "• 進階：NVIDIA 顯卡 4GB 以上": "• Avançado: Placa de vídeo NVIDIA com 4 GB ou mais",
+  "• 雲端 STT API：改由雲端端點進行辨識，幾乎不佔本機記憶體。": "• API de reconhecimento Cloud STT: o reconhecimento é executado em um endpoint na nuvem; quase nenhuma memória local é utilizada.",
+  "• 麥克風：擷取自己麥克風的講話內容。": "• Micrófono: capta o seu próprio microfone.",
+  "↺ 恢復全域預設": "↺ Restaurar padrões globais padrão",
+  "⌨ 全域快捷鍵": "⌨ atalhos globais",
+  "⏱ 停頓靈敏度 (預設)": "⏱ Sensibilidade de pausa (padrão)",
+  "📚 線上查字典 (預設)": "📚 Dicionário online (padrão)",
+  "兩個功能在系統匣選單一直都有，也可以到「快捷鍵」設定組合鍵；工具列按鈕在「外觀與工具列」兩種模式各自勾選。": "Ambos estão sempre no menu da bandeja, e você pode definir combinações de teclas em Atalhos de teclado; os botões da barra de ferramentas estão marcados separadamente para cada modo na Apresentação e barra de ferramentas.",
+  "在主視窗工具列顯示「📋」按鈕：把最新一句的譯文放進剪貼簿，到 Teams 聊天貼上再送出（本 App 不會自己貼上或送出）。": "Exibir o botão 📋 na barra de ferramentas principal: coloca a tradução mais recente no portfólio para que você possa copiá-la para a conversa do Teams e enviá-la (este aplicativo nunca copia ou envia por conta própria).",
+  "在主視窗工具列顯示「📺」按鈕：開關只有譯文的字幕分享視窗（Live Subtitles），在 Teams 分享這個視窗對方就看得到。": "Exibir o botão 📺 na barra de ferramentas principal: abre ou fecha a janela de compartilhamento apenas de tradução (legendas ao vivo); compartilhe essa janela no Teams e o outro lado poderá vê-la.",
+  "在主視窗工具列顯示「🔒」按鈕：按一下解鎖後，工具列每個框框都能拖曳換位置，滑到框框右上角按 × 可以移除；再按一下鎖定並記住。": "Exibir o botão 🔒 na barra de ferramentas principal: clique para desbloquear, depois arraste qualquer caixa da barra de ferramentas para um novo local, ou passe o cursor sobre uma caixa e clique no × na sua extremidade superior direita para removê-la; clique novamente para travar e memorizar o layout.",
+  "工具列已鎖定。按一下解鎖，就能拖曳排列、拿掉不用的框框": "A barra de ferramentas está bloqueada. Clique para desbloqueá-la, depois arraste caixas para reorganizá-las ou remova as que você não usa.",
+  "於電影字幕工具列顯示「📋」按鈕：把最新一句的譯文放進剪貼簿，到 Teams 聊天貼上再送出（本 App 不會自己貼上或送出）。": "Exibir o botão 📋 na barra de ferramentas do cinema: coloca a tradução mais recente na área de transferência para que você possa copiá-la para a conversa do Teams e enviá-la (este aplicativo nunca copia ou envia por conta própria).",
+  "於電影字幕工具列顯示「📺」按鈕：開關只有譯文的字幕分享視窗（Live Subtitles），在 Teams 分享這個視窗對方就看得到。": "Exibir o botão 📺 na barra de ferramentas do cinema: abre ou fecha a janela de compartilhamento apenas para tradução (legendas ao vivo); compartilhe essa janela no Teams e o outro lado a verá.",
+  "於電影字幕工具列顯示「🔒」按鈕：按一下解鎖後，工具列每個框框都能拖曳換位置，滑到框框右上角按 × 可以移除；再按一下鎖定並記住。": "Exibir o botão 🔒 na barra de ferramentas do cinema: clique para desbloquear, depois arraste qualquer caixa da barra de ferramentas para um novo local, ou passe o cursor sobre uma caixa e clique no × no canto superior direito dela para removê-la; clique novamente para travar e memorizar o layout.",
+  "📋 複製給對方": "📋 Cópia para o outro lado",
+  "📺 字幕分享視窗": "📺 Janela de compartilhamento de legendas",
+  "🔒 工具列排列鎖": "🔒 Bloqueio do layout da barra de ferramentas",
+  "🔓 排列中": "🔓 Organizando",
+  "⏳ 切換中…": "⏳ Alternando…",
+  "⏳ 模型準備中 (0%)": "⏳ Preparando modelos (0%)",
+  "⏳ 準備中": "⏳ Preparando",
+  "⏳ 準備中 100%": "⏳ Preparando 100%",
+  "⏳ 背景正在初始化翻譯元件，完成後即可點擊「▶ 開始翻譯」": "⏳ Iniciando componentes de tradução em segundo plano — clique em \"▶ Iniciar\" quando terminar",
+  "⏸ 暫停": "⏸ Pausar",
+  "▶ 開始翻譯": "▶ Iniciar",
+  "☕ 支持開發・回報問題": "☕ Desenvolvimento de suporte · Relatar problemas",
+  "☕ 支持開發（贊助）": "☕ Desenvolvimento de suporte (patrocinador)",
+  "⚠ 尚未下載對應離線語言包，請點工具列「📦 離線包」下載": "⚠ O pacote offline correspondente não foi baixado — clique em \"📦 Pacotes offline\" na barra de ferramentas",
+  "⚠ 尚未用 🎯 準心鎖定目標視窗，暫以系統音訊替代擷取": "⚠ Nenhuma janela alvo travada com 🎯 ainda — capturando áudio do sistema em vez disso",
+  "⚠ 目前選擇離線翻譯但尚未下載對應語言包，請點工具列「📦 離線包」下載": "⚠ Tradução offline está selecionada, mas seu pacote de idioma não foi baixado — clique em \"📦 Pacotes offline\" na barra de ferramentas",
+  "⚠ 雲端語音辨識需要 API Key：請到 ⚙ 設定填入，或改用「本機 Whisper」": "⚠ O reconhecimento de fala em nuvem precisa de uma chave de API: insira-a nas ⚙ Configurações, ou mude para \"Local Whisper\"",
+  "⛔ 中斷": "⛔ Parar",
+  "⛶ 展開": "⛶ Expandir",
+  "✅ 已複製診斷資訊": "✅ Diagnósticos copiados",
+  "✅ 所有模型與音訊已就緒！請點擊「▶ 開始翻譯」": "✅ Todos os modelos e áudio prontos! Clique em \"▶ Iniciar\"",
+  "✅ 背景模型與音訊已就緒！現在可點擊「▶ 開始翻譯」": "✅ Modelos e áudio prontos! Você pode clicar em \"▶ Iniciar\" agora",
+  "✅ 語音模型切換完成！": "✅ Modelo de fala trocado!",
+  "➕ 加入專有名詞": "➕ Adicionar termo do glossário",
+  "「": "“",
+  "」": "”",
+  "」翻譯中…": "” traduzindo…",
+  "」｜可隨時切換右下「🎬 電影模式」或更換皮膚配色。": "” | Mude para \"🎬 Modo cinema\" na parte inferior direita ou altere o tema a qualquer momento.",
+  "」｜目的語言：「": "” | idioma de destino: “",
+  "一句話說明，例如：電影模式翻譯停止": "Uma linha, por exemplo, tradução para Modo cinema",
+  "下次啟動若仍是「鎖定指定視窗」模式，會自動找回同一程式中標題最相近的視窗並重新鎖定；": "No próximo lançamento, se ainda estiver no modo \"Travar na janela\", o aplicativo encontra a janela do mesmo programa cujo título corresponda melhor e trava-a novamente;",
+  "下載": "Baixar",
+  "中文 (中文/國語)": "Chinês (Mandarim)",
+  "中文 ZH": "Chinês ZH",
+  "中翻英開會／雙向對話": "Reuniões / conversação bidirecional",
+  "主字幕區同時保留顯示的最新句數（1～8 句）。調整後配合「自適字體」會自動匹配合適字級。": "Quantas das últimas frases o área de legendas principal mantém (1–8). Com \"Ajuste automático de fonte\", o tamanho ajusta-se automaticamente.",
+  "主視窗原文（外語）：": "Texto original da janela principal (estrangeiro):",
+  "主視窗工具列顯示項目（勾選即列於上方工具列；開始／設定／視窗按鈕固定顯示）": "Itens da barra de ferramentas da janela principal (itens marcados aparecem na barra de ferramentas; botões Iniciar / Configurações / janela sempre são exibidos)",
+  "主視窗工具列／按鈕：": "Barra de ferramentas da janela principal / botões:",
+  "主視窗底部狀態列：": "Barra de estado da janela principal:",
+  "主視窗目標語言譯文：": "Texto traduzido na janela principal:",
+  "互換來源與目標語言（例如 英文 → 繁中 變成 中文 → 英文）": "Trocar idiomas de origem e idioma de destino (por exemplo, Inglês → chinês trad. torna-se chinês trad. → Inglês)",
+  "人聲切換靈敏度：": "Sensibilidade à mudança de locutor:",
+  "以 🎯 準心鎖定某個程式視窗後，會記住該程式（exe）與視窗標題（例如影片或頻道名稱）。": "Após travar uma janela de programa com 🎯, o programa (exe) e o título da janela (por exemplo, nome de vídeo ou canal) são memorizados.",
+  "使用本機 3D-Speaker CAM++ 神經網路聲紋模型即時分辨不同人的聲音，為每位發言者建立專屬標籤與色彩。": "Utiliza o modelo neural impressão vocal 3D-Speaker CAM++ local para distinguir vozes ao vivo, atribuindo a cada locutor sua própria etiqueta e cor.",
+  "來源與目標語言選單": "Mensagens idioma de origem e idioma de destino",
+  "來源說話語言：": "idioma de origem falado:",
+  "例如：EVT、PCB、人名、產品代號": "e.g. EVT, PCB, nome, código de produto",
+  "依電腦等級一次套用建議設定（辨識模型、GPU/CPU、原文更新週期、停頓、聲紋與 OCR、字體自適應模式），": "Aplica as configurações recomendadas para o seu nível de PC em um único passo (modelo de fala, GPU/CPU, atualização do texto original, pausa, impressão vocal e OCR, modo ajuste automático de fonte),",
+  "俄文": "Russo",
+  "俄文 (Русский)": "Russo (Русский)",
+  "俄文 RU": "Russo RU",
+  "俄文 → 英文": "Russo → Inglês",
+  "保守（低：單人說長句不易誤切）": "Conservador (baixo: frases longas de locutor único raramente são divididas)",
+  "保留原文": "Mantenha o original",
+  "個別微調（獨立設定工具列、原文、譯文、狀態列與選單字體）": "Individual (defina barra de ferramentas, original, tradução, barra de estado e fontes do menu separadamente)",
+  "個離線包 ｜ 總計佔用磁碟：": "pacotes offline | Uso total de disco:",
+  "停頓": "Pausa",
+  "停頓斷句靈敏度：": "Sensibilidade de detecção de pausa:",
+  "停頓靈敏度：說話停頓超過": "Sensibilidade de pausa: quando a pausa da fala é maior que",
+  "偵測到對話聲音時會立即顯示原文與譯文（": "O texto original e traduzido aparece assim que a fala é detectada (",
+  "偵測到說話停頓幾毫秒後就將該句送出翻譯：": "Quantos milissegundos de silêncio antes da frase ser enviada para tradução:",
+  "偵測模型": "Detectar modelos",
+  "偵測語言配對徽章": "Badge de par de idiomas detectado",
+  "僅在「Teams專屬」模式生效，指定要側錄的執行檔名稱（預設 ms-teams.exe）。": "Só utilizado no modo \"Apenas Teams\": o executável para captura (padrão ms-teams.exe).",
+  "僅於選用「雲端 STT」時使用的模型名稱（如 whisper-large-v3-turbo）。": "Nome do modelo usado apenas com \"Cloud STT\" (por exemplo, whisper-large-v3-turbo).",
+  "僅於選用「雲端 STT」時生效，填入與 OpenAI Audio Transcriptions 相容的端點網址。": "Utilizado apenas com \"Cloud STT\": um endpoint compatível com Transcrições de Áudio da OpenAI.",
+  "僅於選用「雲端 STT」時需要的驗證金鑰，儲存在本機設定檔中。": "A chave de autenticação é necessária apenas com \"Cloud STT\"; armazenada no arquivo de configurações locais.",
+  "僅調整視窗大小時縮放（字幕完全不跳動・僅防溢出）": "Apenas redimensionar (legendas nunca saltam, apenas proteção de sobreposição)",
+  "儲存目前所有修改並關閉設定視窗。": "Salve todas as alterações e feche a janela de configurações.",
+  "免設定線上翻譯服務：": "Serviço de tradução on-line sem configuração:",
+  "免費線上": "Online grátis",
+  "免費線上翻譯服務選單": "Menu do serviço de tradução Online grátis",
+  "免費線上翻譯（不開本機模型，依下方線上服務選擇）": "Tradução Online grátis (sem modelo local; utiliza o serviço Online abaixo)",
+  "入門（內顯・記憶體 8GB 以下）": "Entrada (gráficos integrados, 8 GB de RAM ou menos)",
+  "全域字體縮放倍率：": "Escala de fonte global:",
+  "全域統一縮放（一鍵等比放大縮小主視窗與設定選單）": "Escala global (redimensionar a janela principal e o texto de configurações proporcionalmente)",
+  "其他": "Outros",
+  "分辨不同說話人聲並各自標記姓名／顏色": "Diferencie vozes diferentes e rotule cada uma com um nome/cor",
+  "切換 Stitch 設計皮膚": "Trocar o tema Stitch",
+  "切換成「電影模式」：隱藏上方工具列，可縮小至最小 340×64 並拖曳至任何螢幕影片或聊天畫面上": "Mudar para \"Modo cinema\": oculta a barra de ferramentas superior, encolhe para 340×64 e pode ser arrastada sobre qualquer janela de vídeo ou conversa.",
+  "切換是否在電影字幕中顯示講者／使用者名稱（預設關閉並自動記憶）": "Alternar locutor / nomes de usuário nas legendas do cinema (desligado por padrão, memorizado)",
+  "切換音訊來源": "Trocar fonte de áudio",
+  "刪除目前表格中所選取的那一列詞彙。": "Exclua a linha selecionada da tabela.",
+  "前文脈絡句數：": "Frases de contexto:",
+  "功能建議": "Solicitação de recurso",
+  "加上講者名稱": "Incluir nomes de locutor",
+  "加入 (Enter)": "Adicionar (Enter)",
+  "加入專有名詞": "Adicionar termo do glossário",
+  "勾選後在主視窗上方顯示「線上自動 / Google GTX / Google Web / MyMemory」快速切換選單。": "Exiba um menu rápido \"Online auto / Google GTX / Google Web / MyMemory\" na parte superior da janela principal.",
+  "勾選時主字幕視窗永遠浮在所有視窗上方（部分系統螢幕排列／Snap 挑選清單會隱藏置頂視窗）；取消勾選即可當成一般視窗參與螢幕分割與前後切換，也可隨時從主視窗工具列一鍵切換。": "Quando marcado, a janela legendas sempre flutua acima de todas as janelas (alguns arranjos Snap ocultam as janelas na parte superior); desmarque para usá-la como uma janela normal para Snap e troca. Você também pode alternar isso na barra de ferramentas principal.",
+  "勾選時每張字幕卡上方會顯示外語原文、下方顯示譯文；取消勾選只顯示目標譯文讓版面更精簡。": "Quando marcado, cada cartão de legendas exibe o texto original acima e a tradução abaixo; desmarque para exibir apenas a tradução, resultando em um layout mais limpo.",
+  "北歐霜白 (Nordic Frost)": "Geada nórdica",
+  "匯出 .ass…": "Exportar .ass…",
+  "匯出 .srt…": "Exportar .srt…",
+  "匯出失敗": "Exportação falhou",
+  "匯出完成": "Exportação concluída",
+  "印尼 ID": "Indonésio ID",
+  "印尼文": "Indonésio",
+  "印尼文 (Indonesia)": "Indonésio (Indonésia)",
+  "印尼文 → 英文": "Indonésio → Inglês",
+  "即時切換主視窗與所有設定選單的 Stitch 設計皮膚": "Troque o tema do design Stitch para a janela principal e todos os diálogos de configurações",
+  "即時切換擷取音源（切換後立即套用，不中斷翻譯）": "Alternar a fonte de áudio instantaneamente (aplica imediatamente, sem interromper a tradução)",
+  "即時原文更新週期：": "Atualização em tempo real do texto original:",
+  "即時緊貼視窗（每次句數變化立即填滿留白）": "Ajuste em tempo real (preenche espaços vazios sempre que a contagem de frases muda)",
+  "即時辨識中，停頓即翻譯 ⋯": "Reconhecendo ao vivo; traduz a cada pausa ⋯",
+  "即時音量計量條": "Medidor de volume ao vivo",
+  "原文": "Original",
+  "原文同語種": "Idem idioma do original",
+  "原文更新週期：說話途中每": "Atualização do texto original: enquanto alguém está falando, atualize o texto original ao vivo a cada",
+  "原文詞彙": "Termo",
+  "取消": "Cancelar",
+  "取消最上層鎖定": "Deixar de fixar no topo",
+  "句": "linhas",
+  "句數": "Linhas",
+  "句（將自動記憶）": "frases (lembradas)",
+  "另存回報包": "Salvar pacote de relatórios",
+  "只將專業詞彙表還原成出廠內建常用工程縮寫清單。": "Reinicie apenas o glossário para a lista integrada de abreviaturas comuns de engenharia.",
+  "只有原文": "Apenas original",
+  "只有譯文": "Apenas tradução",
+  "可點擊「▶ 開始翻譯」": "Clique em \"▶ Iniciar\"",
+  "右鍵點字幕　從該句點選詞彙加入專有名詞": "Clique com o botão direito em uma legendas　Selecione palavras dela para adicionar ao glossário",
+  "各區塊個別字體大小（px）": "Tamanhos de fonte por área (px)",
+  "同一視窗": "mesma janela",
+  "同時顯示原文與譯文對照": "Mostre original e tradução juntos",
+  "同程式的視窗": "janela do mesmo programa",
+  "啟動時自動鎖回上次 🎯 鎖定的程式與視窗（影片）": "No início do arranque, rebloqueie o programa e a janela (vídeo) que foram últimamente bloqueadas com 🎯",
+  "回報問題": "Relatar problema",
+  "回報問題 / 建議": "Relatar problema / sugestão",
+  "回報範本與診斷資訊已複製到剪貼簿，可直接貼給開發者。": "O modelo de relatório e os diagnósticos foram copiados para a área de transferência — cole-os no desenvolvedor.",
+  "圖片過大": "Imagem muito grande",
+  "在「個別微調」模式下單獨控制每個區域的文字像素大小。": "Controle o tamanho do pixel de cada área no modo \"Individual\".",
+  "在主視窗上方顯示 0%～100% 背景透明度滑桿（支援滾輪微調）。": "Exiba um controle deslizante de opacidade de fundo de 0%–100% na parte superior da janela principal (suporte para roda do mouse).",
+  "在主視窗上方顯示「智慧自動 / 離線翻譯 / 免費線上 / LM Studio / Ollama」快速切換選單，翻譯中可即時無縫切換。": "Exiba um menu rápido \"Automático inteligente / Offline / Online grátis / LM Studio / Ollama\" na parte superior da janela principal; faça a troca de forma suave enquanto traduz.",
+  "在主視窗上方顯示「系統音訊 / Teams專屬 / 鎖定視窗 / 麥克風」選單。": "Exiba um menu \"Áudio do sistema / Apenas Teams / Janela bloqueada / Microfone\" no topo da janela principal.",
+  "在主視窗上方顯示「🎨 皮膚」快速切換鈕，免開設定即可即時切換多種質感配色。": "Mostre um atalho \"🎨 Tema\" no topo da janela principal para alterar temas de cor sem abrir as configurações.",
+  "在主視窗上方顯示「🎬 電影模式」快速切換按鈕，隨時縮小成純電影字幕條。": "Exiba um comutador rápido de \"🎬 Modo cinema\" na parte superior da janela principal para encolher e passar para uma barra de legendas Modo cinema a qualquer momento.",
+  "在主視窗上方顯示「👥 語者」按鈕，檢視或綁定 Teams／聊天程式人名。": "Exiba um botão \"👥 Locutores\" na parte superior da janela principal para visualizar ou vincular nomes de aplicativos Teams / chat.",
+  "在主視窗上方顯示「📌 最上層：鎖定 / 關閉」快速切換按鈕。": "Mostre um atalho rápido \"📌 Sempre no topo: bloquear / desligar\" na parte superior da janela principal.",
+  "在主視窗上方顯示「📜 紀錄」按鈕。": "Exiba um botão \"📜 História\" na parte superior da janela principal.",
+  "在主視窗上方顯示「🔓 穿透 / 🔒 解鎖」按鈕。": "Exiba um botão \"🔓 Clique através / 🔒 Desbloqueie\" na parte superior da janela principal.",
+  "在主視窗上方顯示「🔠 自適字體」開關按鈕。": "Exiba um botão de alternância \"🔠 Tipo de fonte ajuste automático\" na parte superior da janela principal.",
+  "在主視窗上方顯示來源與目標翻譯語言下拉選單。": "Exiba os menus idioma de origem e idioma de destino na parte superior da janela principal.",
+  "在主視窗上方顯示待命、背景初始化或監聽狀態文字。": "Exibir texto de estado de inatividade, inicialização de fundo ou escuta no topo da janela principal.",
+  "在主視窗上方顯示目前的語言配對標籤（如 AUTO → 繁中）。": "Exiba o emblema de par de idiomas atual no topo da janela principal (por exemplo, AUTO → chinês trad.).",
+  "在主視窗上方顯示離線語言包快捷鈕，隨時檢視容量、下載進度或管理語言包。": "Exiba um atalho do pacote de idioma offline na parte superior da janela principal para verificar o tamanho, o progresso de download ou gerenciar pacotes.",
+  "在主視窗上方顯示音訊輸入音量動態條。": "Exiba o medidor de volume de entrada de áudio na parte superior da janela principal.",
+  "在主視窗上方顯示類似 Process Explorer 的拖曳準心鈕，拖放到任一螢幕視窗即可鎖定聲音與講者來源。": "Exiba um traço no estilo do Process Explorer no topo da janela principal; coloque-o em qualquer janela para fixar sua fonte de áudio e locutor.",
+  "在字幕卡片上方顯示說話者人名徽章（如 Alice Chen 或 語者 1）；點擊徽章可直接改名或套用 Teams 名單。": "Exiba um distintivo com nome de locutor acima de cada cartão legendas (por exemplo, Alice Chen ou Locutor 1); clique nele para renomear ou aplicar um nome do Teams.",
+  "在每句字幕上方顯示說話者人名與顏色標記（點擊可快速改名）": "Exiba o nome e a cor do locutor acima de cada legendas (clique para renomear)",
+  "在詞彙表最下方新增一筆空白詞彙規則。": "Adicione uma regra vazia do glossário na parte inferior da tabela.",
+  "在電影模式保留顯示最新": "No Modo cinema, mantenha o mais recente",
+  "均衡（中：準確區分且迅速反應・推薦）": "Equilibrado (média: preciso e responsivo · recomendado)",
+  "外觀、工具列與視窗": "Aparência, barra de ferramentas e janela",
+  "套用": "Aplicar",
+  "套用名稱": "Aplicar nome",
+  "字幕匯出：": "Exportação de legendas:",
+  "字幕字型（原文與譯文；一般與電影模式共用）": "Fonte de legendas (original e tradução; compartilhada pelo Modo normal e Modo cinema)",
+  "字幕字體依視窗大小與保留句數自動縮放塞滿視窗（推薦）": "Escala a fonte das legendas para preencher a janela com base no seu tamanho e frases mantidas (recomendado)",
+  "字幕自適應放大：": "Ajuste automático de legendas:",
+  "字級": "Tamanho",
+  "字體自適應更新頻率：": "Frequência de atualização do ajuste automático da fonte:",
+  "字體調整模式：": "Modo de tamanho de fonte:",
+  "完整半精度 float16（占用較多記憶體，最高精度）": "Precisão integral completa float16 (maior memória, maior precisão)",
+  "容量大小": "Tamanho",
+  "將所有分頁設定（含音訊、模型、語言、線上服務、字體外觀與詞彙表）一次還原為出廠預設值。": "Reiniciar todas as abas (áudio, modelos, idiomas, serviços online, fontes e aparência, glossário) de uma só vez para os valores padrão de fábrica.",
+  "將會議常見英文縮寫或專有名詞加入此表，可大幅提升 Whisper 辨識準確度並讓翻譯結果統一。": "Adicione aqui abreviações comuns de reuniões ou nomes próprios para melhorar muito a precisão do Whisper e manter as traduções consistentes.",
+  "將逐字稿轉為 ASS 字幕（保留雙語大小字樣式與字幕字型）": "Converter a transcrição para legendas em formato ASS (mantém os estilos de tamanho bilíngues e a fonte das legendas)",
+  "將逐字稿轉為 SRT 字幕（通用：PotPlayer、VLC、YouTube、剪輯軟體）": "Converter a transcrição para legendas SRT (universal: PotPlayer, VLC, YouTube, editores de vídeo)",
+  "專有名詞：": "Termo:",
+  "專業詞彙表": "Glossário",
+  "專為「🎬 電影模式」設定獨立的透明度、句數、講者顯示及電影工具列可見按鈕；任何調整會自動記憶。": "Opacidade separada, contagem de frases, exibição do locutor e botões da barra de ferramentas para \"🎬 Modo cinema\"; todas as alterações são memorizadas.",
+  "展開還原完整介面": "Voltar à interface completa",
+  "展開還原完整控制介面（保留各自視窗尺寸與位置）": "Expanda para a interface de controle completo (cada modo mantém seu próprio tamanho e posição)",
+  "左欄輸入原文關鍵字（如 EVT、PCB），右欄輸入希望保留或翻譯成的詞彙；雙擊表格即可編輯。": "Insira a palavra-chave de origem na coluna da esquerda (por exemplo, EVT, PCB) e o termo preferido na direita; clique duas vezes para editar.",
+  "已偵測": "Detetado",
+  "已儲存回報包": "Conjunto de relatórios salvo",
+  "已取消下載": "Baixar cancelado",
+  "已安裝": "Instalado",
+  "已暫停（切換來源或按「▶ 開始翻譯」可立即繼續）": "Pausado (altere a fonte ou pressione \"▶ Iniciar\" para retomar)",
+  "已解除鎖定視窗（自動追蹤最上層與實際發聲程式）": "Janela desbloqueada (agora segue a janela mais superior que está realmente reproduzindo som)",
+  "常用必備（最精巧快速）": "Essenciais (menores e mais rápidos)",
+  "底": "BG",
+  "建議譯法 / 保留規則": "Regra de tradução preferida / manter",
+  "強制 CPU (int8)": "Força CPU (int8)",
+  "強制 GPU (CUDA)": "Força GPU (CUDA)",
+  "強制立即中斷目前所有辨識與翻譯 (全域快捷鍵 Ctrl+Alt+X)": "Imediatamente interrompa por força todo o reconhecimento e tradução (atalho global Ctrl+Alt+X)",
+  "影院": "Cinema",
+  "德文": "Alemão",
+  "德文 (Deutsch)": "Alemão (Deutsch)",
+  "德文 DE": "Alemão DE",
+  "德文 → 英文": "Alemão → Inglês",
+  "快速切換免設定線上翻譯服務": "Trocar rapidamente entre serviços de tradução online sem configuração",
+  "恢復顯示電影字幕工具列": "Mostrar de novo a barra do modo cinema",
+  "我 (麥克風)": "Eu (microfone)",
+  "手動指定後會自動關閉「🔠 自適」；原文字級自動依比例縮放。": "Definir manualmente desliga \"🔠 Ajuste automático\"; o texto original se escala proporcionalmente.",
+  "找不到可擷取的字幕視窗（視窗可能已隱藏）。": "Na janela de legendas para capturar (pode estar oculta).",
+  "找不到可用的 WASAPI 音訊裝置。": "Nenhum dispositivo de áudio WASAPI utilizável foi encontrado.",
+  "找不到可用的翻譯模型，請確認模型名稱或切換至「智慧自動」模式。": "Nenhuma modelo de tradução utilizável encontrado. Verifique o nome do modelo ou mude para o modo Automático inteligente.",
+  "把診斷摘要複製到剪貼簿，方便貼到 Email 或訊息中回報。": "Copie o resumo de diagnóstico para a área de transferência, para poder colá-lo em um e-mail ou mensagem.",
+  "抓取聊天程式人名：": "Capturar nomes de aplicativos de chat:",
+  "拖曳準心到任一螢幕視窗放開（如 Chrome / YouTube / Teams）即可鎖定該視窗聲音與辨識講者": "Arraste o alvo para qualquer janela e solte (por exemplo, Chrome / YouTube / Teams) para bloquear seu áudio e identificar locutores.",
+  "指定「麥克風」模式下使用的收音裝置；預設為跟隨系統預設麥克風。": "Dispositivo de gravação para modo \"Microfone\"; acompanha o microfone padrão do sistema por padrão.",
+  "指定姓名（輸入或選 Teams 名單）": "Atribua um nome (digite ou escolha da lista do Teams)",
+  "指定系統音訊擷取的播放裝置。建議選擇「自動追蹤」，插拔耳機時會自動跟隨。": "Dispositivo de reprodução para capturar áudio do sistema. Recomenda-se \"seguir automaticamente\", para que ele siga quando você conecta fones de ouvido.",
+  "指定線上：Google 翻譯 (Clients5 免 Key)": "Específico online: Google Tradutor (Clients5, sem chave)",
+  "指定線上：Google 翻譯 (GTX 免 Key)": "Específico online: Google Tradutor (GTX, sem tecla)",
+  "指定線上：MyMemory 免費公開翻譯": "Específico online: tradução pública gratuita do MyMemory",
+  "指定說話者姓名": "Atribuir nome de locutor",
+  "按下關閉 (✕) 按鈕時：": "Quando o botão fechar (✕) é pressionado:",
+  "控制 GPU 權重量化精度：": "Precisão da quantização de peso da GPU:",
+  "控制電影模式上方控制條是否常駐顯示（預設開啟）。": "Se a barra de controle acima das legendas do cinema sempre aparece (por padrão).",
+  "描述：": "Descrição:",
+  "提供前幾句對話給 LLM 參考，讓代名詞與上下文語氣翻譯更準確（線上免費服務不使用此項）。": "Fornece ao LLM as frases anteriores para que pronomes e tom sejam traduzidos com mais precisão (não são utilizados pelos serviços Online grátis).",
+  "提供由 Google Stitch 設計系統打造的 5 套高品質演播廳與劇院配色皮膚；切換選單即可即時預覽並套用到主視窗與所有選單。": "5 temas de cor de estúdio e teatro de alta qualidade, criados com o sistema de design Google Stitch; escolha um para pré-visualizar e aplicar à janela principal e a todos os diálogos instantaneamente.",
+  "換人即停頓翻譯：": "Traduzir com alteração do locutor:",
+  "換人講話視同停頓並立即翻譯（不必等靜音）": "Trate uma mudança de locutor como uma pausa e traduza imediatamente (não é necessário esperar pelo silêncio)",
+  "搭配「英→繁中」即印翻繁中": "Combine com \"EN→chinês trad.\" para indonésio → chinês trad.",
+  "搭配「英→繁中」即可日翻繁中": "Combine com \"EN→chinês trad.\" para japonês → chinês trad.",
+  "搭配「英→繁中」即可韓翻繁中": "Combine com \"EN→chinês trad.\" para coreano → chinês trad.",
+  "搭配「英→繁中」即德翻繁中": "Combine com \"EN→chinês trad.\" para alemão → chinês trad.",
+  "搭配「英→繁中」即法翻繁中": "Combine com \"EN→chinês trad.\" para francês → chinês trad.",
+  "搭配「英→繁中」即泰翻繁中": "Combine com \"EN→chinês trad.\" para tailandês → chinês trad.",
+  "搭配「英→繁中」即西翻繁中": "Combine com \"EN→chinês trad.\" para espanhol → chinês trad.",
+  "搭配「英→繁中」即越翻繁中": "Combine com \"EN→chinês trad.\" para vietnamita → chinês trad.",
+  "操作": "Ação",
+  "擷取畫面": "Capturar",
+  "放棄尚未按套用／確定的選項變更並關閉（視窗大小位置仍會記住）。": "Descartar alterações ainda não aplicadas/confirmadas e fechar (tamanho da janela e posição ainda são memorizados).",
+  "數值越小越即時，但 CPU／GPU 負擔越高（入門電腦建議 1.2 秒以上）。": "Menor é mais em tempo real, mas custa mais CPU/GPU (recomenda-se 1,2 s ou mais em PCs de nível básico).",
+  "數值越小越靈敏（更快出字幕，但長句較易被切斷）；滾輪或 −/+ 每次 0.05 秒。": "Menor é mais responsivo (legendas aparecem mais cedo, mas frases longas se dividem com mais facilidade); mudanças de roda ou −/+ alteram 0,05 s por passo.",
+  "於電影字幕工具列顯示 0%～100% 透視 Bar（出廠預設 5%）。": "Exibir uma barra de opacidade de 0%–100% na barra de ferramentas do cinema (padrão de fábrica: 5%).",
+  "於電影字幕工具列顯示「1句 / 2句 / 3句」快速切換控制。": "Exiba um comutador rápido \"1 / 2 / 3 linhas\" na barra de ferramentas do cinema.",
+  "於電影字幕工具列顯示「停頓」秒數調整：停頓多久即斷句翻譯。": "Exibir o controle de segundos \"Pausar\" na barra de ferramentas do cinema: quanto tempo uma pausa termina uma frase para tradução.",
+  "於電影字幕工具列顯示「原文」秒數調整：說話途中多久刷新一次即時原文。": "Exibir o controle de segundos \"Original\" na barra de ferramentas do cinema: com que frequência o texto original ao vivo é atualizado durante a fala.",
+  "於電影字幕工具列顯示「語者名」開關，可隨時顯示或隱藏說話者名稱。": "Exiba um botão de alternância \"Nome do locutor\" na barra de ferramentas do cinema para exibir ou ocultar nomes de locutores a qualquer momento.",
+  "於電影字幕工具列顯示「📌 置頂」切換按鈕。": "Exiba um interruptor \"📌 Sempre no topo\" na barra de ferramentas do cinema.",
+  "於電影字幕工具列顯示「🔓 穿透」切換按鈕。": "Exiba um botão alternativo \"🔓 Clique através\" na barra de ferramentas do cinema.",
+  "於電影字幕工具列顯示介面皮膚切換按鈕。": "Exibir um alternador de temas na barra de ferramentas do cinema.",
+  "於電影字幕工具列顯示來源／目標語言下拉選單。": "Exibir menus de idioma de origem / idioma de destino na barra de ferramentas do cinema.",
+  "於電影字幕工具列顯示免費線上服務選單。": "Exiba o menu de serviços Online grátis na barra de ferramentas do cinema.",
+  "於電影字幕工具列顯示字幕字型下拉選單。": "Exibir um menu de tipos de legendas na barra de ferramentas do cinema.",
+  "於電影字幕工具列顯示字級輸入框（手動指定時自動關閉自適應）。": "Exibir uma caixa de tamanho da fonte na barra de ferramentas do cinema (defini-la manualmente desativa o ajuste automático).",
+  "於電影字幕工具列顯示待命／翻譯狀態文字。": "Exibir texto de status de inatividade/transcrição na barra de ferramentas do cinema.",
+  "於電影字幕工具列顯示歷史逐字稿按鈕。": "Adicione um botão de histórico de transcrição à barra de ferramentas do cinema.",
+  "於電影字幕工具列顯示準心視窗鎖定鈕。": "Exiba o botão de travamento da janela do alvo na barra de ferramentas do cinema.",
+  "於電影字幕工具列顯示翻譯引擎切換選單。": "Exibir o menu do motor de tradução na barra de ferramentas do cinema.",
+  "於電影字幕工具列顯示自適應字體開關鈕。": "Mostre o interruptor de ajuste automático de fonte na barra de ferramentas do cinema.",
+  "於電影字幕工具列顯示語者管理視窗按鈕。": "Exiba o botão gerenciador de locutor na barra de ferramentas do cinema.",
+  "於電影字幕工具列顯示語言配對標籤。": "Exiba o emblema pares de idiomas na barra de ferramentas do cinema.",
+  "於電影字幕工具列顯示離線包管理按鈕。": "Exiba o botão gerenciador de pacotes offline na barra de ferramentas do cinema.",
+  "於電影字幕工具列顯示音源切換選單。": "Exibir o menu fonte de áudio na barra de ferramentas do cinema.",
+  "於電影字幕工具列顯示音量動態條。": "Exiba o medidor de volume na barra de ferramentas do cinema.",
+  "旗艦（NVIDIA 顯卡・顯存 12GB 以上）": "Frente da linha (GPU NVIDIA, 12 GB de VRAM ou mais)",
+  "日文": "Japonês",
+  "日文 (日本語)": "Japonês (日本語)",
+  "日文 JA": "Japonês JA",
+  "日文 → 英文": "Japonês → Inglês",
+  "日本語": "日本語",
+  "是否在電影模式中顯示說話者人名（出廠預設關閉，可於電影工具列隨時切換）。": "Exibir nomes de locutor no Modo cinema (desativado por padrão; ative/desative a qualquer momento na barra de ferramentas do Modo cinema).",
+  "智慧自動": "Automático inteligente",
+  "智慧自動線上（Google GTX → Google Clients5 → MyMemory）": "Automático inteligente online (Google GTX → Google Clients5 → MyMemory)",
+  "暫停翻譯": "Pausar tradução",
+  "曜石": "Obsidiana",
+  "曜石演播廳 (Obsidian Studio)": "Obsidian Studio",
+  "最大化視窗": "Maximizar janela",
+  "有附件時會同時存一份回報包，把截圖拖進 GitHub 頁面即可。": "Se houver anexos, também é salvo um pacote de relatórios — basta arrastar os screenshots para a página do GitHub.",
+  "未選取外部視窗，維持目前來源設定": "Nenhuma janela externa selecionada; mantendo a fonte atual",
+  "本工具免費使用、不鎖功能。大部分改進都來自使用者的回報與建議；遇到問題或有想要的功能，歡迎直接回報。": "Esta ferramenta é gratuita e nada está bloqueado. A maioria das melhorias vem de relatórios e sugestões dos usuários — se algo der errado ou você quiser uma funcionalidade, por favor, relate isso.",
+  "本機 Whisper GPU/CPU（免費・極高隱私）": "Whisper Local GPU/CPU (gratuito, totalmente privado)",
+  "本機 Whisper 模型：": "Modelo Local Whisper:",
+  "本機運算裝置：": "Dispositivo de computação:",
+  "本機（LM Studio／Ollama）或雲端大語言模型翻譯一句最多等多久：": "Quanto tempo é necessário esperar para que um LLM local (LM Studio / Ollama) ou em nuvem traduza uma frase:",
+  "松青": "Sage",
+  "查詢 GitHub 上的最新版本（只讀取公開的版本資訊，不傳送任何個人資料）。": "Verifique o GitHub para a versão mais recente (lê apenas informações de lançamento públicas; nenhum dado pessoal é enviado).",
+  "極省記憶體 CPU INT8（免佔 CUDA 虛擬保留約省 1.4GB+・自動採用 base）": "CPU com memória ultra-baixa INT8 (sem reservação CUDA, economiza ~1,4 GB+ · usa o padrão automaticamente)",
+  "極簡影院黑 (Cinema Noir)": "Cinema Noir",
+  "標準（內顯・記憶體 16GB）": "Padrão (gráficos integrados, 16 GB de RAM)",
+  "標題相近的視窗": "janela com título semelhante",
+  "標題：": "Título:",
+  "檢查更新": "Verifique atualizações",
+  "正在啟動背景準備流程…": "Iniciando preparação de fundo…",
+  "正在等待聊天軟體／會議視窗偵測…": "Esperando para detectar um aplicativo de conversa/abertura de reunião…",
+  "正在解壓縮語言包…": "Extraindo pacote de idioma…",
+  "步驟 1/4：初始化 GPU CUDA 與音訊擷取介面…": "Passo 1/4: Inicializando GPU CUDA e captura de áudio…",
+  "步驟 2/4：載入 Silero VAD 與 CAM++ 說話者聲紋模型…": "Passo 2/4: Carregando o modelo impressão vocal do locutor Silero VAD e CAM++…",
+  "步驟 3/4：檢查雲端語音辨識 (STT) 設定…": "Passo 3/4: Verificando as configurações de reconhecimento de fala na nuvem (STT)…",
+  "步驟 4/4：確認翻譯引擎連線與暖機…": "Etapa 4/4: Conectar-se ao motor de tradução e aquecê-lo…",
+  "每天自動檢查是否有新版本": "Verifique novas versões automaticamente todos os dias",
+  "每次按下「▶ 開始翻譯」時自動將該場次完整雙語字幕存成 .md 與 .txt 檔案。": "Cada vez que você pressiona \"▶ Iniciar\", as legendas bilíngues completas dessa sessão são salvadas como arquivos .md e .txt.",
+  "每次點擊 ✕ 時詢問（可選縮到右下角工具列或結束）": "Perguntar sempre: clique em ✕ (minimizar para bandeja ou sair)",
+  "決定要擷取電腦哪個來源的聲音：": "Qual áudio deste PC capturar:",
+  "決定語音辨識模型大小：": "Tamanho do modelo de reconhecimento de fala:",
+  "法文": "Francês",
+  "法文 (Français)": "Francês (Français)",
+  "法文 FR": "Francês FR",
+  "法文 → 英文": "Francês → Inglês",
+  "泰文": "Tailândes",
+  "泰文 (ไทย)": "Tailandês (ไทย)",
+  "泰文 TH": "Tailandês TH",
+  "泰文 → 英文": "Tailandês → Inglês",
+  "混合精度 int8_float16（省約 40% 記憶體，辨識率極高・推薦）": "Precisão mista int8_float16 (~40% menos memória, excelente precisão · recomendado)",
+  "清空畫面紀錄": "Histórico na tela claro",
+  "清除自訂": "Personalizado claro",
+  "測試結果：": "Resultado do teste:",
+  "測試翻譯連線": "Testar conexão de tradução",
+  "準備中": "Preparando",
+  "滑鼠穿透切換按鈕": "Botão de alternância de Clique através",
+  "無 CUDA GPU 裝置": "Em dispositivo de GPU CUDA",
+  "無 NVIDIA 顯卡（內顯）": "Em GPU NVIDIA (gráficos integrados)",
+  "無法儲存": "Não é possível salvar",
+  "無法匯出字幕：": "Não foi possível exportar legendas:",
+  "無法從標題取得講者時，啟用視窗畫面 OCR＋線上輔助搜尋": "Quando o locutor não puder ser localizado no título da janela, use OCR de tela + busca online.",
+  "無法讀取圖片": "Não é possível ler a imagem",
+  "狀態 / 下載進度": "Estado / progresso de download",
+  "狀態燈與處理進度文字": "Luz de status e texto de progresso",
+  "狀態燈與進度文字": "Luz de status e texto de progresso",
+  "琥珀": "Âmbar",
+  "琥珀錄音室 (Amber Studio)": "Amber Studio",
+  "用途說明": "Descrição",
+  "留空＝保留原文不翻譯；或輸入希望的譯法（例如 工程驗證測試）": "Deixe em branco para manter o original; ou digite a tradução que deseja",
+  "畫面 OCR 與線上識別：": "OCR de tela e busca online:",
+  "畫面保留句數：": "Frases mantidas na tela:",
+  "當偵測到其他人接話（即使中間完全沒停頓靜音）時，視同停頓立即定稿並翻譯上一位說話者的內容。": "Quando outra pessoa começa a falar (mesmo sem pausa), trate isso como uma pausa: finalize e traduza o locutor anterior imediatamente.",
+  "當字體調整模式為「全域統一縮放」時，以 80%~200% 等比放大或縮小按鈕、字幕與設定介面文字。": "No modo \"Escala Global\", os botões de escala, legendas e texto de configurações são proporcionais de 80% a 200%.",
+  "當未開啟 LM Studio、或選擇「免費線上翻譯」時，指定要採用的免 Key 線上翻譯服務（可選智慧備援、Google GTX、Google Clients5 或 MyMemory）。": "Serviço Online para ser usado quando o LM Studio não está em execução ou a opção \"Online grátis\" estiver selecionada (fallback inteligente, Google GTX, Google Clients5 ou MyMemory).",
+  "當音訊來源切到「麥克風」時顯示於字幕與逐字稿的名稱（預設：我 (麥克風)）。": "Nome exibido nas legendas e transcrições quando a fonte de áudio é o microfone (padrão: Eu (micrófono)).",
+  "目前已鎖定在最上層：點擊關閉鎖定，即可恢復一般層級並參與 Windows 螢幕排列": "Anexado Sempre no topo: clique para desanexar e restaurar a janela ao empilhamento normal e ao encaixe de janelas",
+  "目前已關閉最上層鎖定：點擊可鎖定主視窗永遠浮在所有視窗最上方": "Não fixado no topo: clique para manter a janela principal acima de todas as outras janelas",
+  "目前鎖定視窗：": "Janela travada:",
+  "目前音訊來源：「": "Fonte de áudio atual: “",
+  "目前顯示名稱": "Nome atual da exibição",
+  "目標句長：": "Comprimento-alvo:",
+  "目標程序名稱：": "Nome do processo alvo:",
+  "目標選簡中專用": "Para alvos chinês simplificado",
+  "直接結束並關閉程式": "Saia do programa imediatamente",
+  "直接結束程式": "Sair do programa",
+  "確定": "OK",
+  "秒": "s",
+  "秒刷新一次即時原文。": "s.",
+  "秒刷新一次即時原文。\n數值越小越即時，但 CPU／GPU 負擔越高（入門電腦建議 1.2 秒以上）。": "s.\nMenor é mais em tempo real, mas custa mais CPU/GPU (recomenda-se 1,2 s ou mais em PCs de nível básico).",
+  "秒即斷句並翻譯。": "s, a frase termina e é traduzida.",
+  "秒即斷句並翻譯。\n數值越小越靈敏（更快出字幕，但長句較易被切斷）；滾輪或 −/+ 每次 0.05 秒。": "s, a frase termina e é traduzida.\nMenor é mais responsivo (legendas aparecem mais cedo, mas frases longas se dividem com mais facilidade); mudanças de roda ou −/+ alteram 0,05 s por passo.",
+  "移除選取": "Remover selecionado",
+  "穩定防抖動（僅溢出或持續留白 3.5 秒後微調・推薦）": "Estável, sem jitter (ajusta apenas em overflow ou 3,5 s de espaço vazio · recomendado)",
+  "立即以目前視窗選定的翻譯引擎與來源／目的語言發送一句測試句，確認連線與品質。": "Envie uma frase de teste agora com o motor selecionado e idiomas de origem/idioma de destino para verificar conexão e qualidade.",
+  "立即套用目前所有修改到主視窗並儲存，同時保持設定視窗開啟。": "Aplique todas as alterações na janela principal e salve, mantendo a janela de configurações aberta.",
+  "立即檢查更新": "Verifique agora",
+  "檢查中…": "Verificando…",
+  "管理說話者與人名": "Gerenciar locutores e nomes",
+  "管理說話者與人名；點擊查看目前區分的說話者與人名對應": "Gerencie locutores e nomes; clique para ver o mapeamento atual de locutor-para-nome",
+  "簡中": "chinês simplificado",
+  "簡體中文": "Chinês simplificado",
+  "簡體中文 → 英文": "chinês simplificado → inglês",
+  "簡體中文來源專用": "Para fontes chinês simplificado",
+  "系統 Loopback 裝置：": "Dispositivo de loopback do sistema:",
+  "系統診斷：": "Diagnóstico do sistema:",
+  "系統音訊": "Áudio do sistema",
+  "系統預設輸出 Loopback（自動追蹤耳機/喇叭，最穩定推薦）": "Loopback padrão do sistema (segue fones de ouvido/altifalos automaticamente · mais confiável)",
+  "結束程式": "Programa de saída",
+  "緒": "fios",
+  "線上 Google (Clients5)": "Google Online (Clients5)",
+  "線上 Google (GTX)": "Google online (GTX)",
+  "線上 MyMemory": "MyMemory Online",
+  "線上回報頁面尚未開放。": "O relatório online ainda não está disponível.",
+  "線上翻譯鏈逾時": "Cadeia de tradução online atingiu limite de tempo",
+  "線上自動": "Online automático",
+  "縮到右下角工具列（系統匣）": "Reduzir para a bandeja",
+  "縮小到右下角工具列（系統匣背景待命）": "Reduzir para a bandeja (continua rodando em segundo plano)",
+  "縮小視窗至工作列": "Minimizar para a barra de tarefas",
+  "繁中": "chinês tradicional",
+  "繁體中文": "Chinês tradicional",
+  "繁體中文 → 英文": "chinês tradicional → inglês",
+  "繁體中文（台灣）": "chinês tradicional (Taiwan)",
+  "義大利文 (Italiano)": "Italiano",
+  "義大利文 → 英文": "Italiano → Inglês",
+  "義文": "Italiano",
+  "義文 IT": "Italiano IT",
+  "翻譯引擎無縫切換選單": "Menu de troca rápida do motor de tradução",
+  "翻譯服務預設組：": "Preparação do serviço de tradução:",
+  "翻譯模型": "Modelo de tradução",
+  "翻譯模型（auto=自動）：": "Modelo de tradução (auto = automático):",
+  "翻譯目的語言：": "Idioma de destino:",
+  "翻譯過程中亦可隨時無縫切換：智慧自動／離線翻譯包／免費線上／LM Studio／Ollama": "Mude de forma fluida mesmo durante a tradução: Automático inteligente / Pacotes offline / Online grátis / LM Studio / Ollama",
+  "聯絡方式：": "Contato:",
+  "背景不透明度：": "Opacidade de fundo:",
+  "背景全部就緒，可按「▶ 開始翻譯」": "Pronto — pressione \"▶ Iniciar\"",
+  "背景初始化中…": "Inicializando em segundo plano…",
+  "背景模型仍在準備中，請稍候…": "Modelos de fundo ainda estão sendo preparados, por favor espere…",
+  "背景準備中…": "Preparando em segundo plano…",
+  "背景準備期間請稍候數秒，就緒後即可開始翻譯。": "Por favor, espere alguns segundos enquanto as coisas se preparam em segundo plano; você pode começar assim que estiver pronto.",
+  "背景透視度調整條 (1%)": "Controle deslizante de opacidade de fundo (1%)",
+  "背景透視度：": "Transparência do fundo:",
+  "自動依視窗大小縮放字幕字體（更新頻率可於設定調整）": "Escala o tipo de letra das legendas de acordo com o tamanho da janela (frequência de atualização ajustável nas configurações)",
+  "自動偵測": "Detecção automática",
+  "自動偵測各國語言 (Auto)": "Detecção automática de idioma (Automático)",
+  "自動儲存會議雙語逐字稿 (.md / .txt)": "Salvar transcrições de reuniões bilíngues automaticamente (.md / .txt)",
+  "自動從 Teams／Zoom／LINE／Google Meet 抓取人名": "Capture automaticamente nomes de Teams / Zoom / LINE / Google Meet",
+  "自動追蹤系統預設輸出裝置": "Siga o dispositivo de saída padrão do sistema",
+  "自動追蹤系統預設麥克風": "Siga o microfone padrão do sistema",
+  "自動（依核心數）": "Automático (por número de núcleos)",
+  "自動（有 NVIDIA GPU 用 CUDA，否則 CPU）": "Automático (CUDA se houver uma GPU NVIDIA; caso contrário, CPU)",
+  "自動：依實體核心數分配並保留 1 核給會議軟體與介面；調低可讓出 CPU 給其他程式，調高可加快 CPU 辨識。": "Automático: alocar por núcleos físicos, mantendo 1 núcleo para o aplicativo de reuniões e a IU; reduzir para liberar CPU para outros programas, aumentar para acelerar o reconhecimento da CPU.",
+  "自由決定主視窗上方工具列要顯示或隱藏哪些按鈕與選項，保持畫面清爽或放入更多快捷控制項。": "Escolha quais botões e menus aparecem na barra de ferramentas principal — mantenha-a limpa ou adicione mais atalhos.",
+  "自訂 OpenAI 相容端點": "Ponto final personalizado compatível com OpenAI",
+  "自訂（保留目前各項設定）": "Personalizado (manter configurações atuais)",
+  "自適字體按鈕": "Botão de fonte ajuste automático",
+  "自適應斷句：": "Splitting adaptativo:",
+  "若該程式尚未開啟，會在狀態列提示並持續等待它出現。": "Se o programa ainda não está aberto, a barra de estado mostra isso e continua esperando por ele.",
+  "英文 (English)": "Inglês (Inglês)",
+  "英文 EN": "Inglês EN",
+  "英文 → 俄文": "Inglês → Russo",
+  "英文 → 印尼文": "Inglês → Indonésio",
+  "英文 → 德文": "Inglês → Alemão",
+  "英文 → 日文": "Inglês → Japonês",
+  "英文 → 法文": "Inglês → Francês",
+  "英文 → 泰文": "Inglês → Tailandês",
+  "英文 → 簡體中文": "Inglês → chinês simplificado",
+  "英文 → 繁體中文": "Inglês → chinês tradicional",
+  "英文 → 義大利文": "Inglês → Italiano",
+  "英文 → 葡萄牙文": "Inglês → Português",
+  "英文 → 西班牙文": "Inglês → Espanhol",
+  "英文 → 越南文": "Inglês → Vietnamita",
+  "英文 → 韓文": "Inglês → Coreano",
+  "英日／中轉英轉日": "EN↔JA / Chinês via inglês para japonês",
+  "英韓／中轉英轉韓": "EN↔KO / Chinês via inglês para coreano",
+  "葡文": "Português",
+  "葡文 PT": "Português PT",
+  "葡萄牙文 (Português)": "Português",
+  "葡萄牙文 → 英文": "Português → Inglês",
+  "複製全部": "Copiar tudo",
+  "複製診斷報告": "Copiar relatório de diagnóstico",
+  "西文": "Espanhol",
+  "西文 ES": "Espanhol ES",
+  "西班牙文 (Español)": "Espanhol",
+  "西班牙文 → 英文": "Espanhol → Inglês",
+  "視窗鎖定於最上層（蓋在所有視窗上方；關閉可參與 Windows 螢幕排列）": "Mantenha a janela Sempre no topo (acima de todas as janelas; desligue para usar o encaixe das janelas)",
+  "視窗鎖定於最上層：": "Mantenha a janela Sempre no topo:",
+  "觀看 YouTube／Twitch／網頁影片且視窗標題未標明講者時，自動擷取目標視窗畫面執行本機 Windows OCR 並結合影片平台資料辨識主持／頻道主姓名。": "Ao assistir a vídeos do YouTube / Twitch / web cujo título da janela não indica o locutor, capture a janela, execute OCR do Windows local e combine-o com dados da plataforma para identificar o nome do host / canal.",
+  "解決長短句交替時字體忽大忽小的閃動問題：": "Impede que a fonte pule entre grande e pequena, já que frases longas e curtas alternam:",
+  "記住上次來源：": "Lembre-se da última fonte:",
+  "記住我的選擇，下次點擊 ✕ 時不再詢問（之後可在設定中更改）": "Lembre-se da minha escolha e não pergunte novamente quando o ✕ for clicado (altere isso mais tarde nas configurações)",
+  "記憶體與精度模式：": "Modo memória e precisão:",
+  "設定字幕與紀錄最終要翻譯成的目標語言（可隨時自由切換，亦可在主視窗工具列快速選擇）。": "Legendas do idioma e transcrição são traduzidas para (alternar a qualquer momento, também pela barra de ferramentas principal).",
+  "設定特定技術詞彙、產品代號或人名翻譯規則（同時用於優化 Whisper 辨識與翻譯）：": "Regras de tradução para termos técnicos, códigos ou nomes de produtos (também utilizadas para melhorar a reconhecimento do Whisper):",
+  "設定發言者使用的語言。「自動偵測」可應付多語混合會議；指定單一語言可進一步降低辨識誤判與延遲。": "A linguagem usada pelos locutores. \"Detecção automática\" lida com reuniões em múltiplas línguas; escolher uma única língua reduz erros de reconhecimento e latência.",
+  "設定選單與逐字稿視窗：": "Janelas de configurações e transcrição:",
+  "設定電影模式記憶的底板不透明度（出廠預設為 5%）；每次調整後自動記住。": "Opacidade de fundo memorizada para Modo cinema (padrão de fábrica: 5%); memorizada após cada alteração.",
+  "設定點擊主視窗右上角 ✕ 按鈕時的行為：可選擇每次詢問、縮到右下角系統匣繼續待命，或直接關閉程式。": "O que acontece quando o ✕ na parte superior direita da janela principal é clicado: perguntar sempre, minimizar para o painel de aplicações ou sair.",
+  "診斷與 Log 解析": "Diagnósticos e análise de logs",
+  "語者標識": "Etiqueta locutor",
+  "語言包名稱": "pacote de idioma",
+  "語言配對徽章": "Insígnia de idioma",
+  "語音辨識引擎：": "Motor de reconhecimento de fala:",
+  "語音辨識（CPU 模式）、離線翻譯與聲紋模型可使用的總執行緒數。": "Threads totais disponíveis para reconhecimento de fala (modo CPU), tradução offline e o modelo impressão vocal.",
+  "說明：離線翻譯包使用 CTranslate2 + SentencePiece 本機極速直譯，免網路、免開 LM Studio。": "Observação: pacotes offline são traduzidos localmente com CTranslate2 + SentencePiece — não é necessário internet nem LM Studio.",
+  "說話者聲紋區分：": "Separação de impressão vocal do locutor:",
+  "說話者聲紋與 Teams 人名管理": "Impressões vocais dos locutores e nomes do Teams",
+  "說話者與人名按鈕": "Botão locutor e nomes",
+  "調整主懸浮字幕視窗深色底板的透明度（0% 完全透明背景但文字清晰 ～ 100% 全不透明深色底板，每格 1%）。": "Opacidade da parte de trás escura da janela de legendas flutuantes (0% totalmente transparente, mas o texto permanece legível ~ 100% totalmente opaco, 1% por passo).",
+  "調整主視窗上方控制按鈕與下拉選單的文字大小。": "Tamanho do texto dos botões de controle e menus na parte superior da janela principal.",
+  "調整主視窗最底端 GPU／模型與快捷鍵提示列字體大小。": "Tamanho da fonte da GPU/modelo e barra de atalhos na parte inferior da janela principal.",
+  "調整判斷「換另一人說話」的聲紋差異門檻；若同一人常被切半請選「保守」，若多人快速輪流插話請選「靈敏」。": "Limiar de diferença de impressão vocal para \"uma pessoa diferente está falando\"; escolha \"Conservador\" se uma pessoa tiver impressões vocais divididas, \"Sensível\" se as pessoas interrompem umas às outras rapidamente.",
+  "調整未開啟「自適字體」時原文欄的預設字體大小。": "Tamanho da fonte padrão do texto original quando o \"Ajuste automático de fonte\" está desligado.",
+  "調整未開啟「自適字體」時譯文主字幕的預設字體大小。": "Tamanho da fonte padrão das legendas traduzidas principais quando \"Ajuste automático de fonte\" está desligado.",
+  "調整本設定視窗、歷史逐字稿視窗與診斷視窗的介面字體大小。": "Tamanho da fonte da interface desta janela de configurações, da janela de transcrição e da janela de diagnóstico.",
+  "請問要如何關閉「譯活」？": "Como você quer fechar o EvoInterpreter?",
+  "請描述：": "Por favor, descreva:",
+  "請直接輸入姓名，或從下方聊天軟體名單點選：": "Digite um nome ou escolha um da lista do aplicativo de bate-papo abaixo:",
+  "請至少填寫標題或描述。": "Por favor, preencha pelo menos um título ou uma descrição.",
+  "講話尚未結束前，每隔幾秒更新一次正在辨識的灰色預覽字幕。": "Enquanto alguém ainda está falando, com que frequência (segundos) a legendas da pré-visualização cinza reconhecidas são atualizadas.",
+  "講話未停頓時也預覽翻譯（建議僅雲端快速 API 時勾選）": "Pré-visualize as traduções antes que o locutor faça uma pausa (recomendado apenas com APIs em nuvem rápidas)",
+  "講話還在進行中即同步呼叫翻譯；本機小型模型若負載較高不建議勾選，以免延遲正式定稿句。": "Traduza enquanto a fala ainda está em andamento; não recomendado para modelos locais pequenos sob carga, pois pode atrasar as frases finalizadas.",
+  "謝謝你的回報！描述越具體越容易修正。自動附上的診斷資訊與 log 已遮蔽個人資料（金鑰、Email、使用者與電腦名稱、路徑、視窗標題、講話內容），可按「預覽」確認。": "Obrigado por relatar! Quanto mais específico, mais fácil é resolver. Os diagnósticos e logs anexados estão ocultos (chaves, e-mail, nomes de usuário e PC, caminhos, títulos de janela, voz) — clique em \"Pré-visualização\" para verificar.",
+  "譯法填入與原文相同（翻譯時保留這個詞不翻）": "Use o termo em si como tradução (mantenha-o sem traduzir)",
+  "譯法：": "Tradução:",
+  "變更後會在下次載入模型時生效（辨識模型會自動重新載入）。": "Entra em vigor na próxima vez que um modelo carregar (o modelo de fala será recarregado automaticamente).",
+  "越南文 (Tiếng Việt)": "Vietnamita (Tiếng Việt)",
+  "越南文 → 英文": "Vietnamita → Inglês",
+  "越文": "Vietnamita",
+  "越文 VI": "Vietnamita VI",
+  "透過 Windows UI Automation 即時讀取 Microsoft Teams／Zoom／LINE／Google Meet 正在發言標籤、輔助字幕人名與與會者名單，並自動對應到聲音。": "Lê quem está falando, os nomes nas legendas e a lista de participantes do Microsoft Teams / Zoom / LINE / Google Meet por meio da Windows UI Automation e correlaciona-os às vozes.",
+  "逐字稿歷史紀錄按鈕": "Botão de histórico de transcrição",
+  "這組語言無法互換": "Esses idiomas não podem ser trocados.",
+  "進入電影模式時是否自動啟用自適應字體填滿字幕框（預設開啟）。": "Ative o ajuste automático de fonte para preencher a caixa de legendas ao entrar no Modo cinema (ativado por padrão).",
+  "進階（NVIDIA 顯卡・顯存 4GB 以上）": "Avançado (GPU NVIDIA, 4 GB de VRAM ou mais)",
+  "選填：Email、LINE ID 或 GitHub 帳號，方便開發者回覆你": "Opcional: e-mail, ID LINE ou conta no GitHub para que o desenvolvedor possa responder",
+  "選定後會嚴格鎖定該模型名稱；即使在 LM Studio 中按 Eject 卸載模型，翻譯時仍會自動重新載入您指定的同一模型，不會偷偷換成其他模型。": "O nome do modelo escolhido está travado: mesmo que o modelo seja excluído no LM Studio, o mesmo modelo é recarregado automaticamente para tradução, nunca sendo trocado silenciosamente.",
+  "選擇 Whisper 執行硬體：有 NVIDIA 顯示卡強烈建議選「自動」或「強制 GPU」以獲得最高即時性。": "Hardware para Whisper: com uma GPU NVIDIA, recomenda-se fortemente \"Auto\" ou \"Forçar GPU\" para a menor latência.",
+  "選擇「全域統一縮放」可用單一百分比倍率等比縮放全部 UI；選擇「個別微調」可針對各區塊微調像素。": "\"Escala Global\" escala toda a IU em uma porcentagem; \"Individual\" permite que você ajuste com precisão cada área em pixels.",
+  "選擇來源語音語言（自動偵測或指定單一語言）": "Idioma de origem falado (autodetecção ou idioma específico)",
+  "選擇圖片": "Escolha imagens",
+  "選擇後下方各欄位會立即更新，可再自行微調；按「確定」才生效。": "Os campos abaixo são atualizados imediatamente e ainda podem ser ajustados; as mudanças entram em vigor quando você pressiona \"OK\".",
+  "選擇目標字幕顯示語言（可即時切換）": "Idioma de exibição das legendas (alternar a qualquer momento)",
+  "選擇翻譯引擎來源：": "Motor de tradução:",
+  "選擇要匯出的逐字稿": "Escolha uma transcrição para exportar",
+  "選擇語音轉文字 (ASR) 執行方式：": "Como o reconhecimento de fala para texto (ASR) funciona:",
+  "避免講者一口氣講很久時，要等整段結束才出翻譯、讀者來不及看：": "Evita esperar que um longo monólogo termine antes da tradução, o que deixa os leitores para trás:",
+  "還原視窗大小": "Restaurar tamanho",
+  "還原預設工程詞彙": "Restaurar termos de engenharia padrão",
+  "重新解析": "Analisar novamente",
+  "錯誤回報": "Relatório de bugs",
+  "鎖定最上層／關閉按鈕": "Botão de ajuste para cima/para baixo",
+  "鎖定視窗": "Janela bloqueada",
+  "鎖定視窗於最上層（浮在影片／會議上方）": "Pin no topo (flutuar acima de vídeos / reuniões)",
+  "長句自動提早斷句（講話不停時，在換氣或短句間隙就先翻譯）": "Separe frases longas no início (traduza durante pausas ou lacunas de frases durante fala contínua)",
+  "開啟 GitHub 回報頁面並預先填好版本、硬體與主要設定（不含 API Key、檔案路徑或視窗標題）。": "Abra a página de issue do GitHub, pré-preenchida com versão, hardware e configurações principais (sem chaves de API, caminhos de arquivos ou títulos de janela).",
+  "開啟 GitHub 新增 Issue 頁面並預填內容（需 GitHub 帳號）。": "Abre uma nova questão no GitHub com o conteúdo preenchido (necessário conta do GitHub).",
+  "開啟 Log 資料夾": "Abrir pasta de logs",
+  "開啟儲存資料夾": "Abrir pasta de salvamento",
+  "開啟完整設定選單（模型 / 語言 / 皮膚主題 / 電影模式 / 字體）": "Abrir configurações completas (modelos / idiomas / tema / Modo cinema / fontes)",
+  "開啟後切換為無邊框電影字幕條（預設底板 5% 透明、顯示 2 句、開啟自適字體、關閉講者名稱並常駐顯示電影工具列），可拖曳至任一螢幕或影片上。": "Muda para uma barra de legendas cinematográficas sem borda (5% de fundo, 2 linhas, fonte ajuste automático ativada, nomes locutor desativados, barra de ferramentas cinematográfica exibida), que você pode arrastar sobre qualquer tela ou vídeo.",
+  "開啟後會自動依據視窗寬高與保留句數調整字幕字級填滿視窗，不必手動反覆調整字體大小。": "Dimensiona automaticamente a fonte das legendas para preencher a janela com base no seu tamanho e nas frases já exibidas, para que você não precise continuar ajustando isso.",
+  "開啟後滑鼠可直接穿透點擊底部視窗（全域快捷鍵 Ctrl+Alt+T）": "Clique do mouse passa para a janela abaixo (atalho global Ctrl+Alt+T)",
+  "開啟支持開發頁面。": "Abra a página de suporte.",
+  "開啟自動紀錄 Log、原生崩潰傾印與 Windows 事件解析報告，協助排查問題。": "Abra o registro automático, os dump de falhas nativos e a análise de eventos do Windows para ajudar no diagnóstico.",
+  "開啟設定選單（自訂電影模式工具列顯示項目與皮膚）": "Abrir configurações (selecione itens da barra de ferramentas cinema e tema)",
+  "開啟雙語逐字稿歷史紀錄視窗": "Abrir o histórico de transcrições bilíngues",
+  "開啟離線翻譯語言包管理（檢視容量 MB、下載進度或刪除語言包）": "Gerenciar pacotes de tradução offline (tamanho em MB, progresso de download, excluir)",
+  "開始或暫停即時語音辨識與翻譯": "Iniciar ou pausar o reconhecimento e a tradução ao vivo",
+  "開始翻譯": "Iniciar tradução",
+  "關於與支持": "Sobre e Suporte",
+  "關閉": "Fechar",
+  "關閉或縮到右下角系統匣": "Fechar ou minimizar para a bandeja",
+  "關閉視窗選項": "Opções de fechar janela",
+  "附上最近的 log（已遮蔽個人資料，協助找出原因）": "Anexe registros recentes (dados pessoais ocultos; ajuda a identificar a causa)",
+  "附上診斷資訊（版本、作業系統、硬體、主要設定）": "Anexar diagnósticos (versão, SO, hardware, configurações principais)",
+  "附件：": "Anexos:",
+  "限制並記憶電影模式同時顯示 1～3 句字幕（出廠預設為 2 句）。": "Limite e lembre-se de quantas legendas o Modo cinema exibe de uma vez, 1–3 (padrão de fábrica: 2).",
+  "雙語（譯文在上、原文在下）": "Bilíngue (tradução acima, original abaixo)",
+  "離線 NLLB-200": "Offline NLLB-200",
+  "未載入": "não carregado",
+  "頻譜聲紋備援": "recurso de fallback espectral",
+  "CPU int8": "CPU int8",
+  "支援單向或搭配英繁包自動轉譯": "Uma direção, ou transmitida automaticamente através do pacote inglês-chinês tradicional",
+  "刪除": "Excluir",
+  "離線 NMT": "NMT offline",
+  "離線包未下載": "pacote offline não foi baixado",
+  "離線翻譯": "Tradução offline",
+  "離線翻譯語言包管理（NMT 本機離線引擎）": "Pacotes de tradução offline (motor NMT local)",
+  "雲端 LLM 端點所需金鑰；本機 LM Studio / Ollama 或免費線上服務可留空。": "Chave para um endpoint de LLM em nuvem; deixe vazio para o LM Studio local / Ollama ou serviços Online grátis.",
+  "雲端 OpenAI 相容 STT（如 Groq Whisper API）": "STT compatível com o Cloud da OpenAI (por exemplo, API Groq Whisper)",
+  "雲端 STT API": "API Cloud STT",
+  "雲端 STT API Key：": "Chave de API Cloud STT:",
+  "雲端 STT Base URL：": "URL base do Cloud STT:",
+  "雲端 STT 模型：": "Modelo de STT em nuvem:",
+  "雲端 STT 模式需要填入 API Key。": "O modo Cloud STT requer uma Chave de API.",
+  "雲端語音辨識需要 API Key": "O reconhecimento de fala em nuvem precisa de uma chave de API.",
+  "電影字幕中文字級（12～64 px，可直接輸入）。": "Tamanho das legendas do cinema para a tradução (12–64 px, insira um valor).",
+  "電影字幕中文字級（12～64 px，可直接輸入）。\n手動指定後會自動關閉「🔠 自適」；原文字級自動依比例縮放。": "Tamanho das legendas do cinema para a tradução (12–64 px, insira um valor).\nDefinir manualmente desliga \"🔠 Ajuste automático\"; o texto original se escala proporcionalmente.",
+  "電影模式字體自適應開關（預設開啟並自動記憶）": "Tipo de letra ajuste automático no Modo cinema (ativado por padrão, memorizado)",
+  "電影模式預設開啟自適應字體": "Ajuste automático de fonte ativado por padrão no Modo cinema",
+  "電影模式顯示控制工具列（預設開啟，確保快速調整）": "Exibir a barra de ferramentas no Modo cinema (ativada por padrão para ajustes rápidos)",
+  "電影模式顯示講者／使用者名稱（預設關閉）": "Exibir nomes de locutor/utilizador no Modo cinema (desativado por padrão)",
+  "電影模式背景透明度：": "Opacidade de fundo do cinema:",
+  "電影模式顯示句數：": "Sentenças de cinema exibidas:",
+  "電腦等級 Profile：": "Perfil de nível PC:",
+  "霜白": "Congelamento",
+  "靈敏（高：快速捕捉短插話與換手）": "Sensível (alto: capta interjeições rápidas e transferências de mão)",
+  "靜謐松青 (Botanical Sage)": "Sálvia botânica",
+  "韓文": "Coreano",
+  "韓文 (한국어)": "Coreano (한국어)",
+  "韓文 KO": "Coreano KO",
+  "韓文 → 英文": "Coreano → Inglês",
+  "音訊、辨識與語者": "Áudio, reconhecimento e locutores",
+  "音訊來源切換選單": "Menu de troca rápida da fonte de áudio",
+  "音訊來源選單": "Menu fonte de áudio",
+  "音訊擷取來源：": "Fonte de captura de áudio:",
+  "預覽將送出的內容": "Pré-visualização do que será enviado",
+  "類型：": "Tipo:",
+  "顯示偵測模型清單或連線測試回傳的譯文結果。": "Exibe a lista de modelos detectados ou a tradução retornada pelo teste de conexão.",
+  "麥克風": "Microfone",
+  "麥克風本人名稱：": "Nome do locutor microfone:",
+  "麥克風裝置：": "Dispositivo de microfone:",
+  "麥克風輸入 (自己說話中翻英/測試用)": "Entrada de microfone (seu próprio discurso, chinês→inglês / teste)",
+  "點擊可解除鎖定並恢復系統音訊": "Clique para desbloquear e voltar ao áudio do sistema",
+  "點擊指派或修改語者名稱": "clique para atribuir ou renomear locutores",
+  "點擊查看目前區分的說話者與人名對應": "clique para ver o mapeamento atual de locutor-para-nome",
+  "點此開啟下載頁面（執行 QuickUpdate 即可更新）": "Clique para abrir a página de download (execute o QuickUpdate para atualizar)",
+  "點選字幕中的詞（可連續點選多個組成詞彙），再按 Enter 加入：": "Clique em palavras nas legendas (clique várias para formar um termo), depois pressione Enter para adicionar:",
+  "（舊版 .txt 逐字稿沒有精確起訖時間，每句長度依下一句開始時間推估）": "(Transcrições do Legacy .txt não têm horários de início/fim exatos; a duração de cada linha é estimada a partir do início da próxima linha.)",
+  "）。若需切換來源或翻譯引擎，直接從上方群組工具列切換即可無縫生效。": "). Para alterar a fonte ou o motor de tradução, use os grupos da barra de ferramentas acima — as mudanças aplicam-se instantaneamente.",
+  "）｜拖曳視窗任意處移動": ") | Arraste para qualquer lugar para mover a janela",
+  "＋ 新增詞條": "＋ Adicionar termo",
+  "－ 刪除選取列": "－ Excluir linhas selecionadas",
+  "🅰 字型選擇 (預設)": "🅰 Selecionador de fonte (padrão)",
+  "🌐 全語言萬用離線直譯包 (NLLB-200 600M INT8)": "🌐 pacote offline universal para todos os idiomas (NLLB-200 600M INT8)",
+  "⛔ 已停止支援": "⛔ Não mais compatível",
+  "在主視窗工具列最右邊顯示「📚」按鈕：先在字幕裡用滑鼠反白要查的字或片語，按一下就用瀏覽器開線上字典。": "Exibir o botão \"📚\" no final direito da barra de ferramentas principal: selecione uma palavra ou expressão nas legendas, depois clique nele para abrir um dicionário online no seu navegador.",
+  "於電影字幕工具列最右邊顯示「📚」按鈕：先在字幕裡用滑鼠反白要查的字或片語，按一下就用瀏覽器開線上字典。": "Exibir o botão \"📚\" no final direito da barra de ferramentas do cinema: selecione uma palavra ou expressão nas legendas, depois clique nele para abrir um dicionário online no seu navegador.",
+  "已停止支援：不會再用來翻譯，可以刪除釋放磁碟空間": "Não mais compatível: não é mais usado para tradução; exclua-o para liberar espaço em disco",
+  "🎙 正在即時監聽「": "🎙 Ouvindo ao vivo \"",
+  "🎨 介面皮膚主題：": "🎨 Tema de interface:",
+  "🎨 介面皮膚快速切換鈕": "🎨 Botão de troca rápida do tema",
+  "🎨 切換介面皮膚": "🎨 Tema de interface do Switch",
+  "🎨 北歐霜白": "🎨 Geada nórdica",
+  "🎨 曜石演播": "🎨 Obsidiana",
+  "🎨 極簡影院": "🎨 Cinema minimalista",
+  "🎨 琥珀錄音": "🎨 Âmbar",
+  "🎨 皮膚快速切換": "🎨 Tema de troca rápida",
+  "🎨 靜謐松青": "🎨 Sálvia serena",
+  "🎬 電影模式": "🎬 Modo cinema",
+  "🎬 電影模式專屬設定與工具列顯示項目（獨立記憶・僅「恢復全域預設」時還原預設）": "🎬 Configurações do Modo cinema e itens da barra de ferramentas (lembrados separadamente; restauração só é possível com \"Restaurar padrões globais\")",
+  "🎬 電影模式已就緒 — 直接按住拖曳任意處移動，或於上方工具列點 ▶ 開始翻譯": "🎬 Modo cinema pronto — arraste para qualquer lugar para mover, ou pressione ▶ na barra de ferramentas para começar",
+  "🎬 電影模式按鈕": "🎬 Botão Modo cinema",
+  "🎬 電影模式監聽中（": "🎬 Escuta no Modo cinema",
+  "🎬 電影模式（極簡透明條狀字幕框，可縮放至 340×64 並拖曳到任何螢幕畫面）": "🎬 Modo cinema (barra de legendas transparente mínima, redimensionável até 340×64 e arrastável sobre qualquer tela)",
+  "🎬 電影模式（獨立字幕條）": "🎬 Modo cinema (barra de legendas independente)",
+  "🎬 電影模式：": "🎬 Modo cinema:",
+  "🎯 準心鎖定視窗按鈕": "🎯 Botão de travamento da janela do alvo",
+  "🎯 鎖定指定視窗聲音（配合主視窗 🎯 準心拖曳選擇）": "🎯 Bloqueie o áudio de uma janela específica (arraste o alvo 🎯 na janela principal)",
+  "🎯 鎖定視窗": "🎯 Travar janela",
+  "🐙 在 GitHub 送出": "🐙 Enviar no GitHub",
+  "GitHub 暫時限制查詢次數，請稍後再試": "O GitHub está limitando a taxa de solicitações por enquanto; tente novamente mais tarde.",
+  "無法解析最新版本號": "Não foi possível ler o número da versão mais recente",
+  "尚未設定 GitHub repo": "Nenhum repositório no GitHub está configurado",
+  "打開看到 404 表示你還沒加入這個專案：請改按「另存回報包」。": "Uma página 404 significa que você ainda não juntou-se a este projeto: use \"Salvar pacote de relatório\" em vez disso.",
+  "🐞 回報問題 / 建議": "🐞 Relatar problema / sugestão",
+  "👁 預覽內容": "👁 Pré-visualização",
+  "👤 名稱：開": "👤 Nomes: sim",
+  "👤 名稱：關": "👤 Nomes: não",
+  "👤 講者／使用者名稱開關 (預設)": "👤 Alternar locutor/nome de usuário (padrão)",
+  "👥 語者": "👥 Locutores",
+  "👥 語者聲紋管理按鈕": "👥 Botão gerenciador de impressão vocal do locutor",
+  "💡 將滑鼠移到任一設定選項或按鈕上方，即可跳出浮動說明氣泡並於此顯示詳細定義。": "💡 Passe o cursor sobre qualquer configuração ou botão para ver uma bolha de ajuda flutuante e sua descrição completa aqui.",
+  "💧 透視調整條 (1%・預設)": "💧 Barra de opacidade (1% · padrão)",
+  "💾 另存回報包 (.zip)": "💾 Salvar pacote de relatórios (.zip)",
+  "📋 複製診斷資訊": "📋 Copiar diagnósticos",
+  "📌 置頂": "📌 No topo",
+  "📌 置頂中": "📌 Fixado",
+  "📌 置頂鎖定按鈕 (預設)": "📌 Botão na parte superior do pin (padrão)",
+  "📌 鎖定最上層顯示": "📌 Sempre no topo",
+  "📎 加入圖片…": "📎 Adicionar imagens…",
+  "📜 紀錄": "📜 Histórico",
+  "📜 逐字稿紀錄按鈕": "📜 Botão de histórico de transcrição",
+  "📝 顯示句數切換 (1~3 句・預設)": "📝 Alternador de contagem de frases (1–3 · padrão)",
+  "📦 管理離線語言包": "📦 Gerenciar pacotes de idioma off-line",
+  "📦 離線包": "📦 pacotes offline",
+  "📦 離線語言包管理按鈕": "📦 Botão pacote de idioma offline",
+  "📦 離線語言包管理鈕": "📦 Botão pacote de idioma offline",
+  "📷 擷取字幕視窗": "📷 Aba de legendas capturar",
+  "🔁 原文更新週期 (預設)": "🔁 Período de atualização do texto original (padrão)",
+  "🔄 檢查更新": "🔄 Verifique atualizações",
+  "🔄 版本更新": "🔄 Atualizações",
+  "🔄 立即掃描視窗名單": "🔄 Escaneie a lista de janelas agora",
+  "🔍 偵測硬體並建議": "🔍 Detectar hardware e recomendar",
+  "🔒 解鎖": "🔒 Desbloquear",
+  "🔓 滑鼠穿透按鈕 (預設)": "🔓 Botão de Clique através (padrão)",
+  "🔓 穿透": "🔓 Clique através",
+  "🔠 自適": "🔠 Ajuste auto",
+  "🔠 自適字體按鈕 (預設)": "🔠 Botão de fonte ajuste automático (padrão)",
+  "🔢 字級輸入 (預設)": "🔢 Entrada do tamanho da fonte (padrão)",
+  "🧰 顯示工具列": "🧰 Mostrar barra",
+  "🧰 顯示電影字幕工具列": "🧰 Exibir barra de ferramentas legendas do cinema",
+  "🧹 清除本場聲紋記憶": "🧹 Limpe as impressões vocais desta sessão",
+  "🩺 檢視自動 Log 與崩潰／卡頓診斷解析": "🩺 Exibir registros automáticos e diagnósticos de travamentos/freeze",
+  "• 定稿的譯文不會再變動；原文仍會持續更新到整句結束。": "• Traduções comprometidas nunca mudam; o texto original continua sendo atualizado até o fim da frase.",
+  "• 某一段在連續兩次辨識都相同、並以逗號或句號結尾時，就先定稿並翻譯。": "• Quando uma frase é reconhecida exatamente duas vezes seguidas e termina com vírgula ou ponto, ela é commitida e traduzida imediatamente.",
+  "⇄ 語言互換按鈕 (預設)": "⇄ Botão de troca de idiomas (padrão)",
+  "⇄ 語言互換按鈕": "⇄ Botão de troca de idiomas",
+  "⏱ 停頓靈敏度": "⏱ Sensibilidade de pausa",
+  "於電影字幕工具列顯示 ⇄ 按鈕，一鍵互換來源與目標語言（英→中 ⇄ 中→英）。": "Exiba o botão ⇄ na barra de ferramentas do cinema para trocar idiomas de origem e destino com um único clique (EN→ZH ⇄ ZH→EN).",
+  "於電影字幕工具列顯示「🔓 穿透」切換按鈕（也可用 Ctrl+Alt+T）。": "Exiba o comutador \"🔓 Clique através\" na barra de ferramentas do cinema (ou pressione Ctrl+Alt+T).",
+  "講到一半就先翻譯已講完的子句（逗號、句號處），同一句的譯文一段段接上": "Traduz frases completas (com vírgulas e pontos) enquanto o locutor ainda está falando; a tradução da frase cresce pedaço por pedaço",
+  "逐段定稿：": "Commit progressivo:",
+  "長句不必等整句講完才出翻譯：": "Frases longas não mais esperam até o final para serem traduzidas:",
+  "🅰 字型選擇": "🅰 Selecionador de fonte",
+  "👤 講者／使用者名稱開關": "👤 Alternar locutor/nome de usuário",
+  "📌 置頂鎖定按鈕": "📌 Botão \"Sempre na posição\"",
+  "🔁 原文更新週期": "🔁 Intervalo de atualização do texto original",
+  "🔓 滑鼠穿透按鈕": "🔓 Botão de Clique através",
+  "🔠 自適字體按鈕": "🔠 Botão de fonte ajuste automático",
+  "首次設定精靈": "Assistente de Configuração",
+  "🧭 首次設定精靈": "🧭 Assistente de configuração",
+  "🧭 重新執行首次設定精靈": "🧭 Execute novamente o assistente de configuração",
+  "重新選擇用途、語言與離線包並測試收音。會關閉設定視窗（尚未按「套用」的變更不會儲存）。": "Escolha uso, idiomas e pacotes offline novamente e teste o áudio. Fechar Configurações (alterações ainda não aplicadas são descartadas).",
+  "介面語言：": "Linguagem da interface:",
+  "略過，稍後再設定": "Skip, marque mais tarde",
+  "上一步": "Voltar",
+  "下一步": "Próximo",
+  "完成": "Concluir",
+  "你主要想用來做什麼？": "Para quê você usará principalmente isso?",
+  "依用途套用合適的顯示方式，之後隨時可在工具列或 ⚙ 設定調整。": "Vamos escolher uma exibição adequada para o seu uso. Você pode alterá-la a qualquer momento na barra de ferramentas ou em Configurações ⚙.",
+  "🎧  開會": "🎧  Reuniões",
+  "Teams、Zoom、Google Meet 等線上會議": "Equipes, Zoom, Google Meet e outras reuniões online",
+  "翻譯對方說的話，並顯示講者名稱": "Traduz o que os outros dizem e mostra nomes de locutor",
+  "🎬  看影片": "🎬  Vídeos",
+  "YouTube、串流影音、線上課程": "YouTube, streaming, cursos online",
+  "使用精簡半透明的電影模式": "Utiliza o compacto e translúcido Modo cinema",
+  "🔁  雙向對話（對方＋我）": "🔁  Conversação bidirecional (eles + eu)",
+  "對方的話翻給我看、我說的話翻給對方": "As palavras deles se traduziram para mim; as minhas palavras se traduziram para eles.",
+  "要翻譯什麼語言？": "Quais idiomas?",
+  "選擇對方說的語言與你想看的字幕語言。": "Escolha o idioma em que está sendo falado e o idioma no qual você deseja legendas.",
+  "對方說的語言：": "Língua falada:",
+  "翻譯成：": "Traduzir para:",
+  "翻譯引擎：智慧自動": "Motor de tradução: Automático inteligente",
+  "翻譯引擎維持目前設定，可在 ⚙ 設定變更。": "O motor de tradução mantém a sua configuração atual (altere-a nas ⚙ Configurações).",
+  "✅ 需要的離線翻譯包已安裝。": "✅ Os pacotes offline necessários estão instalados.",
+  "斷網或線上服務暫時失敗時仍可翻譯；在背景下載，不影響使用。": "Continua traduzindo quando está off-line ou quando os serviços online falham. Faça downloads em segundo plano sem interromper você.",
+  "收音測試": "Teste de áudio",
+  "確認程式聽得到聲音。": "Certifique-se de que o aplicativo consiga ouvir áudio.",
+  "🔊 電腦播放的聲音（對方）": "🔊 Áudio computador (eles)",
+  "🎙 麥克風（我）": "🎙 Micrófono (eu)",
+  "🔔 播放測試音": "🔔 Teste de som do jogo",
+  "🎧 請戴耳機：雙向對話會同時收對方的聲音與你的麥克風，用喇叭外放時麥克風會收到對方的聲音，造成重複翻譯。": "🎧 Por favor, use fones de ouvido: o modo bidirecional ouve tanto do outro lado quanto seu microfone. Com locutores, seu microfone capta a voz deles e ela é traduzida duas vezes.",
+  "🎧 建議戴耳機。請播放一段有人說話的影片或加入會議，看到下方音量條跳動就表示收音正常。": "🎧 Fones de ouvido recomendados. Reproduza um vídeo com áudio ou participe de uma reunião; se a barra de nível abaixo se mover, a captura de áudio funciona.",
+  "請播放聲音，或按「播放測試音」…": "Toque algum áudio ou pressione \"Reproduzir som de teste\"…",
+  "請對著麥克風說幾句話…": "Diga algumas palavras no seu microfone…",
+  "✅ 有收到聲音，收音正常": "✅ Áudio recebido, captura funciona",
+  "✅ 離線翻譯包已下載完成": "✅ pacotes offline baixados",
+  "離線翻譯包已就緒": "Pacote offline pronto",
+  "離線翻譯包下載失敗": "Falha no download do pacote offline",
+  "✅ 設定完成，按 ▶ 開始翻譯": "✅ Configuração concluída. Pressione ▶ para começar a traduzir",
+  "⛔ 已強制中斷翻譯 — 所有音訊擷取與進行中翻譯已立即終止": "⛔ Fluxo de tradução interrompido — toda captura de áudio e tradução em progresso foram imediatamente interrompidos",
+  "⛔ 已強制中斷翻譯": "⛔ Fluxo de tradução parado",
+  "⛔ 正在強制中斷翻譯…": "⛔ Tradução de bloqueio por força…",
+  "對方": "Eles",
+  "我": "Eu",
+  "雙向對話": "bidirecional",
+  "• 雙向對話：系統音訊（對方）依設定方向翻譯，麥克風（我）自動反向翻譯給對方；建議戴耳機。": "• Conversação bidirecional: o áudio do sistema (eles) é traduzido na direção definida, o microfone (eu) é traduzido de volta para eles; recomenda-se fones de ouvido.",
+  "↺ 全部恢復預設快捷鍵": "↺ Redefina todos os atalhos para padrões",
+  "⛔ 強制中斷翻譯": "⛔ Parar a tradução por força",
+  "「雙向對話」模式下字幕卡與逐字稿顯示的講者標籤（對方＝系統音訊、我＝麥克風），並以不同顏色區分。": "Marcas do locutor exibidas nas legendas e na transcrição no modo bidirecional (eles = áudio do sistema, eu = microfone), cada uma com sua própria cor.",
+  "並丟棄與對方最近 12 秒內說過內容高度相似的句子。戴耳機最可靠。": "e interrompe frases muito semelhantes ao que disseram nos últimos 12 segundos. Fones de ouvido são os mais confiáveis.",
+  "互換來源與目標語言": "Trocar idiomas de origem e idioma de destino",
+  "停用這個快捷鍵（不向 Windows 註冊）。": "Desative este atalho de teclado (não registrado no Windows).",
+  "其他：右鍵點字幕卡片，可從該句點選詞彙加入專有名詞。": "Além disso: clique com o botão direito em uma carta de legendas para selecionar palavras dela para o glossário.",
+  "切換滑鼠穿透": "Alternar Clique através do mouse",
+  "切換雙向對話（對方＋我）": "Ativar conversação bidirecional (eles + eu)",
+  "切換電影模式": "Alternar Modo cinema",
+  "對方：": "Eles:",
+  "我：": "Eu:",
+  "強制中斷": "Paragem forçada",
+  "強制中斷目前辨識與翻譯": "Reconhecimento e tradução de corrente de parada forçada",
+  "強制立即中斷目前所有辨識與翻譯": "Imediatamente interrompa por força todo o reconhecimento e tradução.",
+  "快捷鍵": "atalhos de teclado",
+  "快速加入專有名詞": "Termo do glossário Quick-add",
+  "不使用": "Nenhum",
+  "於電影字幕工具列顯示「🔓 穿透」切換按鈕（也可用全域快捷鍵）。": "Exiba o alternador \"🔓 Clique através\" na barra de ferramentas do cinema (ou use o atalho de teclado global).",
+  "清除": "Limpo",
+  "用喇叭外放時，對方的聲音會被麥克風收進去而被誤當成「我」說的話。": "Com os locutores, sua voz é captada pelo seu microfone e confundida com o que você disse.",
+  "穿透": "Clique através",
+  "解除穿透": "Desligar clique através",
+  "設定視窗開著時全域快捷鍵暫停作用，按「套用」或「確定」後生效。": "Atalhos globais são suspensos enquanto as Configurações estão abertas; as alterações entram em vigor após Aplicar ou OK.",
+  "開啟後滑鼠可直接穿透點擊底部視窗": "Deixe que os cliques do mouse passem para a janela abaixo.",
+  "開啟後：對方說話期間（含 0.6 秒尾音）暫停處理麥克風，同時講話時以對方優先；": "Quando ativado: o microfone é pausado enquanto eles falam (mais 0,6 s), e eles têm prioridade se ambos falarem;",
+  "開始／暫停": "iniciar/pausar",
+  "開始／暫停翻譯": "Iniciar / pausar tradução",
+  "防回音：對方說話時暫停麥克風，並丟棄與對方剛說過內容相似的句子": "Echo guard: pause o microfone enquanto eles falam e interrompa frases semelhantes às que acabaram de dizer",
+  "隱藏": "esconder",
+  "隱藏／顯示字幕視窗": "Ocultar/exibir a janela de legendas",
+  "雙向對話標籤：": "Etiquetas bidirecional:",
+  "雙向對話防回音：": "Proteção de eco bidirecional:",
+  "預設": "Default",
+  "顯示 / 隱藏字幕視窗": "Exibir / ocultar janela de legendas",
+  "點一下欄位，直接按下想要的組合鍵即可（需搭配 Ctrl、Alt 或 Win；F13～F24 可單獨使用）。": "Clique em um campo e pressione a combinação de teclas que desejar (deve incluir Ctrl, Alt ou Win; as teclas F13–F24 podem ser usadas isoladamente).",
+  "點擊快速鍵": "Atalho de teclado",
+  "📘 加入專有名詞": "📘 Adicionar termo do glossário",
+  "🔁 雙向對話": "🔁 Bidirecional",
+  "🔁 雙向對話（對方＋我）": "🔁 Conversação bidirecional (eles + eu)",
+  "🔁 雙向對話（系統音訊＝對方、麥克風＝我，各自反向翻譯）": "🔁 Conversação bidirecional (áudio do sistema = eles, microfone = eu, cada um traduzindo o outro de forma oposta)",
+  "✅ 所有快捷鍵都可以使用": "✅ Todos os atalhos de teclado estão disponíveis",
+  "快捷鍵無法使用": "atalho de teclado indisponível",
+  "已關閉雙向對話": "Conversação bidirecional desligada",
+  "🔁 已切換為雙向對話（對方＋我）": "🔁 Passou para conversação bidirecional (eles + eu)",
+  "系統音訊＝對方、麥克風＝我，字幕以標籤與顏色區分（建議戴耳機）": "Áudio do sistema = eles, microfone = eu; as legendas são rotuladas e codificadas por cores (recomendam-se fones de ouvido)",
+  "需搭配 Ctrl、Alt 或 Win 鍵": "necessita Ctrl, Alt ou Win",
+  "無法辨識的按鍵": "chave não reconhecida",
+  "預設音訊裝置已移除，正在重新連接…": "Dispositivo de áudio padrão removido, reconectando…",
+  "偵測到新的音訊裝置，正在連接…": "Dispositivo de áudio novo detectado, conectando…",
+  "系統音訊：等待音訊裝置連線…（接上後會自動恢復）": "Áudio do sistema: aguardando dispositivo de áudio… (retoma automaticamente quando conectado)",
+  "麥克風：等待音訊裝置連線…（接上後會自動恢復）": "Micrófono: aguardando um dispositivo de áudio… (retoma automaticamente quando conectado)",
+  "🛟 自動恢復": "🛟 Recuperação automática",
+  "音訊中斷": "Áudio interrompido",
+  "音訊已中斷超過 30 秒仍未恢復，請檢查耳機或音訊裝置是否已連線。": "O áudio foi interrompido por mais de 30 segundos. Verifique se seu fone de ouvido ou dispositivo de áudio está conectado.",
+  "自動恢復紀錄：尚無（音訊中斷、睡眠喚醒、停擺時會自動恢復並記錄）": "Registro de recuperação automática: ainda nenhum (falhas de áudio, suspensões/ativizações e bloqueios são recuperados e registrados automaticamente)",
+  "💤 電腦已從睡眠喚醒，正在重新連接音訊…": "💤 Retomado do sono, reconectando áudio…",
+  "音訊裝置中斷": "queda de dispositivo de áudio",
+  "睡眠喚醒": "dormir/acordar",
+  "停擺救回": "resgate do galpão",
+  "Teams 重開": "Equipes reiniciam",
+  "音訊裝置中斷、電腦睡眠喚醒、有聲音卻沒有辨識結果、Teams 重開時會自動接回並記錄原因與秒數（logs\\recovery.jsonl）。": "O áudio é reconectado automaticamente após uma perda de dispositivo, sono/despertar, resultados sem reconhecimento de som ou reinicialização do Teams; cada recuperação é registrada com sua razão e duração (logs/recovery.jsonl).",
+  "智慧自動（AI 離線翻譯優先 → LM Studio / Ollama → 線上或離線翻譯）": "Automático inteligente (Tradução offline por IA primeiro → LM Studio / Ollama → tradução online ou offline)",
+  "離線翻譯（已下載的 AI 離線翻譯或語言包・完全免連網）": "Tradução offline (baixar Tradução offline por IA ou pacotes · totalmente offline)",
+  "• 智慧自動：已下載 AI 離線翻譯就優先使用；否則偵測 LM Studio / Ollama 本機模型，若未啟動則自動改用下方選定的免設定線上翻譯。": "• Automático inteligente: usa a Tradução offline por IA se for baixada; caso contrário, um modelo local do LM Studio/Ollama se estiver em execução, caso contrário, o serviço online sem configuração selecionado abaixo.",
+  "已下載 AI 離線翻譯就優先用它；否則偵測到本機 LM Studio／Ollama 就用本機模型，再來是免費線上翻譯；斷網或線上失敗時改用離線包。": "Usa a Tradução offline por IA primeiro se estiver baixada; caso contrário, usa um modelo local do LM Studio/Ollama, depois a Tradução Online grátis; os pacotes offline assumem o controle quando os serviços offline ou online falham.",
+  "AI 離線翻譯 (Hy-MT3)": "Tradução offline por IA (Hy-MT3)",
+  "🧠 AI 高品質離線翻譯（Hy-MT3）": "🧠 Tradução offline por IA de alta qualidade (Hy-MT3)",
+  "全語言互譯，品質勝過 Google 翻譯；有 NVIDIA 顯卡每句約 0.2 秒": "Traduz entre todas as línguas, melhor que o Google Tradutor; cerca de 0,2 s por frase com uma placa gráfica NVIDIA",
+  "⚠ AI 離線翻譯無法啟動，改用其他翻譯引擎（詳情見 log）": "⚠ A Tradução offline por IA não pôde iniciar; está utilizando outro motor de tradução (ver registro)",
+  "🧠 AI 離線翻譯啟動中，就緒前先用其他翻譯引擎…": "🧠 Iniciando Tradução offline por IA; usando outro motor até que esteja pronto…",
+  "品質勝過免費線上翻譯、完全離線；偵測到 NVIDIA 顯卡，每句約 0.2 秒。下載期間先用其他翻譯。": "Melhor do que a tradução Online grátis e totalmente offline; GPU NVIDIA detectada, cerca de 0,2 s por frase. Outros motores são usados enquanto ele faz o download.",
+  "沒有偵測到 NVIDIA 顯卡：要用 CPU 執行，每句約 1.5 秒以上，速度不夠時會自動改用其他翻譯。": "Nenhuma GPU NVIDIA detectada: roda na CPU em 1,5 s ou mais por frase; outros motores são usados automaticamente se for muito lento.",
+  "✅ AI 高品質離線翻譯已安裝。": "✅ A Tradução offline por IA de alta qualidade está instalada.",
+  "正在解壓縮推論程式…": "Extraindo o programa de inferência…",
+  "⚠ AI 離線翻譯意外結束，改用其他翻譯引擎（下一句會自動重啟一次）": "⚠ A Tradução offline por IA parou inesperadamente; está usando outro motor (ele reinicia automaticamente uma vez)",
+  "正在驗證語言包…": "Verificando o pacote de idioma…",
+  "語言包缺少 metadata.json": "O pacote de idioma está sem metadados.json",
+  "推論程式壓縮檔缺少 llama-server.exe": "O arquivo do programa de inferência está faltando llama-server.exe",
+  "✏️ 改名…": "✏️ Renomear…",
+  "🔗 合併到…": "🔗 Juntar-se a…",
+  "同一個人被拆成兩個語者時，把這位併到另一位（之後的句子也會算同一人）": "Quando uma pessoa é dividida em dois locutores, combine este com o outro (frases posteriores contam como a mesma pessoa)",
+  "📝 會後摘要…": "📝 Resumo da reunião…",
+  "用已設定的本機 LLM 或雲端 API 整理會議重點、決議與待辦；送到雲端前每次都會先問": "Use seu LLM local configurado ou API na nuvem para listar destaques, decisões e tarefas pendentes; faz essa pergunta sempre antes de enviar qualquer coisa para a nuvem.",
+  "選擇要摘要的逐字稿": "Escolha uma transcrição para resumir",
+  "逐字稿 (*.jsonl *.txt)": "Transcrições (*.jsonl *.txt)",
+  "傳送到雲端？": "Enviar para a nuvem?",
+  "會議內容會離開這台電腦，並依該服務的條款處理。要繼續嗎？": "O conteúdo da reunião deixará este PC e será tratado de acordo com os termos desse serviço. Continuar?",
+  "（每次產生摘要都會再問一次）": "(Você será solicitado toda vez que fizer um resumo)",
+  "會後摘要需要一個大型語言模型，但目前沒有找到可用的：": "O Resumo da reunião precisa de um modelo de linguagem grande, mas nenhum está disponível no momento:",
+  "• 本機：開啟 LM Studio 或 Ollama 並載入模型（資料不離開電腦），或": "• Local: abra o LM Studio ou Ollama e carregue um modelo (os dados ficam neste PC), ou",
+  "• 雲端：在「設定 → 翻譯」選 OpenAI／Gemini 等並填 API 金鑰，或在語音辨識填 Groq／OpenAI 金鑰。": "• Nuvem: em Configurações → Tradução, escolha OpenAI / Gemini etc. e insira uma chave de API, ou insira uma chave Groq / OpenAI para reconhecimento de fala.",
+  "設定好之後再按一次「📝 會後摘要…」。": "Então, pressione novamente \"📝 Resumo da reunião…\".",
+  "會後摘要": "Resumo da reunião",
+  "這份逐字稿沒有可摘要的句子。": "Esta transcrição não tem frases para resumir.",
+  "無法讀取逐字稿": "Não consigo ler a transcrição",
+  "會後摘要失敗": "Falha no Resumo da reunião",
+  "摘要沒有完成：": "O resumo não estava concluído:",
+  "LLM 回傳空白內容": "O LLM retornou uma resposta vazia.",
+  "模型只回了思考過程，沒有寫出摘要（推理模型）。請在 LM Studio／Ollama 改用一般的指令模型。": "O modelo retornou apenas seu raciocínio e não escreveu nenhum resumo (modelo de raciocínio). Por favor, altere para um modelo de instrução regular no LM Studio / Ollama.",
+  "✅ 沒有其他翻譯可用，先用 AI 離線翻譯（在這台電腦上比較慢）": "✅ Não há outra opção que possa traduzir agora; usando Tradução offline por IA (lenta neste PC)",
+  "AI 離線翻譯正在啟動，請稍候": "A Tradução offline por IA está começando, por favor espere",
+  "⚠ AI 離線翻譯正在啟動，請稍候": "⚠ A Tradução offline por IA está começando, por favor espere",
+  "顯示卡記憶體不足，可能被其他程式佔用": "Memória gráfica insuficiente; possivelmente utilizada por outros programas",
+  "⚠ 顯示卡記憶體不足，可能被其他程式佔用": "⚠ Memória gráfica insuficiente; possivelmente utilizada por outros programas",
+  "原因不明": "razão desconhecida",
+  "⚠ 原因不明": "⚠ razão desconhecida",
+  "選擇逐字稿…": "Escolha transcrição…",
+  "改用其他場會議的逐字稿匯出字幕": "Exportar legendas de uma transcrição de outra reunião",
+  "逐字稿：還沒有（開始翻譯後會自動產生）": "Transcrição: ainda nenhuma (criada automaticamente assim que você começar a traduzir)",
+  "匯出字幕": "Exportar legendas",
+  "還沒有逐字稿可以匯出（開始翻譯後會自動產生）。": "Ainda não há transcrição para exportar (uma é criada automaticamente assim que você começa a traduzir).",
+  "已鎖定最上層（點擊取消）": "Sempre no topo (clique para desligar)",
+  "鎖定最上層（浮在影片／會議上方）": "Sempre no topo (sobre vídeos / reuniões)",
+  "📖 原文開關 (預設)": "📖 Comutador original (padrão)",
+  "於電影字幕工具列顯示「原文」按鈕，一鍵切換是否顯示外語原文（關閉後只顯示譯文，倍速看片更好讀）。": "Exibir um botão \"Original\" na barra de ferramentas do cinema para ativar ou desativar a linha de idioma original (desativado = apenas tradução, mais fácil de ler em alta velocidade de reprodução).",
+  "📖 原文：開": "📖 Original: sim",
+  "📖 原文：關": "📖 Original: não",
+  "目前顯示外語原文：點擊改成只顯示譯文": "Exibindo o texto original: clique para exibir apenas a tradução",
+  "目前只顯示譯文：點擊恢復顯示外語原文": "Exibir apenas a tradução: clique para mostrar o texto original novamente",
+  "收起整條電影工具列（不是隱藏原文；要只看譯文請按「📖 原文」）。滑鼠移入視窗右上角或從系統匣可隨時恢復": "Ocultar toda a barra de ferramentas do cinema (isso não oculta o original; use \"📖 Original\" apenas para tradução). Traga-a de volta a partir do canto superior direito ou da bandeja",
+  "原": "Orig",
+  "講到完整子句就先預覽翻譯（橘字），翻好後變白字": "Pré-visualize cada cláusula finalizada imediatamente (laranja), ficando branca quando traduzida",
+  "只有新的一段子句（逗號、句號處）或很長沒停的句子才送去預翻譯，不會每次辨識都翻。": "Somente uma nova cláusula (em um ponto-e-vírgula ou ponto final) ou uma frase longa e ininterrupta é enviada para pré-visualização, não todos os resultados de reconhecimento.",
+  "• 只用在不按次計費的引擎：AI 離線翻譯、離線包、LM Studio／Ollama、免費線上翻譯。": "• Apenas com motores que não cobram por solicitação: Tradução offline por IA, pacotes offline, LM Studio / Ollama, tradução Online grátis.",
+  "• 付費雲端 API 不會預翻譯（避免多花錢）；勾了上面「未停頓也預覽翻譯」時改用那個模式。": "• As APIs de nuvem pagas nunca fazem pré-visualização (para evitar custos adicionais); se o item \"Pré-visualizar tradução antes das pausas\" acima estiver marcado, esse modo será usado em seu lugar.",
+  "每句至少顯示到讀完才換下一句（依語速自動調整，講太快時暫時多一行）": "Mantenha cada linha até que ela possa ser lida (adapta-se ao ritmo de fala; adiciona uma linha temporária quando a fala é muito rápida)",
+  "翻譯剛出來就被下一句擠掉時打開：每句至少留 1.2 秒以上（句子越長留越久），": "Ative se uma tradução desaparecer assim que aparecer: cada linha permanece por pelo menos 1,2 s (linhas mais longas permanecem por mais tempo),",
+  "看影片開倍速（例如 1.75 倍）時自動縮短；講太密時舊句子暫時淡淡地多留一行，絕不落後超過一句。": "Menor quando assiste a vídeos em velocidade maior (por exemplo, 1,75x); quando a fala é muito densa, a linha anterior permanece desfocada por um momento, nunca mais de uma linha atrás.",
+  "同一人很快接著講的短句合併成一句顯示": "Combine frases curtas que o mesmo locutor diz uma após a outra",
+  "同一位講者 1 秒內接著講的短句（例如「好。」「我們開始吧。」）合併成一張字幕卡，減少畫面跳動。": "Frases curtas do mesmo locutor em até 1 segundo (por exemplo: \"OK.\" \"Vamos começar.\") compartilham uma carta, então a tela não salta tanto.",
+  "原文顏色導讀：剛辨識到的字全亮、較舊的字半透明": "Leitura da fonte: palavras mais recentes reconhecidas brilhantes, palavras mais antigas desbotadas",
+  "原文跟著講者講到哪亮到哪：最新辨識到的幾個字全亮，之前的字半透明，方便對照聽到的位置。預設關閉。": "A linha de fonte acende quando o locutor fala: as palavras mais novas estão brilhantes e as palavras anteriores desbotadas, para que você possa acompanhar onde elas estão. Desligada por padrão.",
+  "管理學到的修正…": "Gerenciar correções aprendidas…",
+  "學到的修正（v3.15）：": "Correções aprendidas (v3.15):",
+  "右鍵字幕卡選「修正這句」改過的錯字與譯法會記下來，之後自動套用；在這裡查看、刪除或全部清除。只存在這台電腦，不會上傳。": "Os erros de digitação e as traduções que você corrige por meio do clique direito › Corrija esta frase são memorizados e aplicados automaticamente a partir daí. Veja, exclua ou limpe-os aqui. Armazenados apenas neste PC, nunca enviados para o upload.",
+  "修正這句字幕": "Corrija esta legendas",
+  "直接改錯字或譯法，EI 會記住你的修正，之後自動套用（只存在這台電腦）。": "Corrija o erro de digitação ou a tradução diretamente. O EI lembra sua correção e a aplica automaticamente a partir de agora (armazenada apenas neste PC).",
+  "原文：": "original:",
+  "譯文：": "Tradução:",
+  "要記住的修正：": "Correções a serem lembradas:",
+  "（還沒有修改）": "(nada mudou ainda)",
+  "加入專有名詞…": "Adicionar ao glossário…",
+  "從這句挑詞加進詞彙表：辨識時會優先聽成這個詞，翻譯時照你指定的譯法": "Selecione palavras desta frase para o glossário: reconhecimento favorece-as e tradução usa a sua formulação",
+  "學到的修正…": "Correções aprendidas…",
+  "套用並記住": "Aplique e lembre-se",
+  "學到的修正": "Correções aprendidas",
+  "右鍵字幕卡選「修正這句」時記住的內容；只存在這台電腦，不會上傳。": "O que foi lembrado do clique direito › Corrija esta frase. Armazenado apenas neste PC, nunca enviado.",
+  "類型": "Tipo",
+  "原本": "Era",
+  "改成": "Agora",
+  "刪除選取": "Excluir selecionado",
+  "全部清除": "Limpar tudo",
+  "確定要清除所有學到的修正嗎？這個動作不能復原。": "Limpar todas as correções aprendidas? Isso não pode ser desfeito.",
+  "辨識修正": "Correção de reconhecimento",
+  "翻譯記憶": "Memória de tradução",
+  "譯文用詞": "Texto de tradução",
+  "不用了": "Não, obrigado",
+  "加入": "Adicionar",
+  "常聽到的縮寫與會議名單上的名字，建議加入專有名詞": "Sugerir adicionar siglas frequentes e nomes de lista de reuniões ao glossário",
+  "會議中同一個縮寫或英文名字出現 3 句以上、或 Teams 名單上的名字還不在專有名詞時，字幕區上方會出現一次建議，按「加入」就好；按「不用了」以後不再建議這個詞。": "Quando o mesmo acrônimo ou nome em inglês aparece em 3+ frases, ou os nomes da escalação do Teams ainda não estão no glossário, uma sugestão única aparece acima das legendas. Clique em Adicionar para adicioná-la; Não, obrigado pára de sugerir essa palavra.",
+  "👍 翻得好": "👍 Boa tradução",
+  "👎 翻得不好（會後校對優先看）": "👎 Tradução ruim (verificada pela primeira vez na Revisão)",
+  "✏ 修正這句…": "✏ Corrija esta frase…",
+  "✏ 修正這句…（講完才能改）": "✏ Corrija esta frase... (após terminar)",
+  "📘 加入專有名詞…": "📘 Adicionar ao glossário…",
+  "👍 已記下": "👍 Observado",
+  "👎 已標記，會後校對會優先看這句": "👎 Marcado; a Revisão verificará esta frase primeiro",
+  "常誤聽為：": "Frequentemente ouvido errado como:",
+  "選填：辨識常聽錯成什麼，用逗號分隔（例如 Ava、阿佛）": "Opcional: o reconhecimento que muitas vezes se ouve em vez disso, separado por vírgula (por exemplo, Ava)",
+  "之後辨識出這些寫法會自動改成上面的專有名詞（只存在這台電腦，可在設定「管理學到的修正」刪除）": "Essas grafias serão alteradas para o termo acima a partir de agora (armazenadas apenas neste PC; exclua-as em Configurações › Gerenciar correções aprendidas)",
+  "跟專有名詞一樣": "mesmo que o termo",
+  "太長": "muito longo",
+  "中文至少要 2 個字": "O chinês precisa de pelo menos 2 caracteres",
+  "一般小寫英文字需要上下文（請照字幕上的寫法，或用右鍵「修正這句」）": "Uma palavra comum minúscula precisa de contexto (digite-a conforme aparece nas legendas, ou use clique direito › Corrija esta frase)",
+  "會後校對": "Revisão",
+  "校對完成，沒有找到明確的錯誤。": "Revisão concluída; nenhum erro evidente encontrado.",
+  "AI 找到下面這些可能聽錯／翻錯的句子。勾選要記住的（預設只勾你會議中標 👎 的），EI 之後會自動套用；只存在這台電腦。": "A IA encontrou essas frases que podem ser ouvidas errado ou traduzidas de forma incorreta. Marque as que você deve lembrar (apenas aquelas que você marcou 👎 são marcadas por padrão); o EI aplicará-as automaticamente. Armazenadas apenas neste PC.",
+  "記住": "Manter",
+  "原文 → 改成": "original → corrigido",
+  "譯文 → 改成": "Tradução → corrigida",
+  "原因": "Motivo",
+  "全選": "Selecionar tudo",
+  "產生會議摘要": "Criar resumo da reunião",
+  "開始": "Iniciar",
+  "再試一次用顯示卡辨識…": "Tentando reconhecer a placa de vídeo novamente…",
+  "背景全部就緒（顯示卡暫時不能用，語音辨識先用 CPU），可按「▶ 開始翻譯」": "Tudo está pronto (a placa de vídeo não está disponível por enquanto, então o reconhecimento usa a CPU); pressione \"▶ Iniciar\"",
+  "顯示卡暫時不能用，改用 CPU 辨識…": "A placa de vídeo está indisponível por enquanto; estamos usando a CPU para reconhecimento…",
+  "語音辨識改用 CPU": "Recognição de fala transferida para a CPU",
+  "⚠ 顯示卡暫時不能用（可能是顯示卡記憶體被其他程式占滿，例如 LM Studio），語音辨識先用 CPU，會比較慢。關掉占用顯示卡的程式後，停止再開始翻譯就會改回顯示卡。": "⚠ A placa de vídeo está indisponível por enquanto (sua memória pode estar cheia devido a outro programa, por exemplo, LM Studio), então o reconhecimento usa a CPU e será mais lento. Feche o programa usando a placa de vídeo, depois pare e inicie a tradução para voltar.",
+  "🤖 會議助理": "🤖 Assistente de reunião",
+  "🤖 會議助理（重點與待辦）": "🤖 Assistente de reunião (pontos-chave e itens de ação)",
+  "會議進行中整理重點與待辦，一鍵複製到 Teams／Email": "Coleta pontos-chave e itens de ação durante a reunião; copia para Teams/Email com um clique",
+  "會議助理 — 重點與待辦": "Assistente de reunião — pontos-chave e itens de ação",
+  "會議進行中，用你已設定的 AI（本機 LM Studio／Ollama，或雲端 API）每隔一陣子整理重點與待辦。只整理這場會議，不會自動寄出任何東西。": "Durante a reunião, a IA que você já configurou (LM Studio local/Ollama ou uma API na nuvem) resume pontos-chave e itens de ação de vez em quando. Apenas esta reunião é usada, e nada é enviado automaticamente nunca.",
+  "會議中自動整理": "Resuma automaticamente durante a reunião",
+  "立即整理": "Resuma agora",
+  "把還沒整理的句子馬上整理一次": "Resuma as frases que ainda não foram incluídas imediatamente",
+  "複製到 Teams": "Cópia para Teams",
+  "複製成有標題和項目符號的格式，到 Teams 聊天或 Outlook 直接貼上": "Copiar com cabeçalhos e marcadores; colar diretamente em uma conversa do Teams ou Outlook",
+  "寄 Email…": "E-mail…",
+  "開啟郵件程式的新郵件（主旨與內容已填好），不會自動寄出": "Abre uma nova mensagem no seu aplicativo de e-mail, com o assunto e o texto preenchidos; nada é enviado automaticamente.",
+  "複製純文字": "Copiar como texto simples",
+  "勾選上面開始整理": "Marque a caixa acima para começar",
+  "還沒有內容。會議中累積幾句話後會自動整理；也可以按「立即整理」。": "Ainda nada. Ele resume automaticamente após algumas frases; você também pode pressionar \"Resumir agora\".",
+  "還沒有內容。": "Ainda nada.",
+  "已複製，到 Teams 或 Outlook 按 Ctrl+V 貼上": "Copiado; pressione Ctrl+V no Teams ou Outlook para colar",
+  "已複製純文字": "Copiado como texto simples",
+  "內容太長放不進郵件連結：已複製，在新郵件裡按 Ctrl+V 貼上": "Demasiado longo para um link de e-mail: copiado; pressione Ctrl+V na nova mensagem",
+  "找不到預設的郵件程式：內容已複製，請貼到郵件裡": "Nenhuma aplicação de e-mail padrão encontrada: copiada; cole-a em um e-mail",
+  "會議助理需要一個大型語言模型，但目前沒有找到可用的：開啟 LM Studio 或 Ollama 並載入模型（資料不離開電腦），或在「設定 → 翻譯」選 OpenAI／Gemini 等並填 API 金鑰。": "O Assistente de reunião precisa de um modelo de linguagem grande, mas nenhum está disponível: abra o LM Studio ou Ollama e carregue um modelo (os dados ficam neste PC), ou escolha OpenAI/Gemini etc. nas Configurações › Tradução e insira uma chave de API.",
+  "已暫停": "Pausado",
+  "沒有同意送到雲端，會議助理沒有開": "O envio para a nuvem não foi aprovado, então o Assistente de reunião está desligado.",
+  "這場會議沒有同意送到雲端，會議助理沒有開": "Enviar para a nuvem não foi aprovado para esta reunião, então o Assistente de reunião está desligado.",
+  "整理中…": "Resumindo…",
+  "這次整理失敗（模型沒有照格式回答），下次會再試": "Esta atualização falhou (o modelo não respondeu no formato esperado); tentará novamente na próxima vez.",
+  "逐字稿中心": "Centro de Transcrições",
+  "🗂 逐字稿中心": "🗂 Centro de Transcrições",
+  "過去的會議一場一場列出來：跨場搜尋、複製（可不含時間）、匯出 Word／雙語字幕": "Reuniões passadas uma por uma: busca em todas as reuniões, copiar (opcionalmente sem marcações de tempo), exportar para Word / legendas bilíngues",
+  "搜尋所有會議：原文、譯文、講者都找（空白分開＝每個詞都要有；繁簡都可以）": "Procurar todas as reuniões: original, tradução e locutor (separados por espaço = todas as palavras devem aparecer)",
+  "🔍 搜尋": "🔍 Buscar",
+  "重新整理": "Atualizar",
+  "開啟資料夾": "Abrir pasta",
+  "雙語": "Bilíngue",
+  "內容：": "Conteúdo:",
+  "含時間": "Marcadores de tempo",
+  "含講者": "Locutores",
+  "📋 複製這場": "📋 Copie esta reunião",
+  "📄 匯出 Word…": "📄 Exportar Word…",
+  "🎬 匯出字幕 .srt…": "🎬 Exportar legendas .srt…",
+  "📋 複製原文": "📋 Copiar original",
+  "📋 複製譯文": "📋 Copiar tradução",
+  "📋 複製雙語": "📋 Copiar bilíngue",
+  "📋 已複製": "📋 Copiado",
+  "精簡": "Mínimo",
+  "會議": "Encontro",
+  "完整": "Completo",
+  "出廠預設": "Padrão da fábrica",
+  "自訂（目前的勾選）": "Personalizado (batimentos atuais)",
+  "⚡ 工具列一鍵設定：": "⚡ Preajuste da barra de ferramentas:",
+  "一次決定主視窗與電影模式工具列要顯示哪些按鈕：精簡＝只留開始翻譯一定會用到的；會議＝加上講者、鎖定視窗、翻譯引擎、置頂、穿透；完整＝全部顯示；出廠預設＝跟新安裝一樣。選了之後下面的勾選仍可再微調（會顯示「自訂」）。": "Escolha quais botões as barra de ferramentas da janela principal e do cinema exibem de uma só vez: Mínimo = apenas o que você precisa para começar a traduzir; Reunião = adiciona locutores, travamento da janela, motor de tradução, sempre em cima e Clique através; Total = tudo; Padrão de fábrica = igual ao de uma instalação nova. Você ainda pode ajustar os marcadores abaixo (exibidos como Personalizado).",
+  "中文": "Chinês",
+  "英文": "Inglês",
+  "雙向對話時把我說的話用英文念進 Teams（本機 Kokoro 語音，不上網）": "No chat bidirecional, fale minhas palavras no Teams em inglês (voz local Kokoro, offline)",
+  "🔊 念給對方聽（英文語音）": "🔊 Ler para o outro lado",
+  "• 沒裝 VB-CABLE：從喇叭播放，Teams 分享畫面時勾選「包含電腦音效」對方才聽得到。": "• Sem VB-CABLE: reproduz nos seus locutores; eles ouvem apenas se você compartilhar sua tela no Teams com \"Incluir som do computador\".",
+  "• 裝了免費的 VB-CABLE：語音念到「CABLE Input」，Teams 的麥克風選「CABLE Output」；": "• Com o VB-CABLE gratuito: a voz vai para \"CABLE Input\"; escolha \"CABLE Output\" como microfone no Teams;",
+  "下載／管理語音包": "Baixar / gerenciar pacote de voz",
+  "取得 VB-CABLE（免費虛擬麥克風）": "Obtenha VB-CABLE ( microfone virtual gratuito)",
+  "同時把你的真麥克風轉送過去，對方照常聽得到你本人（念的時候只送語音）。要開著本 App 才有轉送。": "  Seu microfone real também é encaminhado, então eles ainda te ouvem (apenas a voz enquanto fala). O encaminhamento funciona apenas enquanto este aplicativo está aberto.",
+  "念出我最新一句（英文語音給對方聽）": "Fale minha última frase (voz em inglês para eles)",
+  "念給對方聽：": "Ler para o outro lado:",
+  "念給對方聽：念出我最新一句的英文": "Ler para o outro lado: diga a versão em inglês da minha última frase",
+  "念給對方聽：把我說的話用英文語音念進 Teams（本機語音，不上網）": "Ler para o outro lado: dizer as minhas palavras no Teams em voz inglesa (voz local, off-line)",
+  "我說完一句就自動念（關閉時按 🔊 或快捷鍵才念）": "Fale automaticamente após cada uma das minhas frases (caso contrário, pressione 🔊 ou o atalho de teclado)",
+  "按工具列 🔊、設定快捷鍵或右鍵字幕卡「🔊 念給對方聽」念出最新一句；也可以設成說完自動念。": "Pressione 🔊 na barra de ferramentas, um atalho de teclado ou clique com o botão direito em uma carta → \"🔊 Ler para o outro lado\" para falar a última frase; ou fale automaticamente.",
+  "用 VB-CABLE 時把我的麥克風也轉送過去（對方照常聽得到我本人說話）": "Com a VB-CABLE, também envio meu microfone (eles ainda ouvem minha fala)",
+  "第一次使用要下載語音包（約 124 MB，只下載一次）。": "Na primeira vez, baixe o pacote de voz (~124 MB, uma vez).",
+  "自動念：": "Fala automática:",
+  "試聽": "Pré-visualização",
+  "語音包與虛擬麥克風：": "Pacote de voz e microfone virtual:",
+  "語音與語速：": "Voz e velocidade:",
+  "雙向對話時，把「我」說的話翻成的英文用本機 Kokoro 語音念出來，送進 Teams：": "No chat bidirecional, a tradução em inglês do que eu digo é falada com uma voz local de Kokoro no Teams:",
+  "麥克風轉送：": "Repasse de microfone:",
+  "🔊 念給對方聽還沒開：到 ⚙ 設定 →「音訊、辨識與語者」開啟": "🔊 Ler para o outro lado desligado: ligue-o em ⚙ Configurações → \"Áudio, reconhecimento e locutor\"",
+  "🔊 請先下載「念給對方聽（英文語音）」語音包": "🔊 Baixe primeiro o pacote \"Ler para o outro lado (voz em inglês)\".",
+  "🔊 還沒有可以念的英文句子（雙向對話時念「我」說的話的英文）": "🔊 Ainda não há frase em inglês para falar (no chat bidirecional, ela fala o inglês do que eu disse)",
+  "🔊 正在載入語音（第一次約 1 秒）…": "🔊 Carregando a voz (cerca de 1 s na primeira vez)...",
+  "🔊 沒有偵測到 VB-CABLE：從喇叭播放（Teams 分享畫面時勾選「包含電腦音效」對方才聽得到）": "🔊 VB-CABLE não encontrado: reproduzindo nos locutores (compartilhe sua tela no Teams com \"Incluir som do computador\" para que eles ouçam)",
+  "🔊 念給對方聽：找不到播放裝置": "🔊 Ler para o outro lado: sem dispositivo de reprodução",
+  "念給對方聽：找不到播放裝置": "Ler para o outro lado: sem dispositivo de reprodução",
+  "停止念": "Pare de falar",
+  "語音包：已安裝": "Pacote de voz: instalado",
+  "VB-CABLE：已安裝（Teams 麥克風選「CABLE Output」）": "VB-CABLE: instalado (selecione \"Saída CABLE\" como microfone do Teams)",
+  "VB-CABLE：沒有偵測到（改從喇叭播放；Teams 分享畫面時勾選「包含電腦音效」）": "VB-CABLE: não encontrado (toca nos locutores; compartilhe sua tela no Teams com \"Incluir som do computador\")",
+  "請先下載語音包": "Baixe primeiro o pacote de voz",
+  "語音輸出打不開": "A saída de voz não conseguiu abrir",
+  "試聽中…": "Pré-visualizando...",
+  "女聲（美式）": "Feminino (EUA)",
+  "男聲（美式）": "Masculino (EUA)",
+  "女聲（英式）": "Feminino (Reino Unido)",
+  "男聲（英式）": "Masculino (Reino Unido)",
+  "語速 ": "Velocidade ",
+  " 倍": "×",
+  "；": "; ",
+  "Teams 行程已重啟": "Processo do Teams reiniciado",
+  "找不到音訊裝置": "Dispositivo de áudio não encontrado",
+  "音訊裝置開啟失敗": "Falha ao abrir o dispositivo de áudio",
+  "電腦睡眠喚醒": "PC acordou do sono",
+  "顯卡": "GPU",
+  "LLM 輸出夾帶翻譯說明文字": "A saída do LLM incluía notas do tradutor.",
+  "第三方授權": "Licenças de terceiros",
+  "開啟本程式使用的開源軟體、模型與其授權清單。": "Abra a lista de softwares e modelos de código aberto utilizados por este aplicativo, juntamente com suas licenças.",
+  "LLM 沒有輸出譯文": "O LLM não retornou nenhuma tradução",
+  "LLM 輸出不是中文（夾帶日文假名或韓文）": "O resultado do LLM não era chinês (contendia kanjis japoneses ou coreanos)",
+  "LLM 輸出不是日文": "O resultado do LLM não era japonês.",
+  "LLM 輸出不是韓文": "O resultado do LLM não era coreano.",
+  "LLM 輸出夾帶中日韓文字（目標不是中日韓）": "Saída do LLM continha texto chinês/japonês/coreano (alvo não é CJK)",
+  "LLM 輸出夾帶前文": "A saída do LLM repetiu uma frase anterior.",
+  "LLM 輸出沒有翻成目標語言（整句英文）": "A saída do LLM não foi traduzida para o idioma de destino (tudo em inglês)",
+  "• 實測顯示卡功耗約從 40 W 降到 24 W（跟沒開 App 差不多），定稿延遲不變。": "• A potência da GPU medida cai de cerca de 40 W para 24 W (aproximadamente a mesma que com o aplicativo fechado); a latência na sentença final permanece inalterada.",
+  "• 恢復顯示後 0.5 秒內接上；隱藏期間的句子會提示「隱藏期間 N 句」，按一下在逐字稿裡看。": "• Texto ao vivo retoma em até 0,5 s após a janela ser exibida novamente; frases do período em que estava oculto mostram uma nota \"N linhas enquanto oculto\" — clique nela para vê-las na transcrição.",
+  "• 雙向對話模式不省（防回音需要暫時辨識）。": "• Não aplicado no modo bidirecional (o bloqueador de eco requer reconhecimento em tempo real).",
+  "字幕視窗藏到系統匣或縮小時，暫停「邊講邊出字」的暫時辨識與預翻譯，每句講完照常辨識、翻譯、存逐字稿。": "Enquanto a janela de legendas está oculta na bandeja ou minimizada, o reconhecimento ao vivo (durante a fala) e a pré-visualização de tradução param; cada frase concluída ainda é reconhecida, traduzida e salva na transcrição.",
+  "視窗隱藏或縮小時省電（只做講完一句的辨識與翻譯）": "Economize energia quando a janela estiver oculta ou minimizada (somente frases concluídas são reconhecidas e traduzidas)",
+  "LLM 輸出夾帶標籤": "O resultado do LLM continha tags de marcação.",
+  "チャンネル登録お願いします": "チャンネル登録お願いします",
+  "チャンネル登録よろしくお願いします": "チャンネル登録よろしくお願いします",
+  "⏲ 字幕自動消失開關": "⏲ Ativar/desativar legendas automáticas",
+  "字幕自動消失秒數：": "Limpar automaticamente após (segundos):",
+  "於電影字幕工具列顯示「⏲ 自動消失」按鈕，一鍵開關「沒有下一句時字幕自動消失」（秒數在上方設定）。": "Exiba um botão \"⏲ Auto-limpar\" na barra de ferramentas do cinema para ativar \"Limpar legendas quando não há nova frase seguinte\" (os segundos são definidos acima).",
+  "最後一句出現（或更新）後過多久沒有下一句就消失，預設 6 秒。": "Por quanto tempo após a última frase aparecer (ou ser atualizada) sem uma nova antes que as legendas sejam exibidas claramente? Padrão: 6 s.",
+  "沒有下一句時字幕自動消失": "Legendas claras quando não há nova frase seguinte",
+  "電影模式超過下面設定的秒數沒有下一句，畫面上的字幕自動消失（看片時對白結束不會一直留著字）；下一句一出來就照常顯示，逐字稿不受影響。": "No Modo cinema, quando não chega uma nova frase para os segundos definidos abaixo, as legendas na tela são removidas (para que as linhas não permaneçam após o fim do diálogo). A próxima frase é exibida como de costume; a transcrição não é afetada.",
+  "點擊開啟：沒有下一句時字幕自動消失（秒數在設定調整）": "Clique para ativar: legendas desativadas quando não há nova frase seguinte (segundos nas Configurações)",
+  "目前沒有下一句時字幕會自動消失：點擊關閉（秒數在設定調整）": "Legendas estão claras no momento em que não há nova frase seguinte: clique para desligar (segundos nas Configurações)",
+  "成語、英文片語差一個字時自動改回正確寫法": "Idiomas e frases em inglês que estão um pouco errados, auto-corrigidos",
+  "成語／片語校正：": "Correção de idiom/expressão:",
+  "辨識結果裡差一個字的四字成語（蕩然無效 → 蕩然無存、雷利風行 → 雷厲風行），": "Correções de expressões idiomáticas chinesas compostas por quatro caracteres, reconhecidas com um caractere errado (蕩然無效 → 蕩然無存, 雷利風行 → 雷厲風行),",
+  "或聽錯一個詞的英文片語（nip it in the butt → nip it in the bud）自動改回正確寫法。": "e frases em inglês com uma palavra ouvido errado (nip it in the butt → nip it in the bud).",
+  "全部在本機查表，不會變慢；你用「修正這句」教過的改法永遠優先。": "Funciona localmente sem atraso adicional; corrige o que você ensinou, e \"Corrija esta frase\" sempre funciona.",
+  "🔎 線上查譯名": "🔎 Procure online",
+  "到 Wikidata／維基百科查常見譯名。只會送出上面「專有名詞」那一個詞，不會送出字幕或逐字稿。": "Procura renderizações comuns no Wikidata/Wikcionário. Apenas o termo no campo acima é enviado — nunca legendas ou transcrições.",
+  "查詢中…": "Olhando para cima…",
+  "查無結果，請直接輸入譯法。": "Nenhum resultado. Dig a tradução você mesmo.",
+  "線上資料來源暫時拒絕查詢（這個網路查詢太頻繁），請稍後再試，或直接輸入譯法。": "A fonte online está recusando solicitações por enquanto (muitas demais vindo desta rede). Tente novamente mais tarde ou digite a tradução você mesmo.",
+  "連不上線上資料來源，請確認網路，或直接輸入譯法。": "Não consigo acessar a fonte online. Verifique sua rede ou digite a tradução você mesmo.",
+  "線上資料來源回傳的內容看不懂，請直接輸入譯法。": "A fonte online retornou algo inesperado. Digite a tradução você mesmo.",
+  "只能查一個詞（60 個字以內）。": "Apenas um único termo (até 60 caracteres) pode ser pesquisado.",
+  "維基百科": "Wikipédia",
+  "最近的字幕裡像這個詞的寫法（勾選才會加進「常誤聽為」）：": "Erros de grafia nas legendas recentes que soam como este termo (marque para adicionar ao \"Muitas vezes ouvido errado como\"):",
+  "看影片時，從畫面上的名牌自動填講者名字": "Ao assistir vídeos, preencha os nomes dos locutores nas placas de nome na tela.",
+  "影片名牌：": "Cartões de nome para vídeos:",
+  "新聞、訪談影片畫面上出現「職稱＋姓名」的名牌（例如「國民黨主席 鄭麗文」）時，用本機 Windows OCR 讀出來。同一位講者有兩句以上說話時畫面上都只有這張名牌，才會把名字填上；你自己取的名字不會被改。只在本機辨識、畫面不存檔、不連網；會議視窗不會辨識。需要同時開啟上面的「畫面 OCR」與「抓取聊天程式人名」。": "Quando um vídeo de notícia ou entrevista mostra uma cartão de nome com título e nome (por exemplo, \"Rachel Reeves, Chanceler\"), ele é lido com o OCR integrado do Windows neste PC. O nome só é preenchido depois que o mesmo locutor pronunciar duas ou mais frases com apenas esse cartão na tela; os nomes que você digitou nunca são alterados. A reconhecimento é local, as imagens não são salvadas e nada é enviado online; as janelas de reunião nunca são lidas. Requer \"Screen OCR\" e \"Capturar nomes a partir de aplicativos de chat\" acima.",
+  "下載辭典": "Baixar dicionários",
+  "加專有名詞時不連網查中英對照（約 12 萬筆）；CC BY-SA 4.0；裝好約佔 21 MB": "Busca offline chinês-inglês ao adicionar um termo (cerca de 120.000 entradas); CC BY-SA 4.0; cerca de 21 MB no disco",
+  "加專有名詞時不連網查台灣用語譯名（129 個領域、約 129 萬筆）；國家教育研究院，政府資料開放授權；裝好約佔 73 MB": "Busca offline de traduções para Taiwan ao adicionar um termo (129 campos, cerca de 1,29 milhão de entradas); Licença de Dados Governamentais Abertos da Academia Nacional de Pesquisa Educacional; cerca de 73 MB no disco",
+  "🌐 線上再查（維基）": "🌐 Também procure online (Wiki)",
+  "📖 下載本機辭典後，查譯名不用連網、也比較快（國教院學術名詞＋CC-CEDICT，下載約 40 MB，裝好約佔 94 MB）。": "📖 Com dicionários locais, as buscas não exigem rede e são mais rápidas (termos acadêmicos NAER + CC-CEDICT; cerca de 40 MB para baixar, cerca de 94 MB em disco).",
+  "📖 辭典：CC-CEDICT（中英對照）": "📖 Dicionário: CC-CEDICT (chinês-inglês)",
+  "📖 辭典：國教院學術名詞（英中對照）": "📖 Dicionário: Termos acadêmicos NAER (Inglês-Chinês)",
+  "🔎 查譯名": "🔎 Olhe para cima",
+  "先查這台電腦上的辭典，不連網、不送出任何東西。要查維基請再按「線上再查」。": "Busca os dicionários neste PC primeiro: sem rede, nada é enviado. Para buscar também na Wikipédia, clique em \"Ver também online\".",
+  "本機辭典沒有這個詞，可以按「線上再查」，或直接輸入譯法。": "Não consta nos dicionários locais. Clique em \"Veja também online\", ou digite a tradução você mesmo.",
+  "線上沒有更多候選。": "Sem mais candidatos online.",
+  "📖 辭典下載中，可以繼續加詞。完成後會通知，之後按「查譯名」就先查本機辭典。": "📖 Estão sendo baixados dicionários; você pode continuar adicionando termos. Será notificado quando isso estiver concluído, e então \"Buscar\" procurará os dicionários locais primeiro.",
+  "國教院學術名詞": "Termos acadêmicos NAER",
+  "本機辭典已就緒": "Dicionário local pronto",
+  "本機辭典下載失敗": "Falha ao baixar o dicionário local",
+  "建立辭典索引…": "Construindo o índice de dicionário…",
+  "辭典下載不完整，請稍後再試": "O download do dicionário não foi concluído; tente novamente mais tarde.",
+  "已取消": "Cancelado",
+  "下載位址不是預期的來源": "O endereço de download não é a fonte esperada.",
+  "檔案比預期大太多": "O arquivo é muito maior do que o esperado.",
+  "辭典檔案格式不對": "O arquivo do dicionário tem um formato inesperado",
+  "辭典檔案解不開": "O arquivo de dicionário não pôde ser descompactado",
+  "找不到辭典檔案清單": "A lista de arquivos do dicionário está faltando",
+  "加強氣音辨識：": "Fala sussurrada:",
+  "有人用氣音（悄悄話）講話時也盡量辨識": "Tente também reconhecer sussurros.",
+  "氣音沒有聲帶振動，平常的人聲偵測幾乎聽不到，整句會沒有字幕。": "Um sussurro não tem som articulado, então a detecção de voz normal quase não o ouve e toda a frase não recebe legendas.",
+  "打開後，聲音明顯比環境底噪大就先送去辨識，辨識把握度不夠的不顯示。": "Quando ativado, o som claramente mais alto que o ruído de fundo é enviado ao reconhecimento, e os resultados sobre os quais o reconhecedor não tem confiança não são exibidos.",
+  "只影響送去辨識的那份聲音，你聽到的聲音完全不變。": "Apenas a cópia do som enviada para reconhecimento é afetada; o que você ouve não muda.",
+  "代價：沒人講話時也會多跑辨識（比較耗電）；音樂、音效多的影片可能多出幾句錯字。": "Custo: o reconhecimento também ocorre quando ninguém está falando (mais poder); vídeos com muita música ou efeitos sonoros podem mostrar algumas linhas incorretas.",
+  "預設關閉；只用在本機 Whisper（雲端辨識不適用）。": "Desativado por padrão; apenas Whisper local (não utilizado com reconhecimento de nuvem).",
+  "一般模式同時顯示幾句字幕（1～8 句，可直接輸入；將自動記憶）": "Quantas frases de legendas o modo normal exibe ao mesmo tempo (1–8, diga um valor; memorizado)",
+  "一般模式字幕中文字級（12～64 px，可直接輸入）。": "Tamanho das legendas no modo normal para a tradução (12–64 px, insira um valor).",
+  "一般模式字幕中文字級（12～64 px，可直接輸入）。\n手動指定後會自動關閉「🔠 自適」；原文字級自動依比例縮放。": "Tamanho das legendas no modo normal para a tradução (12–64 px, insira um valor).\nDefinir manualmente desliga \"🔠 Ajuste automático\"; o texto original se escala proporcionalmente.",
+  "在主視窗上方顯示「停頓」秒數調整：停頓多久即斷句翻譯。": "Exibir o controle de segundos \"Pausar\" na barra de ferramentas principal: quanto tempo uma pausa termina uma frase para tradução.",
+  "在主視窗上方顯示「原文」按鈕，一鍵切換是否顯示外語原文（跟「同時顯示原文與譯文對照」是同一個設定）。": "Exiba um botão \"Original\" na barra de ferramentas principal para ativar ou desativar a linha do idioma original (a mesma configuração que \"Mostrar original e tradução juntas\").",
+  "在主視窗上方顯示「原文」秒數調整：說話途中多久刷新一次即時原文。": "Exibir o controle de segundos \"Original\" na barra de ferramentas principal: com que frequência o texto original ao vivo atualiza enquanto se fala.",
+  "在主視窗上方顯示「句數」調整：一般模式同時顯示幾句字幕（跟上面的「顯示句數」是同一個設定）。": "Exibir o controle \"Linhas\" na barra de ferramentas principal: quantas frases o modo normal exibe de uma vez (a mesma configuração que \"Frases exibidas\" acima).",
+  "在主視窗上方顯示字幕字型下拉選單（一般與電影模式共用）。": "Exibir um menu de tipos de legendas na barra de ferramentas principal (compartilhado pelo Modo normal e Modo cinema).",
+  "在主視窗上方顯示字級輸入框：直接指定一般模式的字幕字級（手動指定時自動關閉自適應）。": "Exibir uma caixa de tamanho da fonte na barra de ferramentas principal: defina o tamanho das legendas no modo normal diretamente (definir manualmente desativa o ajuste automático).",
+  "📖 原文開關": "📖 interruptor de texto original",
+  "🔢 字級輸入": "🔢 Entrada de tamanho da fonte",
+  "📝 顯示句數切換 (1~8 句)": "📝 Contagem de frases (1–8)",
+  "🚦 狀態燈與處理進度文字": "🚦 Luz de status e texto de progresso",
+  "📶 即時音量計量條": "📶 Medidor de volume ao vivo",
+  "🔖 偵測語言配對徽章": "🔖 Badge de par de idiomas detectado",
+  "🔊 音訊來源切換選單": "🔊 Menu de troca rápida da fonte de áudio",
+  "🌐 來源與目標語言選單": "🌐 Mensagens idioma de origem e idioma de destino",
+  "🧠 翻譯引擎無縫切換選單": "🧠 Menu de troca rápida do motor de tradução",
+  "🆓 免費線上翻譯服務選單": "🆓 Menu do serviço de tradução Online grátis",
+  "💧 背景透視度調整條 (1%)": "💧 Controle deslizante de opacidade de fundo (1%)",
+  "📌 鎖定最上層／關閉按鈕": "📌 Botão de ajuste para cima/para baixo",
+  "🔓 滑鼠穿透切換按鈕": "🔓 Botão de alternância de Clique através",
+  "👥 說話者與人名按鈕": "👥 Botão locutor e nomes",
+  "📜 逐字稿歷史紀錄按鈕": "📜 Botão de histórico de transcrição",
+  "🚦 狀態燈與進度文字": "🚦 Luz de status e texto de progresso",
+  "🔖 語言配對徽章": "🔖 Insígnia de idioma",
+  "🔊 音訊來源選單": "🔊 Menu fonte de áudio",
+  "🔀 語言互換按鈕 (預設)": "🔀 Botão de troca de idiomas (padrão)",
+  "環境聲音比氣音還大時幫不上忙；中文氣音目前只能救回一部分。": "Não é fácil quando o fundo é mais alto que o sussurro; o mandarim sussurrado ainda está parcialmente recuperado por enquanto.",
+  "🔦 原文導讀開關": "🔦 Alternador da guia de leitura",
+  "在主視窗上方顯示「導讀」按鈕，一鍵開關原文顏色導讀（原文跟著講者講到哪亮到哪；跟「原文顏色導讀」是同一個設定）。": "Exiba um botão \"Guia\" na barra de ferramentas principal: um clique ativa ou desativa o guia de leitura da fonte (o original acende até onde o locutor chega; configuração igual a \"Guia de leitura da fonte\").",
+  "於電影字幕工具列顯示「導讀」按鈕，一鍵開關原文顏色導讀（原文跟著講者講到哪亮到哪；跟「原文顏色導讀」是同一個設定）。": "Exiba um botão \"Guia\" na barra de ferramentas do cinema: um clique ativa ou desativa o guia de leitura da fonte (o original acende desde que o locutor tenha chegado lá; configuração igual à de \"Guia de leitura da fonte\").",
+  "🔦 導讀：開": "🔦 Guia: sim",
+  "🔦 導讀：關": "🔦 Guia: não",
+  "目前原文會跟著講者講到哪亮到哪：點擊關閉導讀": "O original agora ilumina até onde o locutor consegue ver: clique para desligar o guia",
+  "點擊開啟原文顏色導讀：原文跟著講者講到哪亮到哪（要開著原文才看得到）": "Clique para ativar a guia de leitura da fonte: o original se ilumina até onde o locutor estiver (visível apenas enquanto o original está exibido)",
+  "自動（NVIDIA 用 CUDA；沒有就用內顯加速包，再不行用 CPU）": "Automático (CUDA na NVIDIA; caso contrário, o pacote GPU integrada, depois a CPU)",
+  "內顯或 AMD／Intel 顯示卡（省 CPU，需要 ⚡ 加速包）": "GPU integrada ou AMD/Intel (economiza CPU; requer o pacote ⚡)",
+  "⚡ 內顯語音辨識加速（省 CPU）": "⚡ Reconhecimento de fala da GPU integrada (economiza CPU)",
+  "⚡ 內顯語音辨識：small 模型（更準）": "⚡ Reconhecimento de fala GPU integrada: modelo pequeno (mais preciso)",
+  "沒有 NVIDIA 顯示卡的電腦：語音辨識改用內顯（或 AMD／Intel 顯示卡）跑，CPU 空出來做別的事；不能用時自動改回 CPU。裝好後到設定把「推理裝置」選「內顯」": "Para PCs sem placa NVIDIA: o reconhecimento de voz funciona na GPU integrada (ou AMD/Intel) e libera a CPU para outras tarefas; recorre automaticamente à CPU quando ela não puder ser usada. Após a instalação, selecione \"GPU integrada\" na aba Dispositivo de inferência nas Configurações",
+  "沒有 NVIDIA 顯示卡的電腦：語音辨識改用內顯（或 AMD／Intel 顯示卡）跑，CPU 空出來做別的事；": "Para PCs sem placa NVIDIA: o reconhecimento de fala é executado na GPU integrada (ou AMD/Intel) e libera a CPU para outras tarefas; ",
+  "不能用時自動改回 CPU。裝好後到設定把「推理裝置」選「內顯」": "Recorre automaticamente à CPU quando ela não puder ser usada. Após a instalação, selecione \"GPU integrada\" na categoria Dispositivo de inferência nas Configurações",
+  "要先裝上面那一包。中文錯字率約少一半，每句慢約 0.7 秒；設定的語音模型選 small 以上時使用": "Requer o pacote acima. Cerca de metade dos erros chineses, cerca de 0,7 s mais lento por frase; usado quando o modelo de fala nas Configurações é pequeno ou maior",
+  "內顯加速包還沒下載": "Pacote de GPU integrada não baixado",
+  "內顯已停用": "GPU integrada desligada",
+  "內顯這次不能用": "GPU integrada indisponível desta vez",
+  "找不到可用的內顯": "Nenhuma GPU integrada utilizável encontrada",
+  "正在確認內顯可以用來辨識…": "Verificando se a GPU integrada pode executar reconhecimento…",
+  "內顯辨識這次不能用，改用 CPU 辨識…": "O reconhecimento da GPU integrada não está disponível desta vez; usando a CPU…",
+  "下載並啟用": "Baixe e ative",
+  "正在下載內顯加速包…（📦 離線包可以看進度）": "Baixando o pacote GPU integrada… (ver progresso na 📦 Pacotes offline)",
+  "內顯加速包下載失敗": "Falha na transferência do pacote de GPU integrada",
+  "內顯辨識加速已就緒": "Reconhecimento de GPU integrada está pronto",
+  "語音辨識改用內顯跑；不能用時會自動改回 CPU": "O reconhecimento de fala agora é executado pela GPU integrada; ele recorre automaticamente à CPU quando não puder ser usado.",
+  "讓對方看得到我說的話的譯文（雙向對話時是「我」說的話；其他收音方式是每一句）：": "Deixe o outro lado ler a tradução do que eu digo (no chat bidirecional: minhas frases; em outros modos de áudio: cada frase):",
+  "• 📋 複製：把最新一句的譯文放進剪貼簿，到 Teams 聊天貼上再送出。本 App 不會自己貼上或送出。": "• 📋 Copiar: coloca a tradução da última frase na área de transferência; cola-a no chat do Teams e envia-a. Este aplicativo nunca cola ou envia por conta própria.",
+  "• 📺 字幕分享視窗：只有譯文的深色視窗（視窗名稱是 Live Subtitles）。在 Teams 按分享、選這個視窗，": "• 📺 Janela de compartilhamento de legendas: uma janela escura com apenas traduções (nome da janela: Legendas ao Vivo). No Teams, escolha Compartilhar e selecione esta janela,",
+  "對方就看得到字幕；視窗拉大字就變大，只顯示已經定稿的字。": "  E do outro lado se veem as legendas; uma janela maior exibe texto maior, e apenas o texto comprometido é exibido.",
+  "兩個功能在系統匣選單一直都有，也可以到「快捷鍵」設定組合鍵。": "Ambos estão sempre no menu da bandeja, e você pode configurar combinações de atalhos em \"Atalhos de teclado\".",
+  "給對方看：": "Do outro lado:",
+  "自動複製譯文：": "Tradução de cópia automática:",
+  "字幕分享視窗：": "Janela de compartilhamento de legendas:",
+  "工具列顯示「📋 複製給對方」「📺 字幕分享視窗」兩個按鈕": "Exiba os botões \"📋 Copiar para eles\" e \"📺 Janela de compartilhamento de legendas\" na barra de ferramentas",
+  "每定稿一句就自動複製譯文（關閉時按 📋 或快捷鍵才複製）": "Copiar a tradução automaticamente após cada frase concluída (desativado: somente quando você pressiona 📋 ou o atalho de teclado)",
+  "最多顯示 ": "Apareça em ",
+  " 句": " frases",
+  "複製最新一句的譯文（到聊天視窗貼上給對方）": "Copie a tradução da última frase (coloque-a na conversa para eles)",
+  "字幕分享視窗：只有譯文，在 Teams 分享這個視窗給對方看": "Janela de compartilhamento de legendas: apenas traduções; compartilhe esta janela no Teams para que possam lê-la",
+  "關閉字幕分享視窗": "Feche a janela de compartilhamento de legendas",
+  "複製最新一句的譯文（貼到聊天給對方）": "Copie a tradução da última frase (para colar na conversa)",
+  "開／關字幕分享視窗（給對方看）": "Abra / feche a janela de compartilhamento de legendas (para o outro lado)",
+  "📋 複製最新一句的譯文（給對方）": "📋 Copie a tradução mais recente (para eles)",
+  "📺 字幕分享視窗（給對方看）": "📺 Janela de compartilhamento de legendas (para eles)",
+  "📋 已自動複製這句的譯文：到聊天視窗貼上就能傳給對方": "📋 Tradução copiada automaticamente: cole-a na conversa para enviá-la a eles",
+  "📋 已複製最新一句的譯文：到聊天視窗貼上就能傳給對方": "📋 Última tradução copiada: cole-a no chat para enviá-la a eles",
+  "📋 還沒有可以複製的譯文（雙向對話時複製的是「我」說的話的譯文）": "📋 Ainda não há nada para copiar (no chat bidirecional, ele copia a tradução do que eu disse)",
+  "📺 字幕分享視窗已開啟：在 Teams 分享「Live Subtitles」這個視窗，對方就看得到譯文": "📺 Janela de compartilhamento das legendas foi aberta: compartilhe a janela \"Legendas ao Vivo\" no Teams e eles verão a tradução",
+  "📺 字幕分享視窗已關閉": "📺 Janela de compartilhamento de legendas fechada",
+  "分享視窗提早出字：": "janela de compartilhamento, texto inicial:",
+  "講到一半就先顯示已經定稿的段落（關閉時整句講完才顯示）": "Exibir partes comissionadas enquanto a frase ainda está sendo falada (off: apenas após toda a frase)",
+  "句子還沒講完，前面已經定稿的段落（你字幕上的白字）先顯示在字幕分享視窗，對方不用等整句講完。": "Antes que a frase seja concluída, as partes já comprometidas (o texto branco nas legendas) aparecem na janela de compartilhamento das legendas, para que o outro lado não precise esperar por toda a frase.",
+  "顯示出來的字不會再改，只會往後接；還沒定稿的橘字不會顯示。": "O texto que apareceu nunca é alterado, apenas expandido; o texto de pré-visualização laranja nunca é exibido.",
+  "需要開著「逐段定稿」才有段落可以提早顯示。複製譯文不受影響：複製的一直是整句講完的譯文。": "É necessário que \"Commit by clause\" esteja ativado; caso contrário, não há partes para exibir antecipadamente. A cópia não é afetada: ela sempre copia a tradução de uma frase concluída.",
+  "ℹ 雲端語音辨識每分鐘次數有限：定稿優先，即時預覽會變少": "ℹ Reconhecimento de fala em nuvem permite apenas algumas solicitações por minuto: os resultados finais são prioritários; as pré-visualizações ao vivo serão menos numerosas",
+  "ℹ 雲端語音辨識每分鐘次數有限：定稿用雲端，即時預覽改用本機辨識": "ℹ Reconhecimento de fala na nuvem permite apenas algumas solicitações por minuto: os resultados finais usam a nuvem; as pré-visualizações ao vivo usam reconhecimento local",
+  "✅ 雲端語音辨識恢復了": "✅ O reconhecimento de voz em nuvem está funcionando novamente",
+  "不能用": "indisponível",
+  "（翻譯失敗：翻譯忙不過來，這句先略過）": "(Tradução falhou: o tradutor está sobrecarregado; esta frase foi omitida)",
+  "沒有在時間內回應": "não respondeu a tempo",
+  "連不上或不能用": "não é possível contatá-lo ou não é utilizável",
+  "服務異常": "erro de serviço",
+  "設定被拒絕": "configurações rejeitadas",
+  "連不上": "inalcançável",
+  "金鑰被拒絕": "Chave API rejeitada",
+  "額度用完": "quotas esgotadas",
+  "雲端 STT API（次數有限）": "API Cloud STT (limite de taxa)",
+  "雲端 STT API＋本機辨識（雲端次數有限）": "API STT em nuvem + reconhecimento local (taxa de uso na nuvem limitada)",
+  "雲端 STT 回應的格式不對": "A resposta STT em nuvem tem um formato inesperado",
+  "只在翻譯模式選「智慧自動」時才會自動切換；自己選定其他翻譯模式時，一律照你選的雲端辨識做。": "A troca automática só ocorre quando o modo de tradução é \"Automático inteligente\"; com qualquer outro modo de tradução, o aplicativo sempre usa o reconhecimento na nuvem que você escolheu.",
+  "只會用這台已經下載過的語音模型，不會自動下載。關閉後雲端不能用時不會改用本機辨識。": "Apenas um modelo de fala já baixado neste PC é usado; nada é baixado automaticamente. Quando desativado, o aplicativo nunca passa para reconhecimento local.",
+  "翻譯選「智慧自動」時，雲端辨識不能用就自動改用本機辨識": "Com a tradução \"Automático inteligente\", passe para reconhecimento local quando o nuvem não estiver disponível",
+  "雲端語音辨識額度用完、被拒絕或連不上時，自動改用這台電腦的本機辨識，雲端恢復後自動切回。": "Quando o reconhecimento de voz na nuvem esgota sua cota, é rejeitado ou não pode ser acessado, o aplicativo passa para o reconhecimento local neste PC e volta ao reconhecimento local quando a nuvem voltar a funcionar.",
+  "雲端辨識備援：": "Recurso de fallback para reconhecimento de nuvem:",
+  "線上查字典：先在字幕裡用滑鼠反白要查的字或片語（在字上按住拖曳，或雙擊一個詞），再按這裡": "Dicionário online: primeiro destaque uma palavra ou expressão nas legendas com o mouse (arraste pelas palavras, ou clique duplo em uma palavra), depois clique aqui",
+  "要查的：": "Procurar:",
+  "介面語言（點一下選擇）": "Idioma da interface (clique para escolher)",
+  "全不選": "Selecione nenhum",
+  "加入後的寫法（可改）": "Adicionar como (editável)",
+  "加入詞彙表": "Adicionar ao glossário",
+  "勾選要加入的詞。右邊的寫法預設跟原文一樣（保留不翻譯）；要翻成別的寫法可以直接改。": "Marque os termos para adicionar. A coluna direita mantém o termo como está (sem tradução); edite-o para usar outra renderização.",
+  "可以一次選好幾個檔；也可以直接把檔案拖進這個視窗。": "Você pode selecionar vários arquivos de uma vez ou arrastar arquivos para esta janela.",
+  "從會議邀請、議程或簡報（.pptx／.docx／.ics…）找出人名、產品名與縮寫，勾選後加到這張表的最前面。": "Encontre nomes, nomes de produtos e siglas em um convite para reunião, agenda ou slides (.pptx/.docx/.ics…); termos marcados vão para o topo desta tabela.",
+  "或在這裡貼上邀請、議程的文字，再按「從貼上的文字找詞」": "Ou cole o texto de um convite ou ordem do dia aqui e depois clique em \"Encontrar termos no texto colado\".",
+  "把會議邀請、議程或簡報拖進來（.pptx、.docx、.xlsx、.ics、.eml、.txt），或貼上文字。勾選要加入專有名詞的詞：語音辨識與翻譯就會照著用。": "Arraste um convite para reunião, ordem do dia ou apresentações (.pptx, .docx, .xlsx, .ics, .eml, .txt), ou cole texto. Marque os termos para adicionar ao glossário: o reconhecimento de fala e a tradução usará esses termos.",
+  "會前備詞": "Termos de preparação para reunião",
+  "次數": "Horas",
+  "詞": "Termo",
+  "還沒有讀任何文件": "Nenhum documento ainda lido",
+  "📂 選擇檔案…": "📂 Selecione arquivos…",
+  "📋 會前備詞…": "📋 Termos de preparação para reunião…",
+  "📋 會前備詞（從議程、簡報、邀請找專有名詞）": "📋 Termos de preparação para reunião (da ordem do dia, slides, convite)",
+  "🔍 從貼上的文字找詞": "🔍 Encontre termos no texto colado",
+  "選擇會議文件": "Escolha documentos de reunião",
+  "會議文件 (*.pptx *.docx *.xlsx *.ics *.eml *.txt *.md *.csv);;所有檔案 (*.*)": "Documentos de reunião (*.pptx *.docx *.xlsx *.ics *.eml *.txt *.md *.csv);;Todos os arquivos (*.*)",
+  "讀取失敗": "Não foi possível ler",
+  "貼上的文字": "texto colado",
+  "人名": "Pessoa",
+  "產品／型號": "Produto / modelo",
+  "縮寫": "Acrônimo",
+  "專有名詞": "Nome próprio",
+  "檔案壞掉或不是 Office 檔，讀不出來。": "O arquivo está danificado ou não é um arquivo do Office, portanto não pode ser lido.",
+  "檔案裡的項目太多，讀不出來。": "O arquivo tem muitas partes para ler.",
+  "檔案裡的文字部分太大，讀不出來。": "O texto deste arquivo é muito grande para ser lido.",
+  "檔案壞掉或有密碼保護，讀不出來。": "O arquivo está danificado ou protegido por senha, portanto não pode ser lido.",
+  "這不是 Word 檔（.docx），讀不出來。": "Este não é um arquivo Word (.docx), portanto não pode ser lido.",
+  "這不是 PowerPoint 檔（.pptx），讀不出來。": "Este não é um arquivo PowerPoint (.pptx), portanto não pode ser lido.",
+  "這封信讀不出來。": "Este e-mail não pode ser lido.",
+  "舊版 Office 格式（.doc／.ppt／.xls）讀不出來：請另存成 .docx／.pptx／.xlsx，或直接貼上文字。": "Formatos antigos de arquivo (.doc/.ppt/.xls) não podem ser lidos: salve como .docx/.pptx/.xlsx ou cole o texto.",
+  "Outlook 的 .msg 讀不出來：請把邀請另存成 .ics，或直接貼上邀請的文字。": "Arquivos Outlook .msg não podem ser lidos: salve o convite como .ics ou cole seu texto.",
+  "PDF 讀不出來：請複製裡面的文字貼上。": "Arquivos PDF não podem ser lidos: copie o texto e cole-o.",
+  "這種檔案讀不出來：支援 .pptx、.docx、.xlsx、.ics、.eml、.txt。": "Este tipo de arquivo não pode ser lido: .pptx, .docx, .xlsx, .ics, .eml e .txt são suportados.",
+  "找不到這個檔案。": "Arquivo não encontrado.",
+  "檔案太大（超過 40 MB），讀不出來。": "O arquivo é muito grande (mais de 40 MB) para ser lido.",
+  "檔案打不開（可能正被其他程式使用）。": "O arquivo não pode ser aberto (outro programa pode estar usando-o).",
+  "• 預設關：分段翻譯看不到後半句，實測譯文品質比整句翻譯差；關著時講話中仍有橘字預覽，白字等整句講完一次翻好。": "• Desativado por padrão: um trecho é traduzido sem o restante da frase, e a qualidade medida foi menor do que ao traduzir toda a frase. Com isso desativado, você ainda vê a pré-visualização laranja enquanto alguém fala; o texto branco aparece somente quando a frase está pronta, sendo traduzida de uma só vez.",
+  "🗒 剛剛講了什麼": "🗒 O que eu perdi?",
+  "🔄 重新整理": "🔄 Atualizar",
+  "📋 複製": "📋 Copiar",
+  "最近 5 分鐘還沒有字幕。開始監聽、有人講話之後再按一次。": "Ainda não há legendas nos últimos 5 minutos. Comece a ouvir e tente novamente quando alguém tenha falado.",
+  "「剛剛講了什麼」需要一個大型語言模型，但目前沒有找到可用的：開啟 LM Studio 或 Ollama 並載入模型（資料不離開電腦），或在「設定 → 翻譯」選 OpenAI／Gemini 等並填 API 金鑰。": "\"O que eu perdi\" precisa de um grande modelo de linguagem, mas nenhum está disponível: abra o LM Studio ou Ollama e carregue um modelo (os dados ficam neste PC), ou escolha OpenAI / Gemini etc. nas Configurações → Tradução e insira uma chave de API.",
+  "沒有同意送到雲端，這場會議不整理。按「重新整理」可以再選一次。": "Envio para nuvem não era permitido, então nada foi resumido para esta reunião. Pressione Atualizar para escolher novamente.",
+  "正在找可以用的大型語言模型…": "Procurando um modelo de linguagem para usar…",
+  "模型沒有回覆內容，請按「重新整理」再試一次。": "O modelo não retornou nada. Pressione Atualizar para tentar novamente.",
+  "💬 快速回話": "💬 Resposta rápida",
+  "打你想說的話（中文）：": "Digite o que você quer dizer (em sua língua):",
+  "🌐 翻譯（Ctrl+Enter）": "🌐 Traduzir (Ctrl+Enter)",
+  "🔊 念給對方": "🔊 Ler para o outro lado",
+  "念英文給對方聽（Teams 麥克風選 CABLE Output 時對方聽得到）": "Fale inglês com eles (eles ouvem quando o Teams usa Saída CABLE como microfone)",
+  "語音只會念英文；譯文不是英文時不能念": "A voz fala apenas inglês; ela não consegue falar uma tradução em outro idioma.",
+  "先打要說的話": "Digite primeiro o que você quer dizer",
+  "翻譯中…": "Traduzindo…",
+  "沒有翻出來，請再試一次": "Não houve resposta na tradução; tente novamente.",
+  "📋 已複製，到聊天視窗貼上": "📋 Copiei, cole no chat",
+  "🔊 念給對方聽中": "🔊 Falando com eles",
+  "🔔 叫到你": "🔔 Seu nome",
+  "❓ 問你": "❓ Perguntado a você",
+  "❓ 提問": "❓ Pergunta",
+  "剛剛講了什麼：最近 5 分鐘的重點": "O que eu perdi: pontos-chave dos últimos 5 minutos",
+  "快速回話：打中文，翻成對方的語言（可複製或念給對方）": "Resposta rápida: diga sua língua; obtenha-a na deles (copie-a ou faça-a ser proferida)",
+  "• 「別人的問句也標出來」預設關：會議裡問句很多，全部亮起來就不像提示了。": "• \"Marque também as perguntas dos outros\" está desativado por padrão: as reuniões estão cheias de perguntas, e se todas elas se acenderem, isso já não é uma sugestão.",
+  "• 只看講完的句子；你自己說的話（雙向對話的麥克風）不看。沒有名字可以比對時什麼都不會發生。": "• Apenas frases completas são verificadas; o que você diz por conta própria (o microfone no modo bidirecional) não é. Sem um nome para procurar, nada acontece.",
+  "• 比對的名字：Teams 上你自己的顯示名稱（自動），加上這裡填的英文名、暱稱（用逗號或「、」分開）。": "• Nomes procurados: seu nome de exibição no Teams (automático), além dos nomes em inglês ou apelidos que você inserir aqui (separados por vírgulas).",
+  "例：Mei-Ling, Vivian, 小陳（Teams 上你的顯示名稱會自動加入）": "Ex.: Mei-Ling, Vivian, Bob (o seu nome na interface do Teams é adicionado automaticamente)",
+  "別人的問句也標出來（❓ 提問）": "Marque também as perguntas de outras pessoas (❓ Pergunta)",
+  "剛剛講了什麼（最近 5 分鐘重點）": "O que eu perdi (pontos-chave dos últimos 5 minutos)",
+  "問句：": "Perguntas:",
+  "在主視窗工具列顯示「💬」按鈕：打中文，翻成對方的語言，可以複製到聊天，或念給對方聽。": "Mostre o botão \"💬\" na barra de ferramentas principal: digite em seu idioma, obtenha no deles, depois copie para o chat ou faça com que seja falado para eles.",
+  "在主視窗工具列顯示「🗒」按鈕：用你已經設定好的大型語言模型，把最近 5 分鐘的內容整理成幾條重點（送到雲端前每場會議會先問你）。": "Exibir o botão \"🗒\" na barra de ferramentas principal: o modelo de linguagem que você já configurou transforma os últimos 5 minutos em alguns pontos-chave (antes que qualquer coisa seja enviada para a nuvem, você é questionado em cada reunião).",
+  "快速回話（打中文翻成對方的語言）": "Resposta rápida (digite em seu idioma, traduza para o deles)",
+  "我的英文名／暱稱：": "Meu nome em inglês / apelido:",
+  "於電影字幕工具列顯示「💬」按鈕：打中文，翻成對方的語言，可以複製到聊天，或念給對方聽。": "Exibir o botão \"💬\" na barra de ferramentas do cinema: digite em seu idioma, obtenha-o no deles, depois copie para o chat ou faça com que seja pronunciado para eles.",
+  "於電影字幕工具列顯示「🗒」按鈕：用你已經設定好的大型語言模型，把最近 5 分鐘的內容整理成幾條重點（送到雲端前每場會議會先問你）。": "Exibir o botão \"🗒\" na barra de ferramentas do cinema: o modelo de linguagem que você já configurou transforma os últimos 5 minutos em alguns pontos-chave (antes que qualquer coisa seja enviada para a nuvem, você é questionado em cada reunião).",
+  "會議小幫手：別人叫你的名字，或叫了你之後接著問問題，那一句字幕的邊框變成琥珀色，上面標「🔔 叫到你」或「❓ 問你」。": "Assistente de reunião: quando alguém diz o seu nome ou faz uma pergunta logo após ligar para você, essa legendas recebe uma borda âmbar e a etiqueta \"🔔 Seu nome\" ou \"❓ Perguntou para você\".",
+  "被叫到名字或被問問題時，那一句亮起來（🔔 叫到你／❓ 問你）": "Destaque a frase quando alguém chamar seu nome ou perguntar a você (🔔 Seu nome / ❓ Perguntou a você)",
+  "被點名提示：": "Nome de chamada:",
+  "💬 快速回話（打中文翻成對方的語言）": "💬 Resposta rápida (digite em seu idioma, traduza para o deles)",
+  "🗒 剛剛講了什麼（最近 5 分鐘重點）": "🗒 O que eu perdi (pontos-chave dos últimos 5 minutos)",
+  "Teams 開始使用麥克風（在會議或通話裡，靜音也算）連續 4 秒 → 自動開始監聽；麥克風放開 8 秒 → 自動停止，逐字稿照常存好。": "Quando o Teams usa o microfone (em uma reunião ou chamada, também quando silenciado) por 4 segundos consecutivos, a escuta começa; 8 segundos após soltar o microfone, a escuta para e a transcrição é salva como de costume.",
+  "• 偵測看的是 Windows 記錄的「哪個程式在用麥克風」，不讀會議內容、不看視窗標題。": "• A detecção utiliza o registro do Windows de qual aplicativo está usando o microfone; ela nunca lê o conteúdo das reuniões ou os títulos das janelas.",
+  "• 只停自動開始的那一場：你自己按開始的，會議結束時不會幫你停。": "• Somente uma sessão que começou automaticamente é interrompida: se você pressionou Iniciar por conta própria, ela continua rodando após a reunião.",
+  "• 會議中你自己按停止，這場會議就不會再自動開始。": "• Se você pressionar Stop durante uma reunião, ela não será iniciada novamente automaticamente para essa reunião.",
+  "加入 Teams 會議時自動開始翻譯，會議結束自動停止": "Comece a traduzir quando entrar em uma reunião do Teams, pare quando ela terminar",
+  "開會自動開始：": "Início automático da reunião:",
+  "🎙 偵測到 Teams 會議，自動開始監聽（設定可以關掉）": "🎙 Reunião do Teams detectada; escuta começou automaticamente (você pode desativar isso nas Configurações)",
+  "🎙 Teams 會議結束，自動停止，逐字稿已存好": "🎙 Reunião do Teams terminou, a escuta parou e a transcrição foi salva",
+  "會議結束": "Reunião encerrada",
+  "Teams 會議結束，自動停止，逐字稿已存好": "Reunião do Teams terminou, a escuta parou e a transcrição foi salva",
+  "偵測方式：Teams 開始使用麥克風（在會議或通話裡）。之後可在 ⚙ 設定 →「音訊、辨識與語者」改。": "Como é detectado: O Teams começa a usar o microfone (em uma reunião ou chamada). Você pode alterar isso mais tarde em ⚙ Configurações → Áudio, reconhecimento e locutor.",
+  "影片檔只用本機語音辨識（整部影片的聲音不送到雲端）；目前設定是雲端語音辨識，要做影片字幕請先在設定改成本機辨識": "Arquivos de vídeo usam reconhecimento de fala local apenas (o áudio do filme não é enviado para a nuvem). O reconhecimento de fala está configurado para nuvem agora; altere para local nas Configurações para criar legendas de vídeo.",
+  "語音辨識模型還沒準備好": "O modelo de reconhecimento de fala ainda não está pronto.",
+  "🎬 影片檔雙語字幕（整部翻好存成 .srt）": "🎬 Legendas bilingues para um arquivo de vídeo (salvo como .srt)",
+  "🎬 放開：整部影片翻成雙語 .srt": "🎬 Drop: traduzir todo o vídeo em .srt bilíngue",
+  "🎬 影片檔雙語字幕": "🎬 Legendas bilíngues para arquivos de vídeo",
+  "排隊中": "Em fila",
+  "等待中": "Esperando",
+  "翻譯中": "Traduzir",
+  "暫停（正在即時監聽）": "Pausado (ouvindo ao vivo)",
+  "失敗": "Falhou",
+  "完成（{n} 句）": "Concluído ({n} linhas)",
+  "正在即時監聽：影片字幕先暫停，停止監聽後自動接著做。": "Escuta ao vivo ativada: legendas do vídeo estão pausadas e continuam automaticamente quando você para de ouvir.",
+  "語音辨識模型還在準備，好了就開始。": "O modelo de reconhecimento de fala ainda está carregando; o trabalho começa quando estiver pronto.",
+  "影片": "Vídeo",
+  "狀態": "Status",
+  "➕ 加入影片…": "➕ Adicionar vídeos…",
+  "⏹ 取消這部": "⏹ Cancelar este.",
+  "📂 打開資料夾": "📂 Abrir pasta",
+  "關閉（背景照做）": "Fechar (continua funcionando)",
+  "選擇影片檔": "Escolha arquivos de vídeo",
+  "讀不到這個檔案的聲音": "Não foi possível ler o áudio deste arquivo",
+  "整部都沒有聽到人講話，沒有產生字幕": "Não foi ouvido nenhum discurso em todo o arquivo; não foram feitas legendas.",
+  "拖進來的不是影片或聲音檔（支援 mp4、mkv、avi、mov、mp3…）": "Isso não é um arquivo de vídeo ou áudio (mp4, mkv, avi, mov, mp3… são suportados)",
+  "影片字幕完成": "Legendas do vídeo feitas",
+  "影片或聲音檔 (*.3gp *.aac *.avi *.flac *.flv *.m2ts *.m4a *.m4v *.mkv *.mov *.mp3 *.mp4 *.mpeg *.mpg *.mts *.ogg *.opus *.rm *.rmvb *.ts *.vob *.wav *.webm *.wma *.wmv)": "Arquivos de vídeo ou áudio (*.3gp *.aac *.avi *.flac *.flv *.m2ts *.m4a *.m4v *.mkv *.mov *.mp3 *.mp4 *.mpeg *.mpg *.mts *.ogg *.opus *.rm *.rmvb *.ts *.vob *.wav *.webm *.wma *.wmv)",
+  "AI 離線翻譯 7B 這場不能用，已改用 1.8B 繼續翻（下次開始會再試 7B）": "A Tradução offline por IA de 7B não pode ser usada nesta sessão; troquei para 1,8B e continuo (o 7B será testado novamente no próximo início)",
+  "🧠 這場用 AI 離線翻譯 7B 高品質版（準備好之前先用 1.8B）": "🧠 Usando Tradução offline por IA 7B (alta qualidade) nesta sessão (1,8B até que esteja pronta)",
+  "個離線包 ｜ 總計佔用磁碟：計算中…": "pacotes offline | Uso total de disco: calculando…",
+  "計算中…": "Calculando…",
+  "要先裝上面那包。翻譯更好（盲測 26:5），每句約 0.3 秒；按開始時顯示卡剩 6.8 GB 以上才用，不夠就照用上面那包": "É necessário usar o pacote acima primeiro. Melhor tradução (teste cego 26:5), cerca de 0,3 s por frase; usado apenas quando a placa de vídeo tem 6,8 GB livre ao apertar Start; caso contrário, usa-se o pacote acima",
+  "🧠 AI 離線翻譯・7B 高品質（NVIDIA 顯示卡）": "🧠 Tradução offline por IA · Qualidade alta de 7B (gráficos NVIDIA)",
+  "改成省資源設定": "Use configurações mais leves",
+  "改用智慧自動": "Passar para Automático inteligente",
+  "知道了": "Entendi",
+  "新功能：字幕翻錯或聽錯時，在字幕上按右鍵選「修正這句」，EI 會記住你的修正，之後同樣的字會自動改好（只存在這台電腦）": "Novo: quando uma legendas é ouvido errado ou traduzido incorretamente, clique com o botão direito nela e escolha \"Corrigir esta frase\". O EI lembra sua correção e corrige as mesmas palavras a partir de então (armazenado apenas neste PC)",
+  "💡 越用越準：字幕翻錯或聽錯時，在字幕上按右鍵選「修正這句」，EI 會記住你的修正，之後同樣的字會自動改好（只存在這台電腦）。": "💡 Melhora com o uso: quando uma legendas é ouvido errado ou traduzido incorretamente, clique com o botão direito nela e escolha \"Corrigir esta frase\". O EI memoriza sua correção e corrige as mesmas palavras a partir de então (armazenado apenas neste PC).",
+  "上次 EI 沒有正常結束（可能閃退了）。按「回報問題」會附上紀錄（不含會議內容），幫我們找原因": "A EI não foi fechada normalmente da última vez (talvez tenha travado). \"Relatar problema\" anexa os logs (sem conteúdo de reunião), para que possamos identificar a causa.",
+  "打開生詞本": "Livro de vocabulário aberto",
+  "📓 生詞本（會議中較難的英文字）": "📓 Livro de vocabulário (palavras em inglês mais difíceis de reuniões)",
+  "📓 生詞本": "📓 Livro de vocabulário",
+  "開會時自動收集較難的英文字（附原句，只存在這台電腦）": "Coletar palavras em inglês mais difíceis durante reuniões (com a frase; armazenadas apenas neste PC)",
+  "這場會議": "Esta reunião",
+  "全部（還沒學會的）": "Todos (ainda não aprendidos)",
+  "學會的": "Aprendido",
+  "沒有本機辭典，生詞沒有中文解釋（只有例句和譯文）。辭典在 📦 離線包清單，按了才下載。": "Não há dicionário instalado, então as palavras não têm significado em chinês (apenas a frase e sua tradução). Os dicionários estão na lista do pacote offline 📦 e são baixados somente quando você clica.",
+  "📦 下載本機辭典…": "📦 Baixe um dicionário local…",
+  "生詞": "Palavra",
+  "解釋（本機辭典）": "Significado (dicionário local)",
+  "例句": "Exemplo",
+  "👀 看解釋": "👀 Mostrar significado",
+  "✓ 記得": "✓ Lembrando",
+  "↻ 還不熟": "↻ Ainda não",
+  "← 回清單": "← Voltar à lista",
+  "✓ 我會了": "✓ Eu sei que é",
+  "↩ 還沒學會": "↩ Ainda não aprendido",
+  "🗑 刪除": "🗑 Excluir",
+  "🔁 複習": "🔁 Avaliação",
+  "💾 匯出 CSV…": "💾 Exportar CSV…",
+  "還沒有生詞：開會時聽到較難的英文字會自動收到這裡": "Ainda sem palavras: as palavras inglesas mais difíceis ouvidas em reuniões são coletadas aqui.",
+  "還沒有標成學會的字": "Nenhum termo marcado como aprendido ainda",
+  "匯出生詞本": "Livro de vocabulário de exportação",
+  "已匯出（Excel、Anki 都能開）": "Exportado (abre no Excel ou Anki)",
+  "匯出失敗：": "Exportação falhou: ",
+  "（沒有解釋；裝了本機辭典才有）": "(Não tem sentido; precisa de um dicionário local)",
+  "新功能：📓 生詞本：開會時聽到較難的英文字會自動收集（附原句），從系統匣「📓 生詞本」打開複習或匯出（只存在這台電腦）": "Novo: 📓 Livro de vocabulário: palavras em inglês mais difíceis ouvidas em reuniões são coletadas com suas frases; abra \"📓 Livro de vocabulário\" no painel para revisar ou exportar (armazenado apenas neste PC)",
+  "📓 生詞本：開會時聽到較難的英文字會自動收集（附原句、本機辭典解釋），從系統匣「📓 生詞本」打開複習或匯出（只存在這台電腦）。": "📓 Livro de vocabulário: palavras em inglês mais difíceis ouvidas em reuniões são coletadas com sua frase e o significado do dicionário local; abra \"📓 Livro de vocabulário\" a partir da bandeja para revisar ou exportar (armazenado apenas neste PC).",
+  "在主視窗工具列顯示「🔍」按鈕：框住螢幕任一塊（對方分享的簡報、聊天、網頁），用這台電腦的文字辨識讀出來再翻譯；框到的人名、術語可以勾選加入專有名詞。只在按的時候抓一次畫面，不存圖。": "Exibir o botão \"🔍\" na barra de ferramentas principal: enquadrar qualquer parte da tela (slides compartilhados, chat, uma página web); o reconhecimento de texto deste PC a lê e ela é traduzida. Nomes e termos encontrados podem ser marcados e adicionados ao glossário. A tela é capturada apenas quando você a pressiona, e nunca salva.",
+  "於電影字幕工具列顯示「🔍」按鈕：框住螢幕任一塊（對方分享的簡報、聊天、網頁），用這台電腦的文字辨識讀出來再翻譯；框到的人名、術語可以勾選加入專有名詞。只在按的時候抓一次畫面，不存圖。": "Exibir o botão \"🔍\" na barra de ferramentas do cinema: capturar qualquer parte da tela (slides compartilhados, chat, uma página web); o reconhecimento de texto deste PC a lê e ela é traduzida. Nomes e termos encontrados podem ser marcados e adicionados ao glossário. A tela é capturada apenas uma vez, somente quando você pressiona, e nunca salva.",
+  "框選翻譯（框住螢幕任一塊翻成中文）": "Traduzir uma área da tela (quadro de qualquer parte da tela)",
+  "框選翻譯：框住螢幕任一塊（簡報、聊天、網頁），讀出文字再翻譯": "Traduz uma área de tela: enquadre qualquer parte da tela (slides, chat, página web) para lê-la e traduzi-la",
+  "🔍 框選翻譯": "🔍 Traduzir área de tela",
+  "🔍 框選翻譯（框住螢幕任一塊）": "🔍 Traduzir área da tela (quadro de qualquer parte da tela)",
+  "拖曳框選要翻譯的地方　Esc 或右鍵取消": "Arraste uma caixa ao redor do que você deseja traduzir    Esc ou clique com o botão direito para cancelar",
+  "⚠️ 抓不到螢幕畫面，框選翻譯這次不能用": "⚠️ Não foi possível capturar a tela; a tradução da área da tela não está disponível desta vez.",
+  "⏳ 辨識畫面文字並翻譯中…": "⏳ Ler o texto e traduzir…",
+  "⚠️ 這台電腦不能辨識畫面文字（Windows 沒有可用的 OCR 語言）。": "⚠️ Este PC não consegue ler o texto na tela (o Windows não tem OCR instalado).",
+  "框裡沒有看到文字，再框一次試試（字太小時框大一點）。": "Não foi encontrado texto na caixa. Tente novamente (delimite uma área maior se o texto for pequeno).",
+  "⚠️ 看到文字了，但翻譯沒有成功；先顯示原文。": "⚠️ O texto foi encontrado, mas a tradução falhou; exibindo o original.",
+  "📘 框到的人名、術語（勾選後加入專有名詞，排在最前面）：": "📘 Nomes e termos encontrados (marque para adicioná-los no topo do glossário):",
+  "📘 加入勾選的詞": "📘 Adicionar termos marcados",
+  "🔍 再框一次": "🔍 Enquadre novamente",
+  "按住說話（雙向對話：按住才收我的聲音，放開念英文給對方）": "Push to talk (bidirecional: minha voz só é captada enquanto está pressionada; ao soltar, a língua inglesa é falada para eles)",
+  "按住說話：": "Push to talk:",
+  "按住說話：雙向對話時按住快捷鍵才收我的聲音，放開就念英文給對方（開著時不轉送麥克風）": "Push to talk: no modo bidirecional, minha voz é captada apenas enquanto seguro o atalho de teclado; ao soltar, a língua inglesa é falada para eles (o microfone não é transmitido enquanto está ativado).",
+  "沒按的時候麥克風什麼都不送（旁邊的人講話不會被翻譯或送出去）；開著時對方只聽到英文語音，聽不到你的原聲。": "Embora não esteja com o microfone ligado, ele não envia nada (as pessoas que estão falando nas proximidades não são traduzidas ou enviadas); quando está ligado, elas ouvem apenas a voz em inglês, e não a sua própria voz.",
+  "要先設定快捷鍵，並打開上面的「念給對方聽」。": "Primeiro, configure o atalho de teclado e ative \"Ler para o outro lado\" acima.",
+  "雙向對話時用：按住「快捷鍵」分頁設定的「按住說話」鍵講中文，放開就把這句翻成英文念給對方，像對講機。": "Para modo bidirecional: segure o atalho de teclado \"Push to talk\" (definido na aba Atalhos de Teclado) enquanto você fala; ao soltar, a frase é traduzida para inglês e pronunciada para eles, como um walkie-talkie.",
+  "🎙 按住說話還沒開：到 ⚙ 設定 →「音訊、辨識與語者」打開": "🎙 Push to talk desativado: ative-o em ⚙ Configurações → \"Áudio, reconhecimento e locutor\"",
+  "🎙 按住說話只在雙向對話（對方＋我）時有用：先切到雙向對話": "🎙 O push to talk funciona apenas no modo bidirecional (ele + eu): primeiro, mude para bidirecional",
+  "🎙 按住說話中…放開就念給對方": "🎙 Pressione para falar... solte para falar com eles",
+  "🎙 按住說話：超過 60 秒或收不到放開，已自動放開": "🎙 Push to talk: liberado automaticamente (mantido por mais de 60 s, ou a liberação não pôde ser detectada)",
+  "🎙 按住說話：要念給對方聽，請到 ⚙ 設定 →「音訊、辨識與語者」打開「念給對方聽」": "🎙 Push to talk: Ler para o outro lado; ative \"Ler para o outro lado\" em ⚙ Configurações → \"Áudio, reconhecimento e locutores\"",
+  "換成沒被占用的組合": "Mude para uma combinação gratuita",
+  "✏ 自己打": "✏ Escreva meu próprio",
+  "⭐ 存成常用片語": "⭐ Salvar como expressão",
+  "建議回答（被問到時列出幾句可以回的話）": "Sugerir respostas (algumas coisas que você pode dizer quando perguntado)",
+  "💡 建議回答": "💡 Respostas sugeridas",
+  "💡 建議回答（被問到時列出幾句可以回的話）": "💡 Respostas sugeridas (algumas coisas que você pode dizer quando perguntado)",
+  "📖 常用片語": "📖 Frases",
+  "🔄 再想幾個": "🔄 Sugerir novamente",
+  "複製這句，到聊天視窗貼上": "Copie esta resposta e cole-a no chat",
+  "從常用片語刪掉這句": "Remova isso das suas frases",
+  "念給對方聽（Teams 麥克風選 CABLE Output 時對方聽得到）": "Fale isso para eles (eles ouvem quando o microfone do Teams está em saída CABO)",
+  "語音只會念英文；這句不是英文時不能念": "Só se pode falar inglês; esta resposta não é em inglês",
+  "已從常用片語刪掉": "Removido de suas frases",
+  "（沒有翻出來）": "(sem tradução)",
+  "⭐ 已存成常用片語": "⭐ Salvo como expressão",
+  "常用片語裡已經有這句了": "Isso já está nas suas frases.",
+  "💡 建議回答：列出幾句可以直接回的話（複製或念給對方）": "💡 Respostas sugeridas: algumas coisas que você pode dizer imediatamente (copiar ou falar).",
+  "沒有找到可用的大型語言模型：先用常用回話片語（開 LM Studio／Ollama 或在設定填雲端金鑰後，會照會議內容寫建議）": "Nenhum modelo de linguagem encontrado, então estas são frases comuns (abra o LM Studio ou Ollama, ou adicione uma chave na nuvem nas Configurações, para obter respostas escritas a partir da reunião)",
+  "沒有同意送到雲端：先用常用回話片語。按「🔄 再想幾個」可以再選一次。": "Não enviado para a nuvem, então essas são frases comuns. Pressione \"🔄 Sugerir novamente\" para escolher novamente.",
+  "模型沒有給出建議：先用常用回話片語。": "O modelo não deu nenhuma sugestão, então essas são frases comuns.",
+  "常用回話片語（自己加的片語在「✏ 自己打」→「⭐ 存成常用片語」）": "Frases comuns (adicione a sua própria com \"✏ Digite a minha própria\" → \"⭐ Salve como frase\")",
+  "改成省電設定": "Use configurações de economia de energia",
+  "關掉翻譯預覽": "desligar a pré-visualização de tradução",
+  "完成（{n} 句、{k} 位講者，已存進逐字稿中心）": "Concluído ({n} linhas, {k} locutores, salvo no centro de transcrição)",
+  "完成（{n} 句，已存進逐字稿中心）": "Concluído ({n} linhas, salvo no centro de transcrição)",
+  "📝 摘要與待辦…": "📝 Resumo e tarefas…",
+  "把影片或會議錄影拖到這裡（或字幕視窗上），整部翻好後在影片旁邊存成同名的雙語 .srt，PotPlayer 等播放器會自動載入；已經有同名字幕就另存「片名.語言.srt」，不會覆蓋。同時分好講者，存成逐字稿中心裡的一場，可以搜尋、匯出、做摘要與待辦。": "Coloque vídeos ou gravações de reuniões aqui (ou na janela legendas). Quando um arquivo inteiro estiver pronto, é salvo um .srt bilíngue com o mesmo nome ao lado dele, e players como PotPlayer o carregam automaticamente; se uma legendas com esse nome já existir, ela é salva como \"nome.linguagem.srt\", nunca sobrescrita. Os locutores também são separados, e a gravação é salva como sessão no centro de transcrição, onde você pode pesquisar, exportá-la e fazer um resumo e listas de tarefas.",
+  "📦 會後紀錄包": "📦 Pacote de reuniões",
+  "會後紀錄包": "Pacote de reuniões",
+  "一鍵做出整理好的 Word（重點、決議、待辦、雙語逐字稿）和可以直接貼的文字；交代給你、有期限的事存成行事曆檔": "Um clique cria um arquivo Word organizado (destaque, decisões, itens de ação, transcrição bilíngue) e texto pronto para colar; itens atribuídos a você que têm data são salvos como arquivo de calendário",
+  "可以直接貼到 Email 或 Teams 聊天的文字（逐字稿在 Word 檔裡）：": "Texto para colar em um e-mail ou conversa no Teams (a transcrição está no arquivo Word):",
+  "📋 複製文字": "📋 Copiar texto",
+  "📄 開啟 Word": "📄 Abrir Word",
+  "📅 加進行事曆": "📅 Adicionar ao calendário",
+  "不到 1 分鐘": "menos de 1 min",
+  "約剩 {m} 分鐘": "faltam aproximadamente {m} min",
+  "約剩 {h} 小時 {m} 分": "sobre {h} h {m} min restantes",
+  "排隊中（從 {p}% 接著做）": "Em fila (continuando de {p}%?)",
+  "接著做": "Continuar",
+  "把會議邀請、議程或簡報拖進來（.pptx、.docx、.xlsx、.ics、.eml、.txt），或貼上文字。勾選要加入專有名詞的詞：語音辨識與翻譯就會照著用。英文簡報、文件（.pptx、.docx）還可以整份翻成中英對照的 Word，會前先讀。": "Arraste um convite para reunião, agenda ou apresentações (.pptx, .docx, .xlsx, .ics, .eml, .txt), ou cole texto. Marque os termos para adicionar ao glossário: o reconhecimento de fala e a tradução usarão esses termos. Apresentações e documentos em inglês (.pptx, .docx) também podem ser traduzidos inteiramente em um arquivo Word bilíngue para ler antes da reunião.",
+  "📖 做中英對照 Word": "📖 Crie um arquivo de texto bilíngue",
+  "把讀進來的 .pptx／.docx 整份翻好，存成原檔旁邊的「檔名_雙語.docx」：每張投影片一個表格，左邊原文、右邊譯文，備忘稿也翻。用你目前的翻譯設定；會送到網路的翻譯先問你。": "Traduz os arquivos .pptx/.docx carregados no seu todo e salva \"name_bilingual.docx\" ao lado de cada um: uma tabela por diapositiva, original à esquerda e tradução à direita, incluindo notas do locutor também. Utiliza as configurações de tradução atuais; pergunta primeiro se o texto será enviado pela internet.",
+  "打開": "Abrir",
+  "送到網路翻譯？": "Enviar para tradução online?",
+  "中英對照做好了": "Cópia bilíngue pronta",
+  "免費線上翻譯": "Tradução Online grátis",
+  "LM Studio／Ollama（另一台電腦）": "LM Studio/Ollama em outro PC",
+  "雲端 API": "API de nuvem",
+  "中英對照只支援 .pptx、.docx。": "Cópias bilíngues funcionam apenas com .pptx e .docx.",
+  "簡報太長（段落超過上限），請分成幾個檔再做。": "A apresentação é muito longa (muitos parágrafos); divida-a em vários arquivos.",
+  "文件太長（段落超過上限），請分成幾個檔再做。": "O documento é muito longo (muitos parágrafos); divida-o em vários arquivos.",
+  "這個檔裡沒有文字可以翻。": "Não há texto neste arquivo para traduzir.",
+  "高對比白": "Alto contraste (branco)",
+  "高對比白 (High Contrast Light)": "Alto contraste (branco)",
+  "高對比黑": "Alto contraste (preto)",
+  "高對比黑 (High Contrast Dark)": "Alto contraste (preto)",
+  "🎨 高對比白": "🎨 Alto contraste (branco)",
+  "🎨 高對比黑": "🎨 Alto contraste (preto)",
+  "💬 問": "💬 Perguntar",
+  "⏹ 停止": "⏹ Parar",
+  "💬 問這場會議：例如「交期最後說哪天？」「誰負責報價？」": "💬 Pergunte sobre esta reunião, por exemplo: \"Qual data de entrega acertamos?\" \"Quem está fazendo o orçamento?\"",
+  "用你已經設定的大型語言模型回答，每個答案附出處，點出處跳到那一句；沒有模型就用關鍵字找": "Respondido pelo modelo de linguagem que você já configurou, com as linhas de fonte; clique em uma fonte para saltar para ela. Sem um modelo, é usada uma busca por palavra-chave.",
+  "已停止。": "Parado.",
+  "這場會議裡沒找到答案。": "Nenhuma resposta encontrada nesta reunião.",
+  "可能相關的句子（點一下跳過去）：": "Linhas que podem estar relacionadas (clique para saltar):",
+  "模型沒有標出處，請自己對照逐字稿確認。": "O modelo não forneceu linhas de fonte; verifique a transcrição você mesmo.",
+  "出處（點一下跳到那句）：": "Fontes (clique para ir até a linha):",
+  "關鍵字也找不到。換個說法，或改用上面的「搜尋」。": "As palavras-chave também não encontraram nada. Experimente outras palavras ou use Pesquisar acima.",
+  "沒有找到可以用的大型語言模型（開啟 LM Studio 或 Ollama 並載入模型，或在「設定 → 翻譯」選雲端服務並填金鑰），先用關鍵字找：": "Nenhum modelo de linguagem encontrado (abra o LM Studio ou Ollama e carregue um modelo, ou escolha um serviço na nuvem e insira sua chave em Configurações → Tradução). Busca por palavras-chave por enquanto:",
+  "沒有同意送到雲端，什麼都沒送出；先用關鍵字找：": "Você não concordou em enviá-lo para a nuvem, então nada foi enviado. Busca por palavra-chave por enquanto:",
+  "勾選要分享的詞存成檔案（.tltterms 或 .csv），傳給同部門的同事匯入。": "Salve os termos marcados como um arquivo (.tltterms ou .csv) para que colegas da sua equipe possam importá-los.",
+  "匯入同事給的詞彙檔：一個一個勾；你已經有的詞保留你的寫法，新的詞加在最後面。": "Importar o arquivo de termos de um colega: marque os que você deseja; os termos que já possui mantenha sua formatação; os novos termos vão para o final.",
+  "📤 分享給同事…": "📤 Compartilhar com colegas…",
+  "📥 匯入同事的詞彙…": "📥 Importar termos de colegas…",
+  "🚚 搬到新電腦（設定、詞彙、糾正記憶、生詞本）": "🚚 Mover para um novo PC (configurações, glossário, correções aprendidas, livro de vocabulário)",
+  "分享詞彙給同事": "Compartilhe termos com colegas",
+  "勾選要分享的詞，存成檔案傳給同事（LINE、Email、共用資料夾都可以）。同事在設定 → 專業詞彙表按「📥 匯入同事的詞彙…」，勾一勾就加進去。內建的工程詞同事也有，預設不勾。": "Marque os termos para compartilhar e salvá-los como arquivo para enviar aos colegas (chat, e-mail ou pasta compartilhada). Eles clicam em “📥 Importar termos do colega…” nas Configurações → Glossário e marcam o que quiserem. Termos de engenharia integrados não são marcados: os colegas já os têm.",
+  "匯入同事的詞彙": "Importar termos de colega",
+  "選擇同事給的檔案（.tltterms 或 .csv），或直接拖進這個視窗。你已經有的詞一律保留你的寫法；新的詞加在詞彙表後面（你排在前面的詞照樣優先給語音辨識用）。": "Selecione o arquivo do seu colega (.tltterms ou .csv), ou coloque-o nesta janela. Os termos que você já possui sempre mantêm sua formulação; os novos termos vão para o final do glossário (seus termos no topo ainda são priorizados para reconhecimento de fala).",
+  "📂 選擇同事給的檔案…": "📂 Escolha o arquivo do colega…",
+  "譯法": "Renderização",
+  "同事的譯法": "Renderização de colega",
+  "💾 存成檔案…": "💾 Salvar como arquivo…",
+  "加入勾選的詞": "Adicionar termos marcados",
+  "新的": "Novo",
+  "已經有了（一樣）": "Já está lá (mesmo)",
+  "存成團隊詞彙包": "Salvar arquivo de termo da equipe",
+  "選擇同事給的詞彙檔": "Escolha o arquivo de termos de um colega",
+  "EI 團隊詞彙包 (*.tltterms);;CSV (*.csv)": "Termos da equipe EI (*.tltterms); CSV (*.csv)",
+  "團隊詞彙包 (*.tltterms *.csv *.json);;所有檔案 (*.*)": "Termos da equipe (*.tltterms *.csv *.json);;Todos os arquivos (*.*)",
+  "EI 搬家包 (*.tltmove)": "Pacote de movimentação EI (*.tltmove)",
+  "搬到新電腦": "Mude para um novo PC",
+  "【這台】把設定（含專業詞彙表）、糾正記憶、生詞本存成一個搬家包，用隨身碟或雲端硬碟帶到新電腦。\n不包含：API 金鑰（加密過，只有這台解得開，到新電腦要重填）、逐字稿與會議紀錄（要搬請自己複製資料夾）。": "[Este PC] Salve suas configurações (incluindo o glossário), correções aprendidas e livro de vocabulário como um pacote único, e leve-o para o novo PC em um pendrive ou unidade em nuvem.\nNão inclusos: chaves da API (criptografadas para que apenas este PC possa lê-las; insira-as novamente no novo PC), transcrições e notas de reunião (copie a pasta delas você mesmo).",
+  "📦 匯出搬家包…": "📦 Exportar pacote de movimentos…",
+  "【新電腦】選擇搬家包匯入。音訊裝置、視窗位置、顯示卡這些這台才有意義的設定保留新電腦的；糾正記憶與生詞本是合併，新電腦已經有的不改。匯入前會先把新電腦原本的檔案備份起來。": "[Novo PC] Escolha o pacote de movimentos para importar. Configurações que fazem sentido apenas em um PC (dispositivos de áudio, posições da janela, placa gráfica) permanecem como estão no novo PC; as correções aprendidas e o livro de vocabulário são combinados; nada do que já existe no novo PC é alterado. Os arquivos do novo PC são primeiro backupados.",
+  "📥 匯入搬家包…": "📥 Importar pacote de movimentos…",
+  "存成搬家包": "Salvar pacote de movimentos",
+  "選擇搬家包": "Escolha pacote de movimentos",
+  "匯入搬家包？": "Importar pacote de movimentos?",
+  "監聽中不能匯入：先按「停止」再匯入。": "Não é possível importar enquanto está ouvindo: primeiro, pressione Stop.",
+  "設定視窗開著時不能匯入：先關掉設定再匯入。": "Não é possível importar enquanto as Configurações estão abertas: feche primeiro as Configurações.",
+  "看不懂這個檔案的文字編碼（請存成 UTF-8）。": "Não consigo ler a codificação de texto deste arquivo (salve-o como UTF-8).",
+  "檔案太大（詞彙包最多 2 MB）。": "O arquivo é muito grande (os arquivos term são no máximo de 2 MB).",
+  "檔案是空的。": "O arquivo está vazio.",
+  "這不是 EI 的詞彙包（JSON 讀不出來）。": "Este não é um arquivo de termo EI (o JSON não pode ser lido).",
+  "這不是 EI 的詞彙包。": "Este não é um arquivo de termo EI.",
+  "檔案裡沒有詞。": "Não há termos no arquivo.",
+  "打不開這個檔案。": "Não é possível abrir este arquivo.",
+  "這台還沒有任何設定可以搬。": "Este PC ainda não tem configurações para mover.",
+  "檔案太大，不是 EI 的搬家包。": "O arquivo é muito grande para ser um pacote de movimentos EI.",
+  "打不開這個檔案，或它不是 EI 的搬家包。": "Não é possível abrir este arquivo, ou ele não é um pacote de movimentos EI.",
+  "這不是 EI 的搬家包（裡面有不認得的檔案）。": "Isso não é um pacote de movimentação do EI (contém arquivos desconhecidos).",
+  "搬家包裡的檔案太大。": "O arquivo dentro do pacote de movimento é muito grande.",
+  "搬家包壞掉了（有檔案讀不出來）。": "O pacote de movimentos está danificado (um arquivo não pode ser lido).",
+  "搬家包壞掉了。": "O pacote de movimento está danificado.",
+  "這不是 EI 的搬家包。": "Esta não é uma caixa de movimentos EI.",
+  "雙擊原文或譯文就能改。改好按「💾 存檔」，會換掉這部影片的字幕檔，逐字稿中心那一場也一起改。": "Clique duas vezes em um original ou uma tradução para editá-lo. Quando terminar, pressione \"💾 Salvar\": ele substituirá o arquivo de legendas deste vídeo e atualizará a mesma sessão no centro de transcrição.",
+  "🔍 找字（只顯示有這個字的句子）": "🔍 Encontrar (mostrar apenas linhas com este texto)",
+  "存檔格式：": "Salvar como:",
+  "字幕檔格式：": "Formato de arquivo de legendas:",
+  "時間": "Tempo",
+  "講者": "locutor",
+  "譯文": "Tradução",
+  "全部一起改": "Alterar todas",
+  "改過的字記進糾正記憶（下次辨識和翻譯自動照你的寫法）": "Lembre-se das palavras que eu alterei (reconhecimento e tradução usem meu vocabulário na próxima vez)",
+  "💾 存檔": "💾 Salvar",
+  "雙語（譯文在上）": "Bilíngue (tradução Sempre no topo)",
+  "雙語（原文在上）": "Bilíngue (original Sempre no topo)",
+  "✏ 校對字幕…": "✏ Ver legendas...",
+  "校對字幕": "Legendas",
+  "要聽發音，需要「念給對方聽（英文語音）」語音包（只念給你自己聽，不會傳到會議裡）。在 📦 離線包清單，按了才下載。": "Para ouvir a pronúncia, você precisa do pacote de voz \"Ler para o outro lado (voz em inglês)\" (ele é reproduzido apenas para você, nunca na reunião). Ele está na lista do pacote offline 📦 e é baixado somente quando você clica.",
+  "💾 匯出 Anki／CSV…": "💾 Exportar Anki / CSV…",
+  "📦 下載英文語音…": "📦 Baixe voz em inglês…",
+  "🔊 例句": "🔊 Exemplo",
+  "🔊 單字": "🔊 Palavra",
+  "🔊 念例句": "🔊 Digam exemplo",
+  "🔊 念單字": "🔊 Diga a palavra",
+  "🔁 多練一輪": "🔁 Pratique novamente",
+  "今天的字都複習完了": "Todas as palavras de hoje são revisadas",
+  "已匯出：Anki 用「檔案 → 匯入」選這個檔": "Exportado: no Anki, escolha Arquivo → Importar e selecione este arquivo",
+  "從這台電腦的紀錄檔數出來：哪幾天有用、啟動幾次、沒有正常結束幾次、閃退幾次、自動恢復幾次（logs 資料夾，不含會議內容）。": "Contado a partir dos arquivos de log deste PC: quais dias foi usado, com que frequência começou, não terminou normalmente, travou ou se recuperou automaticamente (a pasta de logs; sem conteúdo de reunião).",
+  "這台電腦還沒有使用紀錄": "Ainda não há registro de uso neste PC.",
+  "📈 這台電腦的穩定紀錄": "📈 Registro de estabilidade deste PC",
+  "已存到桌面：": "Salvo na área de trabalho:",
+  "翻譯中不讓電腦睡眠、螢幕不關閉": "Mantenha o PC acordado e a tela ligada enquanto traduz",
+  "不讓電腦睡眠：": "Fique acordado:",
+  "開始監聽後，電腦不會自動睡眠、螢幕不會自動關掉（例如看影片或長時間開會沒動滑鼠時）。": "Ao ouvir, o PC não entra em repouso e a tela não desliga por conta própria (por exemplo, ao assistir a um vídeo ou durante uma reunião longa sem tocar no mouse).",
+  "• 只在監聽中有效：按停止、強制中斷或關掉 EI，就恢復 Windows 原本的電源設定。": "• Apenas enquanto se ouve: Pausar, forçar pausar ou fechar o EI devolve às configurações de energia do Windows as suas próprias configurações.",
+  "• 不會改 Windows 的電源設定；自己按睡眠、闔上筆電或按電源鍵照樣會睡。": "• As configurações de energia do Windows não são alteradas; escolher Modo Suspensão, fechar a tampa do laptop ou pressionar o botão de energia ainda coloca o dispositivo em modo suspensão.",
+  "• 預設關。用電池時會比較耗電。": "• Desativado por padrão. Consome mais bateria.",
+  "上次 EI 閃退了。按「回報問題」會附上紀錄（不含會議內容），幫我們找原因": "O EI falhou da última vez. \"Relatar um problema\" anexa os logs (sem conteúdo de reunião), para que possamos identificar a causa.",
+  "上次 EI 沒有正常結束（沒有閃退紀錄：可能是被強制關閉、斷電或當住）。按「回報問題」會附上紀錄（不含會議內容），幫我們找原因": "A EI não foi fechada normalmente da última vez (não foi registrado nenhum travamento: pode ter sido fechada por força, perdeu energia ou ficou pendente). \"Relatar um problema\" anexa os logs (sem conteúdo de reunião), para que possamos identificar a causa.",
+  "改成「中」": "Mudar para Médio",
+  "語者靈敏度設成「高」：開會時同一個人常被分成好幾位語者，名字也比較對不上。改成「中」比較不會分錯（設定的「音訊、辨識與語者」可以改回）": "A sensibilidade de locutores está em Alto: em reuniões a mesma pessoa costuma ser dividida em vários locutores e os nomes coincidem menos. Médio divide menos (pode voltar em Configurações, Áudio, reconhecimento e locutores)",
+  "語者靈敏度已改成「中」（設定裡可以改回）": "Sensibilidade de locutores alterada para Médio (pode voltar nas Configurações)",
+  "設定檔正被其他程式使用，這次先用預設值，改的設定不會存檔；你原本的設定沒有被更動。請關閉程式再開一次": "Outro programa está usando o arquivo de configurações. Por enquanto são usadas as configurações padrão e as alterações não serão salvas; suas configurações originais não foram alteradas. Feche o aplicativo e abra-o novamente",
+  "這台的資料檔正被其他程式使用，請稍後再試。": "Outro programa está usando os arquivos de dados deste PC. Tente novamente mais tarde.",
+  "翻譯服務回的內容讀不出譯文": "não foi possível ler a tradução na resposta do serviço de tradução",
+  "更新到新版本": "Atualizar para a nova versão",
+  "有新版本 v{new}，目前是 v{cur}。要下載 {mb} MB，裝好後程式會自動重新開啟。你的設定和紀錄都會保留。": "A nova versão v{new} está disponível (a atual é v{cur}). O download tem {mb} MB e o aplicativo reabre sozinho após a instalação. Suas configurações e registros são mantidos.",
+  "下載並更新": "Baixar e atualizar",
+  "開啟下載頁面": "Abrir a página de download",
+  "以後再說": "Mais tarde",
+  "取消下載": "Cancelar o download",
+  "繼續下載": "Continuar o download",
+  "再試一次": "Tentar de novo",
+  "立即安裝": "Instalar agora",
+  "點此更新": "Clique aqui para atualizar",
+  "正在下載… {done} / {total} MB": "Baixando… {done} / {total} MB",
+  "下載已取消。": "Download cancelado.",
+  "下載中斷了。按「繼續下載」會從剛才的地方接著下載。": "O download foi interrompido. Clique em \"Continuar o download\" para retomar de onde parou.",
+  "這個檔案沒有通過安全檢查，已經刪除，沒有安裝。": "Este arquivo não passou na verificação de segurança. Ele foi excluído e nada foi instalado.",
+  "下載好了。請先停止監聽和影片字幕製作，並關閉其他視窗（例如設定），再按「立即安裝」。": "O download terminou. Pare a escuta e a criação de legendas de vídeo, feche as outras janelas do aplicativo (como as configurações) e clique em \"Instalar agora\".",
+  "安裝檔正被其他程式使用，可能是防毒軟體在掃描。請等一下再按「再試一次」，不用重新下載。": "Outro programa está usando o arquivo de instalação, talvez uma verificação do antivírus. Aguarde um momento e clique em \"Tentar novamente\"; não é preciso baixar de novo.",
+  "安裝檔不見了，可能被防毒軟體移走。按「再試一次」會重新下載。": "O arquivo de instalação sumiu; o antivírus pode tê-lo removido. \"Tentar novamente\" baixa o arquivo de novo.",
+  "正在安裝，程式會先關閉，裝好後自動重新開啟…": "Instalando. O aplicativo será fechado e reabrirá sozinho ao terminar…",
+  "安裝沒有完成，目前的版本可以繼續使用。": "A instalação não foi concluída. Você pode continuar usando a versão atual.",
+  "磁碟空間不夠，需要約 {gb} GB。請清出空間後再試一次。": "Espaço em disco insuficiente: são necessários cerca de {gb} GB. Libere espaço e tente novamente.",
+  "有新版本 v{new}。關閉設定視窗後，就會開啟更新視窗。": "A nova versão v{new} está disponível. A janela de atualização abre depois que você fechar as configurações.",
+  "新版的說明檔沒有通過安全檢查，這次不更新。請稍後再試，或向開發者確認。": "As informações da nova versão não passaram na verificação de segurança, por isso nada foi atualizado. Tente mais tarde ou fale com o desenvolvedor.",
+  "這次只用這台電腦上的翻譯，文字不會送到網路上。": "Desta vez, só a tradução deste computador é usada; nenhum texto é enviado pela internet.",
+  "NVIDIA 顯示卡加速包還沒下載，先用 CPU 辨識…": "O pacote de aceleração NVIDIA ainda não foi baixado; usando a CPU por enquanto…",
+  "NVIDIA 顯示卡加速包還沒下載": "pacote de aceleração NVIDIA não baixado",
+  "⚡ NVIDIA 顯示卡加速": "⚡ Aceleração com GPU NVIDIA",
+  "有 NVIDIA 顯示卡的電腦：語音辨識和 AI 離線翻譯改用顯示卡跑，又快又準；沒下載時用 CPU。裝好約佔 824 MB": "Para PCs com placa NVIDIA: o reconhecimento de voz e a tradução IA offline rodam na GPU, mais rápido e preciso; sem ele a CPU é usada. Ocupa cerca de 824 MB",
+  "看看怎麼贊助：街口、支付寶掃碼，或 PayPal、Ko-fi。不贊助功能也完全一樣。": "Veja como doar: QR code JKoPay ou Alipay, PayPal ou Ko-fi. Sem doar, todos os recursos são os mesmos.",
+  "只在這裡下載：github.com/Ghost3995/evointerpreter/releases　｜　授權：GPL-3.0（開源）": "Download oficial somente aqui: github.com/Ghost3995/evointerpreter/releases  |  Licença: GPL-3.0 (código aberto)",
+  "正在下載 NVIDIA 顯示卡加速包…（📦 離線包可以看進度）": "Baixando o pacote de aceleração NVIDIA… (veja o progresso em 📦 Pacotes offline)",
+  "顯示卡加速包下載失敗": "Falha ao baixar o pacote de aceleração GPU",
+  "顯示卡加速已就緒": "A aceleração GPU está pronta",
+  "下次按「▶ 開始翻譯」就會改用顯示卡（正在翻譯的話，先停止再開始）": "A GPU será usada na próxima vez que clicar em ▶ Iniciar (se estiver traduzindo, pare e inicie de novo)",
+  "下載伺服器不支援分段下載，請稍後再試": "O servidor não aceita downloads parciais; tente mais tarde",
+  "支持開發": "Apoiar o desenvolvimento",
+  "譯活完全免費，贊助與否功能都一樣。如果它幫上了你的忙，歡迎請作者喝杯咖啡，謝謝！": "O EvoInterpreter é totalmente gratuito e todos os recursos são iguais, com ou sem doação. Se ele ajudou você, pague um café ao autor. Obrigado!",
+  "街口支付（台灣，各銀行與電子支付的 TWQR 都能掃）": "JKoPay (Taiwan; qualquer app de banco ou carteira com TWQR)",
+  "支付寶 Alipay": "Alipay",
+  "PayPal（海外）": "PayPal (fora de Taiwan)",
+  "Ko-fi（可以刷卡）": "Ko-fi (pagamento com cartão)",
+  "旁白": "Narrador",
+  "要回報問題：到 GitHub 的 Issues 頁面新增一則，把這個 .zip 拖進去（公開的，任何人都看得到）。裡面有版本、處理器和顯示卡型號、使用次數、速度和遮蔽過的紀錄，沒有會議內容。": "Para relatar um problema: abra uma issue no GitHub e arraste este .zip para ela (é pública, qualquer pessoa pode ver). Contém a versão, os modelos de CPU e GPU, contagens de uso, velocidades e registros mascarados, sem conteúdo de reuniões.",
+  "回報包裡的檔案：": "Arquivos no pacote de relato:",
+  "（只有數字和型號；install_id 是隨機代號，只用來分辨是不是同一台電腦）": "(Apenas números e modelos; install_id é um código aleatório usado só para saber se dois relatos vêm do mesmo PC)",
+  "回報包": "Pacote de relato",
+  "存不了回報包：": "Não foi possível salvar o pacote de relato: ",
+  "📤 存回報包（給開發者找問題用）": "📤 Salvar pacote de relato (ajuda a encontrar problemas)",
+  "選填：GitHub 帳號或 Email（送到 GitHub 的話，任何人都看得到）": "Opcional: conta do GitHub ou e-mail (visível a todos se enviado ao GitHub)",
+  "GitHub 上的回報是公開的，任何人都看得到。": "Os relatos no GitHub são públicos; qualquer pessoa pode vê-los.",
+  "把回報內容、遮蔽後的 log 與截圖存成一個 .zip，可以拖進 GitHub 的回報頁面。": "Salva o relato, os registros mascarados e as capturas em um .zip para arrastar à página do GitHub.",
+  "💡 「在 GitHub 送出」會打開回報頁面（需要 GitHub 帳號），內容任何人都看得到，送出前請先按「預覽內容」看過。要附紀錄或截圖，把回報包 .zip 拖進那個頁面。": "💡 \"Enviar no GitHub\" abre a página de issues (é preciso ter conta). Qualquer pessoa pode ver o conteúdo; pressione Pré-visualizar antes. Para anexar registros ou capturas, arraste o .zip para essa página.",
+  "新版的說明檔沒有通過安全檢查，這次不更新。請稍後再試，或到 GitHub 的下載頁面看看。": "O arquivo de atualização não passou na verificação de segurança; nada foi atualizado. Tente mais tarde ou veja a página de download no GitHub.",
+  "點此開啟下載頁面（下載安裝檔執行即可更新）": "Clique para abrir a página de download (execute o instalador para atualizar)",
+  "沒有找到可以用的內顯或 AMD／Intel 顯示卡（Vulkan）": "Nenhuma placa integrada, AMD ou Intel utilizável (Vulkan) foi encontrada",
+  "前幾次用內顯辨識時程式不正常結束，已停用；到設定重新選一次「內顯」可以再試": "O app fechou de forma anormal nas últimas vezes com a placa integrada, então ela foi desativada; selecione-a de novo em Configurações para tentar",
+  "顯示卡清單跟試跑時不一樣，這次先不用內顯": "A lista de placas de vídeo mudou desde o teste; a integrada não será usada desta vez",
+  "內顯試跑失敗": "O teste da placa integrada falhou",
+  "沒有開始": "não iniciado",
+  "舊的推論程式正在使用中，請重新啟動 App 之後再下載一次": "O programa de reconhecimento antigo está em uso. Reinicie o app e baixe de novo",
+  "記憶體不足": "Memória insuficiente",
+  "✅ 正常": "✅ Normal",
+  "⚠ 偏慢": "⚠ Um pouco lento",
+  "⛔ 很慢": "⛔ Muito lento",
+  "句子太少，還不能判斷": "Ainda há poucas frases para avaliar",
+  "還沒有紀錄（開始監聽、講幾句話之後再看）": "Ainda sem registro (comece a ouvir, fale algumas frases e veja de novo)",
+  "• 語音辨識在 CPU 上跑：沒有 NVIDIA 顯示卡的電腦可以下載「內顯加速包」，或在設定把辨識模型換小一點": "• O reconhecimento roda na CPU: sem placa NVIDIA, baixe o pacote para placa integrada ou escolha um modelo menor em Configurações",
+  "• 語音辨識比較慢：可以在設定把辨識模型換小一點，或關掉其他用顯示卡的程式": "• O reconhecimento está lento: escolha um modelo menor ou feche outros programas que usam a placa de vídeo",
+  "• 翻譯比較慢：可以在設定改用「智慧自動」或其他翻譯方式": "• A tradução está lenta: mude para Automático inteligente ou outro tradutor em Configurações",
+  "• 這個程式用了很多 CPU：可以把效能設定改成「省電」": "• Este app usa muita CPU: mude o perfil de desempenho para Economia de energia",
+  "• 電腦跟不上即時辨識，常常跳過預覽：設定裡把「原文更新」間隔調長一點": "• O PC não acompanha o reconhecimento ao vivo e pula prévias: aumente o intervalo de atualização do texto original",
+  "英文簡報、文件（.pptx、.docx）還可以整份翻成中英對照的 Word，會前先讀。": "Slides e documentos em inglês (.pptx, .docx) também podem virar um Word bilíngue para ler antes da reunião.",
+  "這部影片還沒存過字幕": "Ainda não há legendas salvas para este vídeo",
+  "正在解壓縮語音資料…": "Descompactando os dados de voz…",
+  "espeak-ng 初始化失敗": "Não foi possível iniciar o espeak-ng",
+  "加入製造業詞彙": "Adicionar termos de manufatura",
+  "辨識結果裡差一個字的四字成語（蕩然無效 → 蕩然無存、雷利風行 → 雷厲風行），\n或聽錯一個詞的英文片語（nip it in the butt → nip it in the bud）自動改回正確寫法。\n全部在本機查表，不會變慢；你用「修正這句」教過的改法永遠優先。": "Expressões chinesas de quatro caracteres com um erro (蕩然無效 → 蕩然無存)\ne expressões inglesas com uma palavra mal ouvida (nip it in the butt → nip it in the bud) são corrigidas sozinhas.\nTudo é consultado neste PC, sem ficar mais lento; as correções que você ensinou têm sempre prioridade.",
+  "恢復全域預設": "Restaurar todos os padrões",
+  "確定要將所有設定（音訊來源、語音模型、雙語設定、線上翻譯服務、字體外觀與詞彙表）還原為出廠預設值嗎？\n\n（會保留視窗目前位置與大小，按下「套用」或「確定」後生效）": "Restaurar todas as configurações (fonte de áudio, modelo de voz, idiomas, tradutor online, fontes e glossário)?\n\n(A janela mantém posição e tamanho. Vale depois de pressionar Aplicar ou OK)",
+  "已載入出廠全域預設設定；請按「套用」或「確定」保存生效。": "Padrões carregados; pressione Aplicar ou OK para salvar.",
+  "正在背景偵測可用模型…": "Procurando modelos disponíveis em segundo plano…",
+  "未能讀到本機模型；使用「智慧自動」或免費線上翻譯仍可直接運作。": "Nenhum modelo local foi lido; Automático inteligente e os tradutores online gratuitos continuam funcionando.",
+  "尚未抓到對象姓名（可開啟對方視訊／名單或手動輸入）": "Ainda sem nomes (abra os vídeos ou a lista de participantes, ou digite)",
+  "通訊軟體": "App de reunião",
+  "無": "Nenhum",
+  "尚未偵測到 Teams／Zoom／LINE／Meet 會議視窗名單，仍會自動以聲紋區分「語者 1、語者 2…」，並可於下方手動命名。": "Nenhuma lista de participantes do Teams, Zoom, LINE ou Meet foi encontrada. Os falantes ainda são separados pela voz (Falante 1, Falante 2…) e você pode nomeá-los abaixo.",
+  "媒體／頻道主持識別": "Mídia / apresentador do canal",
+  "會議／聊天人名識別": "Nomes de reunião / chat",
+  "未知程式": "Programa desconhecido",
+  "放開滑鼠左鍵立即鎖定此視窗與隔離聲音": "Solte o botão para fixar esta janela e captar só o som dela",
+  "🎯 拖曳準心至任一螢幕視窗後放開左鍵\n即可鎖定聲音來源與自動解析頻道主／講者\n（在本程式上放開或按 Esc 取消）": "🎯 Arraste a mira até uma janela e solte\npara fixar a fonte de som e detectar o apresentador ou os falantes\n(solte sobre este app ou pressione Esc para cancelar)",
+  "刪除離線語言包": "Excluir pacote de idioma offline",
+  "已佔 計算中…": "Usado: calculando…",
+  "✅ 已安裝": "✅ Instalado",
+  "⏸ 暫停翻譯": "⏸ Pausar tradução",
+  "⏳ 模型準備中…": "⏳ Preparando o modelo…",
+  "📚 先在字幕裡用滑鼠反白要查的字或片語（在字上按住拖曳，或雙擊一個詞），再按 📚": "📚 Primeiro selecione uma palavra ou expressão nas legendas (arraste ou clique duas vezes) e depois pressione 📚",
+  "已改用智慧自動翻譯（設定裡可以改回）": "Mudou para Automático inteligente (pode voltar em Configurações)",
+  "拖曳框框換位置；滑到框框右上角按 × 可以拿掉。按這裡鎖定並記住": "Arraste uma caixa para movê-la; × no canto superior direito a remove. Clique aqui para travar e lembrar",
+  "圖片": "Imagens",
+  "逐字稿": "Transcrições",
+  "自訂端點": "Endpoint personalizado",
+  "請先下載「🧠 AI 高品質離線翻譯（Hy-MT3）」（要有 NVIDIA 顯示卡）": "Baixe antes 🧠 a tradução offline com IA (Hy-MT3) (requer placa NVIDIA)",
+  "這個語言方向沒有小型離線包。要在斷網時翻譯，請勾選下面的 AI 高品質離線翻譯。": "Não há pacote offline pequeno para esta direção. Para traduzir sem internet, marque abaixo a tradução offline com IA de alta qualidade.",
+  "這個語言方向沒有小型離線包；斷網時會用已安裝的 AI 高品質離線翻譯。": "Não há pacote offline pequeno para esta direção; sem internet, é usada a tradução offline com IA instalada.",
+  "設定檔壞掉了，已換成預設值。翻譯先只用這台電腦上的，文字不會送到網路上；要用線上翻譯，請到 ⚙ 設定改": "O arquivo de configurações estava danificado, então as configurações padrão estão em uso. Por enquanto, só a tradução deste computador é usada e nenhum texto é enviado pela internet; para usar a tradução online, altere em ⚙ Configurações"
+ },
+ "templates": [
+  [
+   "「(.+)」下載失敗，可在 📦 離線包重試（照舊用 CPU）",
+   "Falha ao baixar \"{0}\". Tente de novo em 📦 Pacotes offline (a CPU continua em uso)"
+  ],
+  [
+   "這台有 NVIDIA 顯示卡，但語音辨識現在用 CPU 跑。下載加速包（約 (\\d+) MB）就能改用顯示卡，比較快也比較準",
+   "Este PC tem uma placa NVIDIA, mas o reconhecimento de voz está usando a CPU. Baixe o pacote de aceleração (cerca de {0} MB) para usar a GPU: mais rápido e preciso"
+  ],
+  [
+   "磁碟空間不足（還需要約 (.+) GB）",
+   "Espaço em disco insuficiente (faltam cerca de {0} GB)"
+  ],
+  [
+   "語音辨識模型 (.+) → (.+)",
+   "modelo de fala {0} → {1}"
+  ],
+  [
+   "「建議回答」會把這個問題和最近 5 分鐘的逐字稿（(\\d+) 句）傳送到雲端服務，請它寫幾句回答：\n(.+)\n\n會議內容會離開這台電腦，並依該服務的條款處理。這場會議要使用嗎？\n（每場會議都會再問一次）",
+   "\"Respostas sugeridas\" enviará esta pergunta e os últimos 5 minutos da transcrição ({0} linhas) para um serviço em nuvem para escrever algumas respostas:\n{1}\n\nO conteúdo da reunião sairá deste PC e será tratado de acordo com os termos desse serviço. Usar para esta reunião?\n(Você será questionado novamente em cada reunião)"
+  ],
+  [
+   "建議失敗：(.+)。先用常用回話片語。",
+   "Sugestões falharam: {0}. Essas são frases comuns."
+  ],
+  [
+   "建議（(.+)）：挑一句複製或念給對方；內容請自己確認",
+   "Sugestões ({0}): escolha uma para copiar ou falar; verifique o conteúdo você mesmo"
+  ],
+  [
+   "照會議內容想回答中…（(.+)）",
+   "Escrevendo respostas da reunião… ({0})"
+  ],
+  [
+   "⚠ (.+) 已被其他程式占用（(.+)不會生效，可以改成 (.+)）",
+   "⚠ {0} já é usado por outra aplicação ({1} não funcionará; {2} está gratuito)"
+  ],
+  [
+   "🔊 念給對方聽失敗（(.+)），詳見記錄檔",
+   "🔊 Ler para o outro lado falhou ({0}); consulte o log"
+  ],
+  [
+   "念給對方聽：播放裝置打不開（(.+)）",
+   "Ler para o outro lado: dispositivo de reprodução não conseguiu abrir ({0})"
+  ],
+  [
+   "語音包：未下載（約 ([\\d.]+) MB）",
+   "Pacote de voz: não foi baixado (~{0} MB)"
+  ],
+  [
+   "未下載（約 ([\\d.]+) MB）",
+   "Não foi baixado (~{0} MB)"
+  ],
+  [
+   "約 ([\\d.]+) MB",
+   "~{0} MB"
+  ],
+  [
+   "可用 (\\d+) 緒：Whisper CPU (\\d+)／離線翻譯 (\\d+)／聲紋 (\\d+)",
+   "{0} threads disponíveis: Whisper CPU {1} / tradução offline {2} / impressão vocal {3}"
+  ],
+  [
+   "版本 v(.+)",
+   "Versão v{0}"
+  ],
+  [
+   "譯活 EvoInterpreter v(.+)",
+   "EvoInterpreter v{0}"
+  ],
+  [
+   "目前語者標籤：「(.*)」",
+   "Rótulo atual do locutor: \"{0}\""
+  ],
+  [
+   "⏳ 準備中 (\\d+)%",
+   "⏳ Preparando {0}%"
+  ],
+  [
+   "⏳ 模型準備中 \\((\\d+)%\\)",
+   "⏳ Preparando modelos ({0}%)"
+  ],
+  [
+   "底 (\\d+)%",
+   "BG {0}%"
+  ],
+  [
+   "👥 語者 \\((\\d+)\\)",
+   "👥 Locutores ({0})"
+  ],
+  [
+   "📦 離線包 \\((\\d+)·(\\d+)MB\\)",
+   "📦 pacotes offline ({0}·{1} MB)"
+  ],
+  [
+   "偵測結果：記憶體 (\\d+) GB・CPU (\\d+) 核 (\\d+) 緒・(.*)",
+   "Detetado: {0} GB de RAM · CPU {1} núcleos / {2} threads · {3}"
+  ],
+  [
+   "記憶體 (\\d+) GB・CPU (\\d+) 核 (\\d+) 緒・(.*)",
+   "{0} GB de RAM · CPU {1} núcleos / {2} threads · {3}"
+  ],
+  [
+   "已套用「(.+?)」：(.+?)（調整了 (\\d+) 項，按「確定」後生效）",
+   "Aplicado \"{0}\": {1} ({2} configurações alteradas; entra em vigor após \"OK\")"
+  ],
+  [
+   "已套用「(.+?)」：(.+?)（目前設定已相同）",
+   "Aplicado \"{0}\": {1} (configurações já correspondem)"
+  ],
+  [
+   "已依偵測到的硬體套用「(.+)」，可在 ⚙ 設定切換或微調",
+   "Aplicado \"{0}\" com base no hardware detectado — altere ou ajuste-o nas ⚙ Configurações"
+  ],
+  [
+   "步驟 (\\d)/4：(.*)",
+   "Passo {0}/4: {1}"
+  ],
+  [
+   "正在切換語音辨識模型（(.+)）…",
+   "Alternando modelo de fala ({0})…"
+  ],
+  [
+   "正在載入語音模型 (.+)…",
+   "Carregando modelo de fala {0}…"
+  ],
+  [
+   "語音模型 (.+) 已就緒 \\((.+)\\)",
+   "Modelo de fala {0} pronto ({1})"
+  ],
+  [
+   "CUDA 無法使用，自動切換 CPU int8 \\((.*)\\)",
+   "CUDA indisponível, trocado para CPU int8 ({0})"
+  ],
+  [
+   "CUDA 偵測失敗，(.+) 秒後重試（(\\d+)/(\\d+)）：(.*)",
+   "Verificação CUDA falhou, tentando novamente em {0}s ({1}/{2}): {3}"
+  ],
+  [
+   "CUDA OK（第 (\\d+) 次嘗試成功；首次失敗：(.*)）",
+   "CUDA OK (concluído na tentativa {0}; primeiro falha: {1})"
+  ],
+  [
+   "🎯 已自動鎖回上次來源（(.+?)）：(.*)",
+   "🎯 Rebloqueado última fonte ({0}): {1}"
+  ],
+  [
+   "⏳ 等待上次的來源「(.+)」開啟…（可用 🎯 重新選取）",
+   "⏳ Aguardando a última fonte \"{0}\" para abrir… (ou escolher novamente com 🎯)"
+  ],
+  [
+   "已匯出 (\\d+) 句字幕：",
+   "Exportou {0} legendas:"
+  ],
+  [
+   "已建立 (.+)，但逐字稿中沒有可用的句子。",
+   "Criado {0}, mas a transcrição não tem frases utilizáveis."
+  ],
+  [
+   "儲存 (\\.\\w+) 字幕",
+   "Salvar {0} legendas"
+  ],
+  [
+   "已鎖定「(.+)」音訊 \\(PID (\\d+)\\)",
+   "Áudio bloqueado de \"{0}\" (PID {1})"
+  ],
+  [
+   "已鎖定「(.+)」：改收播放裝置「(.+)」的聲音（Windows 不讓別的程式單獨擷取它）",
+   "Fixado em “{0}”: capturando o dispositivo de reprodução “{1}” (o Windows não permite que outros aplicativos capturem esse som separadamente)"
+  ],
+  [
+   "正在連接「(.+)」專屬音訊 \\(PID (\\d+)\\)…",
+   "Conectando-se ao áudio \"{0}\" (PID {1})…"
+  ],
+  [
+   "(已偵測 .+|管理說話者與人名)（名單 (\\d+) 人）；點擊指派或修改語者名稱",
+   "{0} ({1} pessoas listadas); clique para atribuir ou renomear locutores"
+  ],
+  [
+   "已偵測 (.+)",
+   "Detetado {0}"
+  ],
+  [
+   "(.+)；點擊查看目前區分的說話者與人名對應",
+   "{0}; clique para ver o mapeamento atual de locutor-para-nome"
+  ],
+  [
+   "\\[回報\\] v(.+)",
+   "[Relatório] v{0}"
+  ],
+  [
+   "(.+) \\(預設\\)",
+   "{0} (padrão)"
+  ],
+  [
+   "(.+) 超過 15 MB，已略過。",
+   "{0} é maior que 15 MB e foi ignorado."
+  ],
+  [
+   "已儲存：",
+   "Salvo:"
+  ],
+  [
+   "已在詞彙表：(.+?) → (.*)（加入會更新譯法）",
+   "Já no glossário: {0} → {1} (adicionar atualizações altera a tradução)"
+  ],
+  [
+   "目前：(.*)（留空＝保留原文）",
+   "Atual: {0} (deixe em branco para manter o original)"
+  ],
+  [
+   "譯文：(.*)",
+   "Tradução: {0}"
+  ],
+  [
+   "📘 已加入專有名詞：(.*)",
+   "📘 Termo do glossário adicionado: {0}"
+  ],
+  [
+   "有新版本 v([\\d.]+)",
+   "Nova versão v{0} disponível"
+  ],
+  [
+   "有新版本 v([\\d.]+)（目前 v([\\d.]+)）。",
+   "A nova versão v{0} está disponível (versão atual v{1})."
+  ],
+  [
+   "要開啟下載頁面嗎？（下載 QuickUpdate 執行即可更新）",
+   "Abrir a página de download? (Faça o download e execute o QuickUpdate para atualizar)"
+  ],
+  [
+   "目前已是最新版本（v([\\d.]+)）。?",
+   "Você está na versão mais recente (v{0})."
+  ],
+  [
+   "無法檢查更新：(.*)",
+   "Não foi possível verificar atualizações: {0}"
+  ],
+  [
+   "無法連線到 GitHub（(.*)）",
+   "Não foi possível acessar o GitHub ({0})"
+  ],
+  [
+   "GitHub 回應錯誤（(.*)）",
+   "GitHub retornou um erro ({0})"
+  ],
+  [
+   "🔔 有新版本 v([\\d.]+)（目前 v([\\d.]+)），可從系統匣通知或設定「關於與支持」下載",
+   "🔔 Nova versão v{0} disponível (versão atual v{1}) — baixe pela notificação do separador ou Configurações › Sobre"
+  ],
+  [
+   "已選擇「雲端 OpenAI 相容 STT」，但尚未填入 API Key，開始翻譯時會無法辨識。",
+   "\"STT compatível com o Cloud da OpenAI\" foi selecionado, mas nenhuma chave de API está definida, então o reconhecimento falhará."
+  ],
+  [
+   "要改回「本機 Whisper」並儲存嗎？",
+   "Voltar para \"Sussurro Local\" e salvar?"
+  ],
+  [
+   "（選「否」留在設定頁填入金鑰）",
+   "(Escolha \"Não\" para permanecer e inserir a chave)"
+  ],
+  [
+   "(.+)（過去 (\\d+) 秒內又發生 (\\d+) 次）",
+   "{0} (repetido {2} mais vezes nas últimas {1} s)"
+  ],
+  [
+   "步驟 (\\d+) / (\\d+)",
+   "Passo {0} de {1}"
+  ],
+  [
+   "下載離線翻譯包：(.+)（約 ([\\d.]+) MB）",
+   "Baixar pacotes offline: {0} (~{1} MB)"
+  ],
+  [
+   "⚠ 無法開啟音訊裝置：(.*)",
+   "⚠ Não é possível abrir o dispositivo de áudio: {0}"
+  ],
+  [
+   "⚠ 離線包下載失敗：(.+)，可稍後在 📦 離線包重試（不影響線上翻譯）",
+   "⚠ Baixar pacote offline falhou: {0}. Tente novamente mais tarde em 📦 Pacotes offline (tradução online ainda funciona)"
+  ],
+  [
+   "📦 背景下載離線包：(.+)（(\\d+)%）— 關閉精靈後會繼續下載",
+   "📦 Download do pacote offline em segundo plano: {0} ({1}%) — continua após o assistente fechar"
+  ],
+  [
+   "「(.+)」下載完成，斷網時也能翻譯",
+   "\"{0}\" baixado. A tradução agora também funciona off-line"
+  ],
+  [
+   "「(.+)」下載失敗，可在 📦 離線包重試（不影響線上翻譯）",
+   "\"{0}\" falhou no download. Tente novamente nas 📦 Pacotes offline (tradução online ainda funciona)"
+  ],
+  [
+   "🔁 我說的話：(.+) → (.+)",
+   "🔁 O que digo: {0} → {1}"
+  ],
+  [
+   "🔁 雙向對話：系統音訊＝(.+)、麥克風＝(.+)（建議戴耳機，避免回音）",
+   "🔁 Bidirecional: áudio do sistema = {0}, microfone = {1} (use fones de ouvido para evitar eco)"
+  ],
+  [
+   "⚠ (.+) 已被其他程式占用（(.+)不會生效，請換一組）",
+   "⚠ {0} já está sendo usado por outra aplicação ({1} não funcionará — escolha outro)"
+  ],
+  [
+   "(.+) 已被其他程式占用（(.+)不會生效，請換一組）",
+   "{0} já está sendo usado por outra aplicação ({1} não funcionará — escolha outro)"
+  ],
+  [
+   "⚠ (.+)：(.*) (需搭配 Ctrl、Alt 或 Win 鍵|無法辨識的按鍵)（不會生效）",
+   "⚠ {0}: {1} {2} (não funcionará)"
+  ],
+  [
+   "⚠ (.+) 同時指定給「(.+)」與「(.+)」，只有前者會生效",
+   "⚠ {0} está atribuído tanto a \"{1}\" quanto a \"{2}\"; apenas o primeiro funciona."
+  ],
+  [
+   "「(.+)」的全域快捷鍵。點一下後按下新的組合鍵。",
+   "atalho global para \"{0}\". Clique e depois pressione a nova combinação de teclas."
+  ],
+  [
+   "恢復預設：(.+)",
+   "Reiniciar para padrão: {0}"
+  ],
+  [
+   "(.+) 已被其他程式占用，可到 ⚙ 設定 →「快捷鍵」更換",
+   "{0} já é usado por outra aplicação; altere-o em ⚙ Configurações → Atalhos de teclado"
+  ],
+  [
+   "(.+) \\(((?:Ctrl|Alt|Shift|Win)\\+[^()]+|F\\d+)\\)",
+   "{0} ({1})"
+  ],
+  [
+   "預設音訊裝置已切換為「(.+)」，正在重新連接…",
+   "Dispositivo de áudio padrão alterado para \"{0}\", reconectando…"
+  ],
+  [
+   "偵測到音訊裝置：(.+)，正在連接…",
+   "Dispositivo de áudio detectado: {0}, conectando…"
+  ],
+  [
+   "音訊裝置「(.+)」已中斷，正在切換…",
+   "Dispositivo de áudio \"{0}\" desconectado, trocando…"
+  ],
+  [
+   "指定的音訊裝置「(.+)」已接回，正在重新連接…",
+   "Dispositivo de áudio selecionado \"{0}\" está de volta, reconectando…"
+  ],
+  [
+   "系統音訊：音訊裝置「(.+)」中斷，正在重新連接…",
+   "Sistema de áudio: dispositivo \"{0}\" desconectado, reconectando…"
+  ],
+  [
+   "麥克風：音訊裝置「(.+)」中斷，正在重新連接…",
+   "Micrófono: dispositivo \"{0}\" desconectado, reconectando…"
+  ],
+  [
+   "系統音訊：(.+)（即時收音中）",
+   "Sistema de áudio: {0} (ouvindo)"
+  ],
+  [
+   "麥克風：(.+)（即時收音中）",
+   "Micrófono: {0} (ouvindo)"
+  ],
+  [
+   "自動恢復紀錄：累計 (\\d+) 次",
+   "Registro de recuperação automática: {0} no total"
+  ],
+  [
+   "最近一次：(.+)　(.+)（(\\d+) 秒）",
+   "Último: {0}  {1} ({2} s)"
+  ],
+  [
+   "✅ 已恢復（(\\d+) 秒）｜(.+)",
+   "✅ Recuperado ({0} s) | {1}"
+  ],
+  [
+   "⚠ 有聲音但 (\\d+) 秒沒有辨識結果，正在重新連接音訊…",
+   "⚠ Áudio por {0} s, mas sem resultado de reconhecimento, reconectando áudio…"
+  ],
+  [
+   "下載 AI 高品質離線翻譯（Hy-MT3，約 ([\\d.]+) GB）",
+   "Baixe Tradução offline por IA de alta qualidade (Hy-MT3, ~{0} GB)"
+  ],
+  [
+   "✅ AI 離線翻譯已就緒（顯卡）",
+   "✅ Tradução offline por IA pronta (GPU)"
+  ],
+  [
+   "✅ AI 離線翻譯已就緒（CPU）",
+   "✅ Tradução offline por IA pronta (CPU)"
+  ],
+  [
+   "(⚠ )?AI 離線翻譯在這台電腦太慢（試翻每句超過 ([\\d.]+) 秒）：有線上翻譯或離線語言包時用它們，都沒有時才用它",
+   "{0}A Tradução offline por IA é muito lenta neste PC (mais de {1} s por frase de teste): a tradução online ou um pacote de idioma offline é usado quando disponível, e ele é usado apenas quando nenhum dos dois está"
+  ],
+  [
+   "⚠ 這台電腦跑 AI 離線翻譯太慢（每句約 ([\\d.]+) 秒），改用其他翻譯引擎",
+   "⚠ A Tradução offline por IA é muito lenta neste PC (~{0} s por frase); usando outro motor de tradução"
+  ],
+  [
+   "下載中 (\\d+)%（(\\d+) / (\\d+) MB）",
+   "Baixando {0}% ({1} / {2} MB)"
+  ],
+  [
+   "驗證檔案 (.+)…",
+   "Verificando arquivo {0}…"
+  ],
+  [
+   "失敗：(.+)",
+   "Falhou: {0}"
+  ],
+  [
+   "下載不完整（(\\d+) ≠ (\\d+) bytes）",
+   "Download incompleto ({0} ≠ {1} bytes)"
+  ],
+  [
+   "下載不完整：(.+)",
+   "Baixamento incompleto: {0}"
+  ],
+  [
+   "語言包損毀（(.+)）",
+   "O pacote de idioma está corrompido ({0})"
+  ],
+  [
+   "語言包不是有效的 ZIP（(.+)）",
+   "O pacote de idioma não é um arquivo ZIP válido ({0})"
+  ],
+  [
+   "語言包內容不符（(.+)）",
+   "Conteúdo do pacote de idioma não corresponde ({0})"
+  ],
+  [
+   "(.+) 大小不符（(\\d+) ≠ (\\d+)）",
+   "Mismatch de tamanho {0} ({1} ≠ {2})"
+  ],
+  [
+   "(.+) 檢查碼不符",
+   "{0} incompatibilidade de checksum"
+  ],
+  [
+   "檔案驗證失敗（SHA256 不符）：(.+)",
+   "Verificação do arquivo falhou (diferença em SHA256): {0}"
+  ],
+  [
+   "(.+)（(\\d+) 句）",
+   "{0} ({1} frases)"
+  ],
+  [
+   "🔗 「(.+)」與…合併",
+   "🔗 Mesclar “{0}” com…"
+  ],
+  [
+   "（「(.+)」已併入「(.+)」）",
+   "({0} foi mesclado em {1})"
+  ],
+  [
+   "這次摘要會把逐字稿內容（約 ([\\d,]+) 字）傳送到雲端服務：",
+   "Este resumo enviará a transcrição (cerca de {0} caracteres) para um serviço na nuvem:"
+  ],
+  [
+   "正在用 (.+) 產生摘要…",
+   "Fazendo o resumo com {0}…"
+  ],
+  [
+   "摘要 API 錯誤 \\((\\d+)\\)：(.*)",
+   "Resumo Erro da API ({0}): {1}"
+  ],
+  [
+   "本機 LLM 未開啟：(.+)",
+   "O LLM local não está rodando: {0}"
+  ],
+  [
+   "(.+)（語音辨識的 API 金鑰）：(.+)",
+   "{0} (chave da API de reconhecimento de fala): {1}"
+  ],
+  [
+   "自訂端點：(.+)",
+   "Ponto de extremidade personalizado: {0}"
+  ],
+  [
+   "(⚠ |)AI 離線翻譯啟動失敗（(.+)），請停止後重新開始翻譯再試",
+   "{0}Tentativa de início da Tradução offline por IA falhou ({1}); pare e inicie a tradução novamente para tentar novamente"
+  ],
+  [
+   "(⚠ |)尚未下載「(.+?)」＋「(.+?)」離線語言包，請點工具列「📦 離線包」下載",
+   "{0}Os pacotes offline “{1}” + “{2}” não foram baixados — clique em “📦 Pacotes offline” na barra de ferramentas"
+  ],
+  [
+   "(⚠ |)尚未下載「(.+?)」離線語言包，請點工具列「📦 離線包」下載",
+   "{0}O pacote offline “{1}” não foi baixado — clique em “📦 Pacotes offline” na barra de ferramentas"
+  ],
+  [
+   "逐字稿：最新一份（(.+)）",
+   "Transcrição: mais recente ({0})"
+  ],
+  [
+   "逐字稿：(.+)",
+   "Transcrição: {0}"
+  ],
+  [
+   "🧠 已記住 (\\d+) 項修正，之後會自動套用",
+   "🧠 Lembradas {0} correção(ões); elas serão aplicadas automaticamente"
+  ],
+  [
+   "以後辨識成「(.+?)」都改成「(.+?)」",
+   "A partir de agora, reconheça \"{0}\" como \"{1}\""
+  ],
+  [
+   "以後譯文裡的「(.+?)」都改成「(.+?)」",
+   "A partir de agora, substitua “{0}” por “{1}” nas traduções."
+  ],
+  [
+   "這句以後都翻成「(.+?)」",
+   "Sempre traduza esta frase como \"{0}\"."
+  ],
+  [
+   "💡 名單上的 (\\d+) 個名字（(.+)）還不在專有名詞，加入後名字辨識更準",
+   "💡 {0} nome(s) de elenco ({1}) ainda não estão no glossário; adicioná-los melhora o reconhecimento dos nomes"
+  ],
+  [
+   "💡 常聽到「(.+?)」，加入專有名詞讓辨識與翻譯更準？",
+   "💡 \"{0}\" aparece com frequência. Adicioná-lo ao glossário para melhor reconhecimento e tradução?"
+  ],
+  [
+   "📘 已加入 (\\d+) 個名字到專有名詞",
+   "📘 Adicionou {0} nome(s) ao glossário"
+  ],
+  [
+   "校對：檢查我會議中標 👎 的 (\\d+) 句",
+   "Revisão: verifique a(s) frase(s) {0} que marquei 👎"
+  ],
+  [
+   "其他句子也一起檢查（共 (\\d+) 句，比較久）",
+   "Também verifique as outras frases ({0} no total, mais lentas)"
+  ],
+  [
+   "已記住 (\\d+) 項修正，之後會自動套用。",
+   "Lembradas {0} correção(ões); elas serão aplicadas automaticamente."
+  ],
+  [
+   "🧠 已記住 (\\d+) 個常誤聽的寫法 → (.+)",
+   "🧠 Lembrou {0} soletrações ouvido errado(s) → {1}"
+  ],
+  [
+   "常誤聽為不收：(.+)",
+   "Não aceito como ouvido errado: {0}"
+  ],
+  [
+   "CPU int8（顯示卡不能用，暫用 (.+)）",
+   "CPU int8 (placa de vídeo indisponível; usando {0} por enquanto)"
+  ],
+  [
+   "會議中整理中（(.+)）",
+   "Resumir durante a reunião ({0})"
+  ],
+  [
+   "(\\d+:\\d+) 更新（(.+)）",
+   "Atualizado {0} ({1})"
+  ],
+  [
+   "這次整理失敗（(.+)），下次會再試",
+   "Esta atualização falhou ({0}); tentará novamente na próxima vez"
+  ],
+  [
+   "（(\\d+) 句等待整理）",
+   " ({0} frase(s) em espera)"
+  ],
+  [
+   "會議助理會在這場會議中，每隔一陣子把新的逐字稿傳送到雲端服務整理重點：\n(.+)\n\n會議內容會離開這台電腦，並依該服務的條款處理。這場會議要開啟嗎？\n（每場會議都會再問一次）",
+   "Durante esta reunião, o Assistente de reunião enviará novas linhas da transcrição ocasionalmente para um serviço em nuvem:\n{0}\n\nO conteúdo da reunião deixará este PC e será tratado conforme os termos desse serviço. Ative-o para esta reunião?\n(Você será solicitado novamente para cada reunião)"
+  ],
+  [
+   "主視窗 (\\d+) 個、電影模式 (\\d+) 個按鈕",
+   "{0} botões da janela principal e {1} botões de cinema"
+  ],
+  [
+   "偵測到的語言（(.+)）跟設定的來源（(.+)）不同",
+   "Detetado {0}, mas o idioma de origem está definido como {1}"
+  ],
+  [
+   "來源改成(.+)",
+   "Alterar fonte para {0}"
+  ],
+  [
+   "找不到 (.+)，請重新安裝。",
+   "{0} não encontrado; por favor, reinstale."
+  ],
+  [
+   "隱藏期間 (\\d+) 句・查看",
+   "{0} linhas ocultas · Visualizar"
+  ],
+  [
+   "⏲ (.+) 秒消失：開",
+   "⏲ Limpo após {0}s: Ativado"
+  ],
+  [
+   "⏲ (.+) 秒消失：關",
+   "⏲ Limpo após {0}s: Desligado"
+  ],
+  [
+   "UI: (.+) \\| ASR: (.+) \\| 譯: (.+) \\| 聲紋: 關閉",
+   "UI: {0} | ASR: {1} | MT: {2} | Impressão vocal: desligado"
+  ],
+  [
+   "已切換來源：(.+)（(.+)）",
+   "Fonte trocada: {0} ({1})"
+  ],
+  [
+   "正在即時切換音訊來源：(.+)…",
+   "Alterando fonte de áudio: {0}…"
+  ],
+  [
+   "🎯 已鎖定視窗：(.*)",
+   "🎯 Janela bloqueada: {0}"
+  ],
+  [
+   "📦 已無縫切換至離線翻譯（(.+)）",
+   "📦 Passou para tradução offline ({0})"
+  ],
+  [
+   "⚠ (.+)，正在重新連接音訊…",
+   "⚠ {0}, reconectando áudio…"
+  ],
+  [
+   "有聲音但 (\\d+) 秒沒有辨識結果",
+   "Som por {0} s, mas sem resultado de reconhecimento"
+  ],
+  [
+   "UI: (.+) \\| ASR: (.+) \\| 譯: (.+) \\| 聲紋: (.+)",
+   "UI: {0} | ASR: {1} | MT: {2} | Impressão vocal: {3}"
+  ],
+  [
+   "極省記憶體 CPU INT8 \\((.+)\\)",
+   "CPU de memória ultra-baixa INT8 ({0})"
+  ],
+  [
+   "線上自動\\((.*)\\)",
+   "Auto online ({0})"
+  ],
+  [
+   "離線 NMT \\((.+)\\)",
+   "NMT offline ({0})"
+  ],
+  [
+   "已佔 ([\\d.]+) MB",
+   "{0} MB usados"
+  ],
+  [
+   "✅ 已安裝 \\(([\\d.]+) MB\\)",
+   "✅ Instalado ({0} MB)"
+  ],
+  [
+   "準備下載 \\(([\\d.]+) MB\\)…",
+   "Preparando download ({0} MB)…"
+  ],
+  [
+   "已就緒（佔用 ([\\d.]+) MB）",
+   "Pronto ({0} MB usado)"
+  ],
+  [
+   "失敗：(.*)",
+   "Falhou: {0}"
+  ],
+  [
+   "已安裝 <b>(\\d+)</b> 個離線包 ｜ 總計佔用磁碟：<b>([\\d.]+) MB</b>",
+   "<b>{0}</b> pacote offline instalado(s) | Disco usado: <b>{1} MB</b>"
+  ],
+  [
+   "（約 (\\d+) 秒後可以再試）",
+   " (tente novamente em cerca de {0} s)"
+  ],
+  [
+   "找到 (\\d+) 個候選，點一個填入「譯法」（可以再改）：",
+   "{0} candidatos encontrados. Clique em um para preencher a tradução (você ainda pode editá-la):"
+  ],
+  [
+   "本機辭典找到 (\\d+) 個候選，點一個填入「譯法」（可以再改）：",
+   "{0} candidato(s) encontrado(s) nos dicionários locais. Clique em um para preencher a tradução (você ainda pode editá-la):"
+  ],
+  [
+   "下載辭典 (\\d+)/(\\d+)…",
+   "Baixando dicionário {0}/{1}…"
+  ],
+  [
+   "下載中斷（(.*)）",
+   "Download interrompido ({0})"
+  ],
+  [
+   "伺服器回應 (\\d+)",
+   "O servidor respondeu {0}"
+  ],
+  [
+   "「(.+)」下載完成，加專有名詞時可以不連網查譯名",
+   "\"{0}\" baixado. A busca de termos agora também funciona sem rede"
+  ],
+  [
+   "「(.+)」下載失敗，可在 📦 離線包重試（仍可線上查譯名）",
+   "\"{0}\" não conseguiu ser baixado. Tente novamente em 📦 Pacotes offline (busca online ainda funciona)"
+  ],
+  [
+   "(.+) 等 (\\d+) 個領域",
+   "{0} e outros ({1} campos)"
+  ],
+  [
+   "⚠ 本機 LLM（(.+)）超過 ([\\d.]+) 秒沒回應，這一場改用其他翻譯引擎，不再等它；重新開始監聽或改翻譯設定時會再試",
+   "⚠ LLM local ({0}) não respondeu em {1} s. Outros motores de tradução são usados para o restante desta sessão; isso será tentado novamente quando você reiniciar a escuta ou alterar as configurações de tradução."
+  ],
+  [
+   "⚠ 本機 LLM（(.+)）超過 ([\\d.]+) 秒沒回應，這句改用其他翻譯引擎；這是你指定的模型，(\\d+) 秒後會再用它",
+   "⚠ LLM local ({0}) não respondeu em {1} s; esta frase utilizou outro motor. É o modelo que você escolheu, portanto é usado novamente em {2} s"
+  ],
+  [
+   "(.+)（本機 LLM 太慢，這場先不用）",
+   "{0} (LLM local muito lento, não usado nesta sessão)"
+  ],
+  [
+   "內顯 Vulkan（(.+)，(.+)）",
+   "GPU integrada Vulkan ({0}, {1})"
+  ],
+  [
+   "CPU int8（(.+)，暫用 (.+)）",
+   "CPU int8 ({0}), usando {1} por enquanto"
+  ],
+  [
+   "CPU int8（(.+)）",
+   "CPU int8 ({0})"
+  ],
+  [
+   "正在把語音模型載入內顯（(.+)）…",
+   "Carregando o modelo de fala na GPU integrada ({0})…"
+  ],
+  [
+   "語音模型已就緒（(.+)）",
+   "Modelo de fala pronto ({0})"
+  ],
+  [
+   "語音辨識現在用 CPU 跑。下載加速包（約 (\\d+) MB）可以改用內顯，CPU 空出來做別的事；不能用時會自動改回 CPU",
+   "O reconhecimento de voz está sendo executado na CPU. Baixe o pacote (cerca de {0} MB) para rodá-lo na GPU integrada e liberar a CPU; ele recorre automaticamente à CPU quando não puder ser usado."
+  ],
+  [
+   "推理裝置選了「內顯」，但加速包還沒下載（約 (\\d+) MB），現在先用 CPU",
+   "O dispositivo de inferência está configurado para GPU integrada, mas o pacote ainda não foi baixado (cerca de {0} MB); por enquanto, usando a CPU"
+  ],
+  [
+   "「(.+)」下載失敗，可在 📦 離線包重試（語音辨識照舊用 CPU）",
+   "\"{0}\" não conseguiu ser baixado. Tente novamente em 📦 Pacotes offline (reconhecimento de voz continua usando a CPU)"
+  ],
+  [
+   "「(.+)」下載完成；到設定把「推理裝置」選「內顯」就會使用",
+   "\"{0}\" baixado. Selecione \"GPU integrada\" na aba Dispositivo de inferência nas Configurações para usá-lo"
+  ],
+  [
+   "「(.+)」下載完成；到設定把語音模型選 small 就會使用",
+   "\"{0}\" baixado. Defina o modelo de fala como pequeno nas Configurações para usá-lo"
+  ],
+  [
+   "「(.+)」下載完成，下一句開始使用",
+   "\"{0}\" foi baixado. É usado a partir da próxima frase"
+  ],
+  [
+   "請先下載「(.+)」",
+   "Baixe \"{0}\" primeiro"
+  ],
+  [
+   "⚠ 雲端語音辨識(.+)，已自動改用本機辨識，恢復後會自動切回",
+   "⚠ Reconhecimento de fala na nuvem: {0}. Mudou-se para reconhecimento local automaticamente; volta ao reconhecimento local quando a nuvem se recupera"
+  ],
+  [
+   "⚠ 雲端語音辨識(.+)，本機辨識載入中",
+   "⚠ Reconhecimento de fala em nuvem: {0}. Carregando reconhecimento local"
+  ],
+  [
+   "⚠ 雲端語音辨識(.+)；這台還沒有下載過本機語音模型，沒辦法接手（到 ⚙ 設定改用「本機 Whisper」就會下載）",
+   "⚠ Reconhecimento de fala em nuvem: {0}. Nenhum modelo de fala local foi baixado neste PC, portanto ele não pode assumir o controle (selecione \"Local Whisper\" nas ⚙ Configurações para baixar um)."
+  ],
+  [
+   "⚠ 雲端語音辨識(.+)；翻譯選「智慧自動」時才會自動改用本機辨識",
+   "⚠ Reconhecimento de voz em nuvem: {0}. A mudança automática para reconhecimento local só ocorre com a tradução \"Automático inteligente\""
+  ],
+  [
+   "⚠ 雲端語音辨識([^，；。]+)",
+   "⚠ Reconhecimento de fala em nuvem: {0}"
+  ],
+  [
+   "雲端 STT API（(.+)，先用本機辨識）",
+   "API de STT em nuvem ({0}; usando reconhecimento local por enquanto)"
+  ],
+  [
+   "雲端 STT API（([^，＋]+)）",
+   "API Cloud STT ({0})"
+  ],
+  [
+   "雲端 STT 逾時（(.+) 秒沒有回應）",
+   "Cloud STT atingiu limite de tempo (sem resposta em {0} s)"
+  ],
+  [
+   "雲端 STT 連不上（(.+)）",
+   "Não é possível contatar o Cloud STT ({0})"
+  ],
+  [
+   "雲端語音辨識暫時不能用（(.+)），本機辨識也還不能接手",
+   "O reconhecimento de voz em nuvem não está disponível por enquanto ({0}), e o reconhecimento local ainda não pode assumir."
+  ],
+  [
+   "(LM Studio|Ollama) (.+)。這個模式不會自動改用別的翻譯；要自動切換請改選「智慧自動」",
+   "{0} {1}. Este modo nunca muda para outro tradutor por conta própria; escolha \"Automático inteligente\" para a mudança automática"
+  ],
+  [
+   "📘 已加入 (\\d+) 個專有名詞（會前備詞）",
+   "📘 Adicionou {0} termos ao glossário (preparação para reunião)"
+  ],
+  [
+   "整理最近 5 分鐘（(\\d+) 句）中…（(.+)）",
+   "Resumindo os últimos 5 minutos ({0} frases)… ({1})"
+  ],
+  [
+   "最近 5 分鐘（(\\d+) 句）的重點（(.+)）",
+   "Pontos importantes dos últimos 5 minutos ({0} frases) ({1})"
+  ],
+  [
+   "整理失敗：(.+)。請確認模型還開著，再按「重新整理」。",
+   "Falha no resumo: {0}. Verifique se o modelo ainda está rodando e, em seguida, pressione Atualizar."
+  ],
+  [
+   "翻成：(.+)",
+   "Traduzido para: {0}"
+  ],
+  [
+   "翻譯失敗：(.+)",
+   "Tradução falhou: {0}"
+  ],
+  [
+   "「剛剛講了什麼」會把最近 5 分鐘的逐字稿（(\\d+) 句）傳送到雲端服務整理重點：\n(.+)\n\n會議內容會離開這台電腦，並依該服務的條款處理。這場會議要使用嗎？\n（每場會議都會再問一次）",
+   "\"What I Missed\" enviará a transcrição dos últimos 5 minutos ({0} frases) para um serviço na nuvem para resumir:\n{1}\n\nO conteúdo da reunião sairá deste PC e será tratado de acordo com os termos desse serviço. Usar para esta reunião?\n(Você é solicitado novamente para cada reunião)"
+  ],
+  [
+   "🎬 已加入 (\\d+) 部影片，翻好會存成同名 \\.srt",
+   "🎬 Adicionado {0} vídeo(s); cada um é salvo como .srt com o mesmo nome quando concluído"
+  ],
+  [
+   "🎬 影片字幕完成：(.+)（逐字稿中心也有這一場）",
+   "🎬 Legendas do vídeo feitas: {0} (também salvas no centro de transcrição)"
+  ],
+  [
+   "🎬 影片字幕完成：(.+)",
+   "🎬 Legendas do vídeo feitas: {0}"
+  ],
+  [
+   "🎬 影片字幕沒做成：(.+)",
+   "🎬 Legendas do vídeo falharam: {0}"
+  ],
+  [
+   "翻譯中 (\\d+)%",
+   "Traduzir {0}%"
+  ],
+  [
+   "暫停（正在即時監聽） (\\d+)%",
+   "Pausado (ouvindo ao vivo) {0}%"
+  ],
+  [
+   "上次 EI (\\S+) 沒有正常結束（可能閃退了）。按「回報問題」會附上紀錄（不含會議內容），幫我們找原因",
+   "EI {0} não foi encerrado normalmente da última vez (talvez tenha travado). \"Relatar problema\" anexa os logs (sem conteúdo de reunião), para que possamos identificar a causa."
+  ],
+  [
+   "這台電腦負擔偏重（開會時平均 ([\\d.]+) 顆核心、記憶體最多 ([\\d.]+) GB）：可以改成省資源設定（語音辨識換小一點的模型、關掉翻譯預覽）",
+   "Este PC está sob carga pesada (média de {0} núcleos e até {1} GB de memória durante a reunião): você pode mudar para configurações mais leves (modelo de fala menor, pré-visualizações de tradução desativadas)"
+  ],
+  [
+   "(LM Studio|Ollama) 沒有開：翻譯會失敗。請打開 (?:LM Studio|Ollama) 並載入模型，或改用智慧自動",
+   "{0} não está rodando: a tradução falhará. Abra {0} e carregue um modelo, ou passe para Automático inteligente"
+  ],
+  [
+   "記憶體最多 ([\\d.]+) MB",
+   "Pico de memória {0} MB"
+  ],
+  [
+   "電腦：(.*)",
+   "Computador: {0}"
+  ],
+  [
+   "共 (\\d+) 個生詞",
+   "{0} palavras"
+  ],
+  [
+   "還有 (\\d+) 個",
+   "{0} restantes"
+  ],
+  [
+   "詞太多（一個詞彙包最多 (\\d+) 個）。",
+   "Muitos termos (um arquivo de termos armazena no máximo {0})."
+  ],
+  [
+   "這個搬家包是比較新的 EI（(.+)）做的，請先把這台更新到同一版或更新的版本。",
+   "Este pacote de movimentos foi criado por uma versão mais recente do EI ({0}); atualize este PC para essa versão ou posterior primeiro."
+  ],
+  [
+   "📝 校對字幕 — (.+)",
+   "📝 Ver legendas — {0}"
+  ],
+  [
+   "🔁 今天的複習（(\\d+) 個）",
+   "🔁 Revisão de hoje ({0})"
+  ],
+  [
+   "今天該複習 (\\d+) 個、新字 (\\d+) 個",
+   "Hoje disponível: {0} para revisão, {1} novo"
+  ],
+  [
+   "下次複習：(\\S+)",
+   "Próxima revisão: {0}"
+  ],
+  [
+   "從 (\\S+) 起用了 (\\d+) 天（最長連續 (\\d+) 天），啟動 (\\d+) 次",
+   "Usado em {1} dias desde {0} (maior sequência de {2} dias), iniciado {3} vezes"
+  ],
+  [
+   "沒有正常結束 (\\d+) 次、閃退 (\\d+) 次、自動恢復 (\\d+) 次",
+   "Não terminou normalmente {0} vezes, travou {1} vezes, recuperou automaticamente {2} vezes"
+  ],
+  [
+   "最後一次閃退：(\\S+)",
+   "Último acidente: {0}"
+  ],
+  [
+   "語者 (\\d+)",
+   "Falante {0}"
+  ],
+  [
+   "旁白 (\\d+)",
+   "Narrador {0}"
+  ],
+  [
+   "● (.+) \\((\\d+)句\\)",
+   "● {0} ({1} frases)"
+  ],
+  [
+   "這台 Windows 的版本較舊（組建 (.+)），沒辦法只抓一個程式的聲音。請把音訊來源改成「系統音訊」",
+   "Esta versão do Windows é antiga demais (compilação {0}) para captar o som de um único programa. Mude a fonte de áudio para Áudio do sistema"
+  ],
+  [
+   "找不到音訊擷取元件：(.+)",
+   "Componente de captura de áudio não encontrado: {0}"
+  ],
+  [
+   "等待 (.+) 啟動中…",
+   "Aguardando {0} iniciar…"
+  ],
+  [
+   "(.+)：(.+)（即時收音中）",
+   "{0}: {1} (ouvindo)"
+  ],
+  [
+   "啟動 Teams 音訊擷取失敗：(.+)",
+   "Não foi possível iniciar a captura de áudio do Teams: {0}"
+  ],
+  [
+   "(.+) 目前無聲音（若改用系統全域音效可切「系統音訊」）",
+   "Sem som de {0} agora (mude para Áudio do sistema para captar tudo)"
+  ],
+  [
+   "(.+)：等待音訊裝置連線…（接上後會自動恢復）",
+   "{0}: aguardando o dispositivo de áudio… (retoma sozinho ao conectar)"
+  ],
+  [
+   "Teams 音訊中斷：(.+)",
+   "O áudio do Teams foi interrompido: {0}"
+  ],
+  [
+   "(.+)：音訊裝置「(.+)」中斷，正在重新連接…",
+   "{0}: dispositivo \"{1}\" desconectado, reconectando…"
+  ],
+  [
+   "音訊裝置「(.+)」中斷",
+   "Dispositivo de áudio \"{0}\" desconectado"
+  ],
+  [
+   "音訊裝置開啟失敗：(.+)",
+   "Não foi possível abrir o dispositivo de áudio: {0}"
+  ],
+  [
+   "翻譯模型「(.+)」已停用或不存在。請到「設定 → 翻譯」按「偵測模型」重新選一個",
+   "O modelo de tradução \"{0}\" foi descontinuado ou não existe. Vá a Configurações → Tradução e pressione Detectar modelos para escolher outro"
+  ],
+  [
+   "更新到 (.+) 沒有成功，目前還是 (.+)。你的設定和紀錄都沒有變動",
+   "A atualização para {0} não deu certo; você continua na {1}. Suas configurações e registros não mudaram"
+  ],
+  [
+   "雲端翻譯的模型 (.+) 已經停用（或即將停用），改用 (.+)；可以到 ⚙ 設定改選別的模型",
+   "O modelo em nuvem {0} foi (ou será em breve) descontinuado; agora se usa {1}. Você pode escolher outro em ⚙ Configurações"
+  ],
+  [
+   "音訊已中斷超過 (.+) 秒仍未恢復，請檢查耳機或音訊裝置是否已連線。",
+   "O áudio está interrompido há mais de {0} segundos. Verifique se o fone ou o dispositivo de áudio está conectado."
+  ],
+  [
+   "初始化失敗：(.+)",
+   "Falha ao iniciar: {0}"
+  ],
+  [
+   "✅ AI 離線翻譯已就緒（(.+)）",
+   "✅ Tradução offline com IA pronta ({0})"
+  ],
+  [
+   "語音辨識失敗：(.+)",
+   "Falha no reconhecimento de voz: {0}"
+  ],
+  [
+   "模型切換失敗：(.+)",
+   "Não foi possível trocar de modelo: {0}"
+  ],
+  [
+   "（翻譯失敗：(.+)）",
+   "(Falha na tradução: {0})"
+  ],
+  [
+   "正在載入極省記憶體模型 (.+) \\(CPU INT8\\) …",
+   "Carregando o modelo de baixa memória {0} (CPU INT8)…"
+  ],
+  [
+   "極省記憶體模式已就緒 \\((.+) CPU INT8\\)",
+   "Modo de baixa memória pronto ({0} CPU INT8)"
+  ],
+  [
+   "所有線上翻譯服務均暫時無法連線：(.+)",
+   "Nenhum serviço de tradução online está acessível agora: {0}"
+  ],
+  [
+   "翻譯 API 錯誤 \\((.+)\\)：(.+)",
+   "Erro da API de tradução ({0}): {1}"
+  ],
+  [
+   "(.+) 連不上或不能用",
+   "{0} está inacessível ou não funciona"
+  ],
+  [
+   "(.+)。這個模式不會自動改用別的翻譯；要自動切換請改選「智慧自動」",
+   "{0}. Este modo não troca de tradutor sozinho; para isso escolha Automático inteligente"
+  ],
+  [
+   "本機翻譯服務未開啟：(.+)",
+   "O serviço de tradução local não está em execução: {0}"
+  ],
+  [
+   "雲端 STT 錯誤 \\((.+)\\)：(.+)",
+   "Erro do reconhecimento de voz em nuvem ({0}): {1}"
+  ],
+  [
+   "第一次使用，正在下載語音模型 (.+)…",
+   "Primeiro uso: baixando o modelo de voz {0}…"
+  ],
+  [
+   "第一次使用，正在下載語音模型 (.+)：(.+)／(.+)（(.+)%）",
+   "Primeiro uso: baixando o modelo de voz {0}: {1} / {2} ({3}%)"
+  ],
+  [
+   "（約 (.+)）",
+   " (cerca de {0})"
+  ],
+  [
+   "語音模型 (.+) 還沒下載完(.*)：連不上下載網站 huggingface\\.co。確認網路後按「再試一次」",
+   "O modelo de voz {0} não terminou de baixar{1}: não foi possível acessar huggingface.co. Verifique a rede e pressione Tentar de novo"
+  ],
+  [
+   "語音模型 (.+) 下載失敗：磁碟空間不夠(.*)。清出空間後按「再試一次」",
+   "Não foi possível baixar o modelo de voz {0}: espaço em disco insuficiente{1}. Libere espaço e pressione Tentar de novo"
+  ],
+  [
+   "現在查不到下載頁面。請晚點再試，或直接打開 (.+)",
+   "A página de download não foi encontrada agora. Tente mais tarde ou abra {0}"
+  ],
+  [
+   "有新版本 v(.+)（目前 v(.+)）。\n要開啟下載頁面嗎？（下載安裝檔執行，設定和逐字稿都會保留）",
+   "A versão v{0} está disponível (você tem a v{1}).\nAbrir a página de download? (Execute o instalador; configurações e transcrições são mantidas)"
+  ],
+  [
+   "內顯模型載入失敗：(.+)",
+   "Não foi possível carregar o modelo na placa integrada: {0}"
+  ],
+  [
+   "內顯試跑沒辦法啟動：(.+)",
+   "O teste da placa integrada não pôde iniciar: {0}"
+  ],
+  [
+   "內顯試跑超過 (.+) 秒沒有回應（停在 (.+)）",
+   "O teste da placa integrada não respondeu em {0} segundos (parou em {1})"
+  ],
+  [
+   "內顯試跑時程式結束（停在 (.+)，退出碼 (.+)）",
+   "O teste da placa integrada terminou de repente (em {0}, código {1})"
+  ],
+  [
+   "推論程式大小不符：(.+)",
+   "O programa de reconhecimento tem tamanho incorreto: {0}"
+  ],
+  [
+   "推論程式驗證失敗（SHA256 不符）：(.+)",
+   "O programa de reconhecimento falhou na verificação (SHA256 diferente): {0}"
+  ],
+  [
+   "下載內容不符：(.+)",
+   "O arquivo baixado não confere: {0}"
+  ],
+  [
+   "尚未下載(.+)離線語言包，請點工具列「📦 離線包」下載",
+   "O pacote de idioma offline {0} não foi baixado. Pressione 📦 Pacotes offline na barra"
+  ],
+  [
+   "效能自我檢查（(.+)，(.+) 分鐘，(.+) 句）：(.+)",
+   "Verificação de desempenho ({0}, {1} min, {2} frases): {3}"
+  ],
+  [
+   "講完到譯文出現：中位數 (.+) 秒、九成在 (.+) 秒內、超過 3 秒 (.+) 句",
+   "Do fim da fala à tradução: mediana {0} s, 90% em até {1} s, {2} frases acima de 3 s"
+  ],
+  [
+   "語音辨識 (.+)／(.+) 秒、翻譯 (.+)／(.+) 秒、CPU 平均 (.+) 核",
+   "Reconhecimento {0} / {1} s, tradução {2} / {3} s, CPU média {4} núcleos"
+  ],
+  [
+   "不支援的逐字稿格式：(.+)（請選擇 \\.jsonl 或 \\.txt）",
+   "Formato de transcrição não suportado: {0} (escolha .jsonl ou .txt)"
+  ],
+  [
+   "不支援的輸出格式：(.+)",
+   "Formato de saída não suportado: {0}"
+  ],
+  [
+   "(.+)：讀取失敗",
+   "{0}: não foi possível ler"
+  ],
+  [
+   "影片或聲音檔 \\((.+)\\)",
+   "Arquivos de vídeo ou áudio ({0})"
+  ],
+  [
+   "約剩 (.+) 小時 (.+) 分",
+   "faltam cerca de {0} h {1} min"
+  ],
+  [
+   "約剩 (.+) 分鐘",
+   "faltam cerca de {0} min"
+  ],
+  [
+   "排隊中（從 (.+)% 接著做）",
+   "Na fila (continua de {0}%)"
+  ],
+  [
+   "完成（(.+) 句，已存進逐字稿中心）",
+   "Concluído ({0} frases, salvo na central de transcrições)"
+  ],
+  [
+   "完成（(.+) 句、(.+) 位講者，已存進逐字稿中心）",
+   "Concluído ({0} frases, {1} falantes, salvo na central de transcrições)"
+  ],
+  [
+   "語音資料缺少 (.+)",
+   "Falta {0} nos dados de voz"
+  ],
+  [
+   "espeak\\-ng 沒有語言 (.+)",
+   "O espeak-ng não tem o idioma {0}"
+  ],
+  [
+   "加入 (.+) 個電子製造業常用縮寫（BOM、EVT、DVT、PVT、MP…）。你已經有的詞不會被改。MP 會固定翻成「量產」，看一般影片時可能不適合。",
+   "Adiciona {0} abreviações comuns na indústria eletrônica (BOM, EVT, DVT, PVT, MP…). Os termos que você já tem não mudam. MP é sempre traduzido como \"produção em massa\", o que pode não servir para vídeos comuns."
+  ],
+  [
+   "只在這裡下載：(.+)　｜　授權：GPL\\-3\\.0（開源）",
+   "Baixe somente em: {0}　|　Licença: GPL-3.0 (código aberto)"
+  ],
+  [
+   "正在背景測試翻譯連線（→ (.+)）…",
+   "Testando a conexão de tradução em segundo plano (→ {0})…"
+  ],
+  [
+   "成功（(.+) → (.+)）：(.+)",
+   "Funcionou ({0} → {1}): {2}"
+  ],
+  [
+   "偵測結果：(.+)",
+   "Detectado: {0}"
+  ],
+  [
+   "偵測到已載入模型：(.+)（共 (.+) 個模型）",
+   "Modelo carregado: {0} ({1} modelos no total)"
+  ],
+  [
+   "讀取成功，共找到 (.+) 個可用模型（即使未載入，翻譯時也會按選定名稱自動載入）。",
+   "{0} modelos encontrados (o escolhido é carregado sozinho ao traduzir)."
+  ],
+  [
+   "⚠ (.+)：(.+) (.+)（不會生效）",
+   "⚠ {0}: {1} {2} (não funcionará)"
+  ],
+  [
+   "偵測程式：(.+) ｜ 目前發言：(.+)",
+   "App: {0} | Falando agora: {1}"
+  ],
+  [
+   "擷取與會者名單：(.+)",
+   "Participantes encontrados: {0}"
+  ],
+  [
+   "🎯 目標視窗：(.+) \\(PID (.+)\\)",
+   "🎯 Janela de destino: {0} (PID {1})"
+  ],
+  [
+   "標題：(.+)",
+   "Título: {0}"
+  ],
+  [
+   "模式：(.+)",
+   "Modo: {0}"
+  ],
+  [
+   "確定要移除「(.+)」（釋放 (.+) MB）嗎？",
+   "Remover \"{0}\" (libera {1} MB)?"
+  ],
+  [
+   "確定要移除「(.+)」嗎？",
+   "Remover \"{0}\"?"
+  ],
+  [
+   "🔊 念給對方聽：(.+)",
+   "🔊 Lendo em voz alta: {0}"
+  ],
+  [
+   "📚 已用瀏覽器查：(.+)",
+   "📚 Pesquisado no navegador: {0}"
+  ],
+  [
+   "(.+)（名單 (.+) 人）；點擊指派或修改語者名稱",
+   "{0} ({1} pessoas na lista); clique para atribuir ou mudar nomes"
+  ],
+  [
+   "上次 (.+) 閃退了。按「回報問題」會附上紀錄（不含會議內容），幫我們找原因",
+   "{0} travou da última vez. \"Relatar problema\" anexa os registros (sem conteúdo de reuniões)"
+  ],
+  [
+   "上次 (.+) 沒有正常結束（沒有閃退紀錄：可能是被強制關閉、斷電或當住）。按「回報問題」會附上紀錄（不含會議內容），幫我們找原因",
+   "{0} não fechou normalmente da última vez (nenhuma falha registrada: pode ter sido fechamento forçado, queda de energia ou travamento). \"Relatar problema\" anexa os registros (sem conteúdo de reuniões)"
+  ],
+  [
+   "(.+) 沒有開：翻譯會失敗。請打開 (.+) 並載入模型，或改用智慧自動",
+   "{0} não está aberto e a tradução vai falhar. Abra {1} e carregue um modelo, ou mude para Automático inteligente"
+  ],
+  [
+   "有新版本 v(.+)。關閉設定視窗後，就會開啟更新視窗。",
+   "A versão v{0} está disponível. A janela de atualização abre ao fechar as Configurações."
+  ],
+  [
+   "無法載入 GPU QML 介面：(.+)",
+   "Não foi possível carregar a interface: {0}"
+  ],
+  [
+   "CUDA 載入 Whisper 失敗：(.+)",
+   "Não foi possível carregar o Whisper com CUDA: {0}"
+  ],
+  [
+   "可用顯存不足 \\((.+) MB < (.+) MB\\)",
+   "Memória gráfica livre insuficiente ({0} MB < {1} MB)"
+  ],
+  [
+   "儲存 (\\.\\w+) 字幕",
+   "Salvar legendas {0}"
+  ],
+  [
+   "預載入 Whisper 語音模型（(.+)）…",
+   "carregando o modelo de voz Whisper ({0})…"
+  ],
+  [
+   "(.+)（過去 (\\d+) 秒內又發生 (\\d+) 次）",
+   "{0} (mais {2} vezes nos últimos {1} s)"
+  ],
+  [
+   "LLM 輸出異常冗長（(\\d+) 字，原文 (\\d+) 字）",
+   "A resposta do modelo foi longa demais ({0} caracteres para {1})"
+  ],
+  [
+   "(Google GTX|Google Clients5|MyMemory) 錯誤 \\((.+)\\)",
+   "Erro do {0} ({1})"
+  ],
+  [
+   "llama-server 啟動失敗（(.+?)(?:，結束碼 (\\S+))?）：(.*)",
+   "O llama-server não pôde iniciar ({0} {1}): {2}"
+  ],
+  [
+   "(.+)（已重試 (\\d+) 次）",
+   "{0} (tentado de novo {1} vezes)"
+  ],
+  [
+   "CUDA 驅動存取例外 \\((.*)\\)",
+   "CUDA driver access error ({0})"
+  ],
+  [
+   "(cuInit|cuDeviceGet|cuDevicePrimaryCtxRetain) 失敗 \\((.*)\\)",
+   "{0} failed ({1})"
+  ],
+  [
+   "CUDA 初始化偵測失敗 \\((.*)\\)",
+   "CUDA start-up check failed ({0})"
+  ],
+  [
+   "ctranslate2 查詢失敗 \\((.*)\\)",
+   "ctranslate2 query failed ({0})"
+  ],
+  [
+   "CUDA Whisper 子行程測試退出碼 (.+)",
+   "CUDA Whisper test process exit code {0}"
+  ],
+  [
+   "CUDA 子行程偵測失敗 \\((.*)\\)",
+   "CUDA test process failed ({0})"
+  ],
+  [
+   "加速包缺少檔案：(.+)",
+   "Falta um arquivo no pacote de aceleração: {0}"
+  ],
+  [
+   "語音模型載入失敗：(.+)",
+   "Não foi possível carregar o modelo de voz: {0}"
+  ],
+  [
+   "雲端模型「(.+)」已停用或不存在。請到「設定 → 翻譯」改選別的模型或翻譯服務",
+   "O modelo na nuvem “{0}” foi descontinuado ou não existe. Vá em Configurações → Tradução e escolha outro modelo ou serviço"
+  ]
+ ],
+ "badge": {
+  "繁中": "ZH-TW",
+  "簡中": "ZH-CN",
+  "日文": "JA",
+  "韓文": "KO",
+  "德文": "DE",
+  "法文": "FR",
+  "西文": "ES",
+  "越文": "VI",
+  "泰文": "TH",
+  "印尼文": "ID",
+  "葡文": "PT",
+  "義文": "IT",
+  "俄文": "RU"
+ }
+}

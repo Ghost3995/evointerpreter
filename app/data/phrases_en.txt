@@ -1,0 +1,143 @@
+# v3.24 英文片語校正（自行整理，非外部資料）。
+# 「錯誤 => 正確」＝明列的常見聽錯，一律改；其餘每行一個片語：辨識結果只有一個詞不同、且那個詞發音相近時改回片語。
+for all intensive purposes => for all intents and purposes
+nip it in the butt => nip it in the bud
+case and point => case in point
+one in the same => one and the same
+statue of limitations => statute of limitations
+doggy dog world => dog-eat-dog world
+escape goat => scapegoat
+deep seeded => deep-seated
+on tender hooks => on tenterhooks
+beckon call => beck and call
+all of the sudden => all of a sudden
+should of been => should have been
+could of been => could have been
+would of been => would have been
+sneak peak => sneak peek
+peaked my interest => piqued my interest
+mute point => moot point
+free reign => free rein
+make due with => make do with
+wet your appetite => whet your appetite
+baited breath => bated breath
+tow the line => toe the line
+per say => per se
+hunger pains => hunger pangs
+by in large => by and large
+low and behold => lo and behold
+supposably => supposedly
+expresso => espresso
+# 會議／商務常用
+action items
+at the end of the day
+back to the drawing board
+ball is in your court
+bandwidth to take on
+best practices
+big picture
+bottom line
+bring to the table
+by the end of the week
+by the end of the day
+circle back
+close the loop
+cut corners
+deep dive
+drill down
+due diligence
+end of the quarter
+fall through the cracks
+few and far between
+food for thought
+get the ball rolling
+get on the same page
+go the extra mile
+heads up
+hit the ground running
+in a nutshell
+in the long run
+in the loop
+it goes without saying
+keep me posted
+keep in mind
+key takeaways
+last but not least
+lessons learned
+let me know
+long story short
+low hanging fruit
+make a long story short
+move the needle
+moving forward
+needless to say
+on the same page
+on the back burner
+on the fly
+on track
+out of the box
+out of scope
+over the top
+piece of cake
+play it by ear
+pros and cons
+pull the trigger
+raise the bar
+reach out
+read between the lines
+road map
+round of applause
+run it by
+second to none
+sense of urgency
+set in stone
+sooner or later
+take it offline
+take it with a grain of salt
+the elephant in the room
+think outside the box
+time is of the essence
+touch base
+under the weather
+up in the air
+win win situation
+with all due respect
+word of mouth
+# 常見慣用語
+a blessing in disguise
+a dime a dozen
+add insult to injury
+beat around the bush
+better late than never
+bite the bullet
+break the ice
+burn the midnight oil
+by the skin of your teeth
+call it a day
+cross that bridge when we come to it
+cut to the chase
+easier said than done
+every cloud has a silver lining
+get out of hand
+hit the nail on the head
+in hot water
+jump on the bandwagon
+kill two birds with one stone
+let the cat out of the bag
+miss the boat
+no pain no gain
+off the record
+on thin ice
+once in a blue moon
+rule of thumb
+see eye to eye
+speak of the devil
+spill the beans
+the best of both worlds
+the tip of the iceberg
+through thick and thin
+throw in the towel
+time flies
+under the radar
+wrap it up
+you can say that again

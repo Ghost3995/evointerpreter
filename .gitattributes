@@ -1,0 +1,9 @@
+* text=auto
+*.png binary
+*.ico binary
+*.onnx binary
+*.exe binary
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.iss text eol=crlf
+app/data/words_en_common.txt text eol=lf

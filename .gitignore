@@ -1,0 +1,28 @@
+# environments & build outputs
+.venv/
+build/
+dist/
+release/
+__pycache__/
+*.pyc
+audio_helper/bin/
+audio_helper/obj/
+# rebuildable 65MB self-contained helper (dotnet publish, see README.md)
+audio_helper/publish_standalone/
+# dev-mode user data (USER_DATA_DIR = project root when not frozen)
+config.json
+config.broken-*.json
+self_test.log
+logs/
+cache/
+transcripts/
+offline_models/
+tests/_artifacts/
+learned*.json
+marks*.jsonl
+igpu_asr.loading
+window_geometry.json
+vocab_book*.json
+
+# v3.70: random per-PC id for trial feedback bundles (user data)
+install_id.txt

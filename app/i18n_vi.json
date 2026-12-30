@@ -1,0 +1,3069 @@
+{
+ "_note": "v3.40 machine translation (Hy-MT3-1.8B + glossary) with hand fixes; keys = Traditional Chinese UI text",
+ "strings": {
+  " 秒": " s",
+  " 緒": " chuỗi",
+  "AI 離線翻譯這句沒有翻出來，下一句會繼續翻譯": "Dịch ngoại tuyến bằng AI không thể dịch câu này; câu tiếp theo sẽ được dịch như thường lệ",
+  "%（拖曳或滾動滾輪以每 1% 調整；此模式數值將自動記憶）": "% (Kéo hoặc cuộn để thay đổi 1%; được ghi nhớ cho chế độ này)",
+  "1. GPU / 音訊": "1. GPU / Âm thanh",
+  "1. 發生了什麼事（或想要什麼功能）": "1. Điều gì đã xảy ra (hoặc tính năng bạn muốn)",
+  "2. 你原本預期應該怎樣": "2. Điều bạn mong đợi thay vào đó",
+  "2. 語音偵測": "2. Phát hiện giọng nói",
+  "3. Whisper 模型": "3. Mô hình Whisper",
+  "3. 怎麼做會出現（重現步驟）": "3. Cách để điều đó xảy ra (bước để nhân rộng)",
+  "4. 發生時間（大約幾點幾分，方便對照 log）": "4. Khi sự việc đó xảy ra (thời gian ước tính, để khớp với các ghi chép)",
+  "4. 翻譯引擎": "4. Công cụ dịch",
+  "API Base URL：": "URL cơ sở API:",
+  "API Key（本機/免設定免填）：": "Khóa API (không cần thiết cho các mô hình nội bộ):",
+  "CPU 執行緒上限：": "Giới hạn luồng CPU:",
+  "Ctrl+Alt+G　快速加入專有名詞（先複製詞彙再按，或直接點選最新字幕）": "Ctrl+Alt+G　Thêm ngay một từ trong bảng thuật ngữ (đầu tiên sao chép một từ, hoặc chọn từ trong phụ đề mới nhất)",
+  "Ctrl+Alt+T　切換滑鼠穿透": "Ctrl+Alt+T　Đổi trạng thái Nhấp xuyên qua chuột",
+  "Ctrl+Alt+X　強制中斷目前辨識與翻譯": "Ctrl+Alt+X　Dừng bắt buộc việc nhận diện và dịch hiện tại",
+  "Ctrl+Alt+Z　快速隱藏／顯示字幕視窗": "Ctrl+Alt+Z　Ẩn/tiếp hiển thị phụ đề nhanh",
+  "Google Gemini (OpenAI相容)": "Google Gemini (tương thích với OpenAI)",
+  "Google 翻譯 (GTX)": "Dịch vụ Google Translate (GTX)",
+  "Google 翻譯 (免 Key・GTX 高速節點)": "Google Dịch (không cần chìa khóa, điểm cuối GTX nhanh)",
+  "Google 翻譯備援節點 (Clients5 免 Key)": "Điểm cuối sao lưu Google Translate (Clients5, không có khóa)",
+  "LLM 回應逾時：": "Thời gian hết hạn phản hồi LLM:",
+  "LLM 或 OpenAI 相容端點網址（例如 LM Studio 預設 http://127.0.0.1:1234/v1）。": "URL điểm cuối tương thích với LLM hoặc OpenAI (ví dụ: mặc định của LM Studio là http://127.0.0.1:1234/v1).",
+  "LM Studio 本機模型（免費離線）": "Mô hình địa phương LM Studio (miễn phí, ngoại tuyến)",
+  "MyMemory 回傳空結果": "MyMemory trả về kết quả rỗng",
+  "MyMemory 線上翻譯 (免費公開 API)": "Dịch trực tuyến MyMemory (API công cộng miễn phí)",
+  "Ollama 本機模型（免費離線）": "Mô hình Ollama tại chỗ (miễn phí, ngoại tuyến)",
+  "譯活 — 診斷與 Log 解析": "EvoInterpreter — Chẩn đoán và phân tích nhật ký",
+  "譯活 — 雙語逐字稿紀錄": "EvoInterpreter — Bản ghi song ngữ",
+  "譯活 EvoInterpreter": "EvoInterpreter",
+  "譯活 EvoInterpreter v3.2.0": "EvoInterpreter v3.2.0",
+  "譯活設定": "Cài đặt EvoInterpreter",
+  "Teams 專屬音訊 (ms-teams.exe 隔離側錄)": "Âm thanh chỉ dành cho Teams (bắt trích riêng của ms-teams.exe)",
+  "Teams 行程已重啟，重新連接音訊…": "Chương trình Teams đã khởi động lại, kết nối âm thanh lại…",
+  "Teams專屬": "Chỉ Teams",
+  "base 模型 CPU 辨識、拉長原文更新週期、關閉聲紋與畫面 OCR，優先保持流暢與低記憶體。": "Mô hình cơ bản trên CPU, làm mới văn bản gốc lâu hơn, tắt dấu vân giọng và OCR màn hình — ưu tiên độ mượt mà và bộ nhớ thấp.",
+  "large-v3-turbo 以 GPU 完整半精度辨識、最短原文更新週期並即時翻譯未定稿句子。": "large-v3-turbo trên GPU với độ chính xác nửa đầy đủ, tốc độ làm mới văn bản gốc nhanh nhất, và dịch thực tế các câu chưa hoàn thành.",
+  "large-v3-turbo 以 GPU 混合精度辨識，開啟全部講者辨識功能。": "large-v3-turbo trên GPU ở định dạng nhị phân hỗn hợp, với tất cả các tính năng nhận diện người nói đều được kích hoạt.",
+  "base 模型 CPU 辨識，保留聲紋分人，關閉畫面 OCR；一般文書筆電的平衡選擇。": "Mô hình cơ bản trên CPU, duy trì sự tách biệt của người nói dấu vân giọng, chức năng OCR màn hình tắt — một lựa chọn cân bằng cho máy tính xách tay hằng ngày.",
+  "|  字級": "|  Phông",
+  "• LM Studio / Ollama：強制使用本機 LLM 翻譯（斷網可用）。": "• LM Studio / Ollama: luôn sử dụng LLM lokal (tự hoạt offline).",
+  "• OpenAI / Gemini 等：使用外部付費 API。": "• OpenAI / Gemini v.v.: sử dụng API bên ngoài trả phí.",
+  "• Teams專屬：只收 Microsoft Teams 的聲音；會議中有人講話時，同一個喇叭上其他程式的聲音也會一起收進來。": "• Chỉ Teams: thu âm thanh của Microsoft Teams; khi có người nói trong cuộc họp, âm thanh của chương trình khác trên cùng loa cũng được thu vào.",
+  "• float16：保留原始半精度權重，占用記憶體較大。": "• float16: giữ lại các trọng số dạng nửa độ chính xác của văn bản gốc; sử dụng nhiều bộ nhớ hơn.",
+  "• int8_float16：可減少約 1GB~1.7GB 記憶體佔用並加快推論速度（推薦）。": "• int8_float16: tiết kiệm khoảng 1–1,7 GB bộ nhớ và tăng tốc quá trình suy luận (khuyến nghị).",
+  "• medium/large-v3-turbo：多語精度最高但佔較多記憶體與顯存。": "• medium/large-v3-turbo: độ chính xác đa ngôn ngữ tốt nhất, nhưng cần nhiều RAM và VRAM hơn.",
+  "• tiny/base/small：載入快、省記憶體（推薦 small）。": "• tiny/base/small: tải nhanh, ít dùng bộ nhớ (khuyến nghị sử dụng size nhỏ).",
+  "• 僅調整視窗大小時縮放：只有在拖拉視窗大小或溢出保護時才變動字級。": "• Chỉ thu phóng: kích thước chữ chỉ thay đổi khi bạn thu phóng cửa sổ hoặc văn bản vượt quá giới hạn.",
+  "• 免費線上翻譯 / 指定線上服務：不需開 LM Studio 或 API Key 直接線上翻譯。": "• Trực tuyến miễn phí / dịch vụ trực tuyến cụ thể: dịch trực tuyến mà không cần LM Studio hay khóa API.",
+  "• 入門：內顯、記憶體 8GB 以下": "• Mã: đồ họa tích hợp, 8 GB RAM hoặc ít hơn",
+  "• 即時緊貼視窗：每句定稿即緊密塞滿畫面。": "• Tùy chỉnh thời gian thực: mỗi câu hoàn chỉnh ngay lập tức lấp đầy cửa sổ.",
+  "• 句子到達長度上限時，會切在最近最安靜的位置，不會切在字中間，剩下的內容接到下一句。": "• Ở giới hạn độ dài, câu bị cắt ở điểm gần nhất yên tĩnh hơn thay vì ở giữa từ; phần còn lại tiếp tục trong câu tiếp theo.",
+  "• 句子超過「目標句長」後，只要出現較短的停頓（換氣、短句間隙）就先送出翻譯。": "• Khi một câu vượt qua \"độ dài mục tiêu\", bất kỳ khoảng dừng ngắn hơn nào (một hơi thở hoặc khoảng trống giữa các cụm từ) đều sẽ gửi nó để dịch.",
+  "• 建議優先下載「英文 → 繁體中文 (67.5 MB)」；日／韓／德／法等語言可搭配「英→繁中」自動轉譯成繁體中文。": "• Tải xuống \"English → tiếng Trung phồn thể (67.5 MB)\" trước; tiếng Nhật/Hàn Quốc/Đức/Pháp, v.v. sẽ tự động chuyển qua \"EN→tiếng Trung phồn thể\".",
+  "• 指定 LM Studio／Ollama：逾時只退回離線翻譯包（不會把內容送到線上服務）。": "• LM Studio / Ollama chọn: chỉ khi hết thời gian, sẽ chuyển về gói ngoại tuyến (văn bản không bao giờ được gửi lên mạng).",
+  "• 數值越低反應越快但容易切碎長句。": "• Giá trị thấp phản ứng nhanh hơn nhưng dễ chia các câu dài thành nhiều phần.",
+  "• 數值越高句子越完整但出字稍慢（建議 700~900 ms）。": "• Giá trị cao hơn giữ cho câu văn nguyên vẹn nhưng phụ đề xuất hiện một chút muộn hơn (khuyến nghị 700–900 ms).",
+  "• 旗艦：NVIDIA 顯卡 12GB 以上": "• Flagship: GPU NVIDIA với 12 GB trở lên",
+  "• 智慧自動：逾時後 60 秒內改用免費線上翻譯，再不行用離線翻譯包，翻譯不會停住。": "• Tự động thông minh: sau thời gian chờ, sử dụng dịch vụ dịch Trực tuyến miễn phí trong 60 giây (sau đó là gói ngoại tuyến), nên việc dịch không bao giờ bị trì hoãn.",
+  "• 本機 Whisper：免聯網費用且保障隱私。": "• Tiếng thì nhỏ nơi địa phương: không phát sinh chi phí trực tuyến, giữ âm thanh của bạn riêng tư.",
+  "• 標準：內顯、記憶體 16GB": "• Tiêu chuẩn: đồ họa tích hợp, 16 GB RAM",
+  "• 模型很大或電腦較慢時可調高（建議 8～20 秒）。": "• Nâng tốc độ lên cho các mô hình lớn hoặc máy tính chậm hơn (nên 8–20 giây).",
+  "• 目標句長越短，字幕出得越快但句子越零碎（建議 4～6 秒）。": "• Mục tiêu ngắn hơn sẽ có phụ đề nhanh hơn nhưng câu văn bị chia thành nhiều phần (nên 4–6 giây).",
+  "• 穩定防抖動（推薦）：只在確實溢出或長時間留白時平滑微調，講話停頓預覽期間保持固定大小。": "• Ổn định, không có jitter (khuyến nghị): điều chỉnh mượt mà chỉ khi có lỗi tràn thực hoặc khoảng trống dài; giữ nguyên khi xem trước trong các khoảnh khắc dừng.",
+  "• 系統音訊：擷取目前喇叭/耳機播放的聲音（最穩定，涵蓋 Teams/瀏覽器）。": "• Âm thanh hệ thống: ghi lại những gì đang phát trên người nói của bạn/ tai nghe (đáng tin cậy nhất; bao phủ Teams và trình duyệt).",
+  "• 進階：NVIDIA 顯卡 4GB 以上": "• Nâng cao: Bộ xử lý GPU NVIDIA với 4 GB trở lên",
+  "• 雲端 STT API：改由雲端端點進行辨識，幾乎不佔本機記憶體。": "• API Cloud STT: quá trình nhận diện được thực hiện trên điểm cuối đám mây; gần như không sử dụng bộ nhớ cục bộ.",
+  "• 麥克風：擷取自己麥克風的講話內容。": "• Micro: thu được micrô của bạn.",
+  "↺ 恢復全域預設": "↺ Khôi phục mặc định toàn cầu",
+  "⌨ 全域快捷鍵": "⌨ Phím tắt toàn cầu",
+  "⏱ 停頓靈敏度 (預設)": "⏱ Độ nhạy dừng (mặc định)",
+  "📚 線上查字典 (預設)": "📚 Bộ từ điển trực tuyến (mặc định)",
+  "兩個功能在系統匣選單一直都有，也可以到「快捷鍵」設定組合鍵；工具列按鈕在「外觀與工具列」兩種模式各自勾選。": "Cả hai đều luôn nằm trong menu thanh công cụ, và bạn có thể thiết lập các tổ hợp phím tại Phím tắt; các nút thanh công cụ được đánh dấu riêng cho từng chế độ tại Hiển thị và thanh công cụ.",
+  "在主視窗工具列顯示「📋」按鈕：把最新一句的譯文放進剪貼簿，到 Teams 聊天貼上再送出（本 App 不會自己貼上或送出）。": "Hiển thị nút 📋 trên thanh công cụ chính: đặt bản dịch mới nhất vào clipboard để bạn có thể dán nó vào trò chuyện Teams và gửi nó (ứng dụng này không bao giờ tự động dán hoặc gửi).",
+  "在主視窗工具列顯示「📺」按鈕：開關只有譯文的字幕分享視窗（Live Subtitles），在 Teams 分享這個視窗對方就看得到。": "Hiển thị nút 📺 trên thanh công cụ chính: mở hoặc đóng cửa sổ chia sẻ chỉ dành cho dịch (Phụ đề trực tiếp); chia sẻ cửa sổ đó trong Teams và bên kia sẽ thấy nó.",
+  "在主視窗工具列顯示「🔒」按鈕：按一下解鎖後，工具列每個框框都能拖曳換位置，滑到框框右上角按 × 可以移除；再按一下鎖定並記住。": "Hiển thị nút 🔒 trên thanh công cụ chính: nhấp để mở khóa, sau đó kéo bất kỳ ô thanh công cụ nào đến vị trí mới, hoặc di chuột vào một ô và nhấp vào × ở góc trên bên phải của nó để xóa nó; nhấp lại để khóa và ghi nhớ bố cục.",
+  "工具列已鎖定。按一下解鎖，就能拖曳排列、拿掉不用的框框": "Thanh công cụ đã bị khóa. Nhấp để mở khóa, sau đó kéo các khối để sắp xếp lại hoặc loại bỏ những khối bạn không dùng.",
+  "於電影字幕工具列顯示「📋」按鈕：把最新一句的譯文放進剪貼簿，到 Teams 聊天貼上再送出（本 App 不會自己貼上或送出）。": "Hiển thị nút 📋 trên thanh công cụ của Cinema: đặt bản dịch mới nhất vào clipboard để bạn có thể dán nó vào trò chuyện Teams và gửi nó đi (ứng dụng này không bao giờ tự động dán hoặc gửi).",
+  "於電影字幕工具列顯示「📺」按鈕：開關只有譯文的字幕分享視窗（Live Subtitles），在 Teams 分享這個視窗對方就看得到。": "Hiển thị nút 📺 trên thanh công cụ xem phim: mở hoặc đóng cửa sổ chia sẻ chỉ dịch (Phụ đề trực tiếp); chia sẻ cửa sổ đó trong Teams và bên kia sẽ thấy nó.",
+  "於電影字幕工具列顯示「🔒」按鈕：按一下解鎖後，工具列每個框框都能拖曳換位置，滑到框框右上角按 × 可以移除；再按一下鎖定並記住。": "Hiển thị nút 🔒 trên thanh công cụ của rạp chiếu phim: nhấp để mở khóa, sau đó kéo bất kỳ khối thanh công cụ nào đến vị trí mới, hoặc di chuột qua một khối và nhấp vào × ở góc trên bên phải của nó để xóa khối đó; nhấp lại để khóa và ghi nhớ bố cục.",
+  "📋 複製給對方": "📋 Sao lại cho phía bên kia",
+  "📺 字幕分享視窗": "📺 Cửa sổ chia sẻ phụ đề",
+  "🔒 工具列排列鎖": "🔒 Kích hoạt bố cục thanh công cụ",
+  "🔓 排列中": "🔓 Đang sắp xếp",
+  "⏳ 切換中…": "⏳ Đang chuyển…",
+  "⏳ 模型準備中 (0%)": "⏳ Chuẩn bị mô hình (0%)",
+  "⏳ 準備中": "⏳ Đang chuẩn bị",
+  "⏳ 準備中 100%": "⏳ Đang chuẩn bị 100%",
+  "⏳ 背景正在初始化翻譯元件，完成後即可點擊「▶ 開始翻譯」": "⏳ Đang khởi tạo các thành phần dịch trong nền — nhấn \"▶ Bắt đầu\" khi hoàn tất",
+  "⏸ 暫停": "⏸ Tạm dừng",
+  "▶ 開始翻譯": "▶ Bắt đầu",
+  "☕ 支持開發・回報問題": "☕ Hỗ trợ phát triển · Báo cáo sự cố",
+  "☕ 支持開發（贊助）": "☕ Hỗ trợ phát triển (người tài trợ)",
+  "⚠ 尚未下載對應離線語言包，請點工具列「📦 離線包」下載": "⚠ Gói ngoại tuyến tương ứng chưa được tải xuống — nhấn \"📦 Gói ngoại tuyến\" trên thanh công cụ",
+  "⚠ 尚未用 🎯 準心鎖定目標視窗，暫以系統音訊替代擷取": "⚠ Cửa sổ mục tiêu chưa được khóa bằng 🎯 — đang ghi âm thanh hệ thống thay thế",
+  "⚠ 目前選擇離線翻譯但尚未下載對應語言包，請點工具列「📦 離線包」下載": "⚠ Dịch ngoại tuyến đã được chọn nhưng gói ngôn ngữ của nó chưa được tải xuống — nhấn \"📦 Gói ngoại tuyến\" trên thanh công cụ",
+  "⚠ 雲端語音辨識需要 API Key：請到 ⚙ 設定填入，或改用「本機 Whisper」": "⚠ Nhận dạng lời nói Cloud cần một khóa API: nhập nó vào ⚙ Cài đặt, hoặc chuyển sang \"Local Whisper\"",
+  "⛔ 中斷": "⛔ Dừng",
+  "⛶ 展開": "⛶ Mở rộng",
+  "✅ 已複製診斷資訊": "✅ Chẩn đoán đã sao chép",
+  "✅ 所有模型與音訊已就緒！請點擊「▶ 開始翻譯」": "✅ Tất cả mô hình và âm thanh đã sẵn sàng! Nhấn \"▶ Bắt đầu\"",
+  "✅ 背景模型與音訊已就緒！現在可點擊「▶ 開始翻譯」": "✅ Mô hình và âm thanh đã sẵn sàng! Bạn có thể nhấn \"▶ Bắt đầu\" ngay bây giờ",
+  "✅ 語音模型切換完成！": "✅ Mô hình phát biểu đã đổi!",
+  "➕ 加入專有名詞": "➕ Thêm từ trong bảng thuật ngữ",
+  "「": "“",
+  "」": "”",
+  "」翻譯中…": "” dịch…",
+  "」｜可隨時切換右下「🎬 電影模式」或更換皮膚配色。": "” | Chuyển sang \"🎬 Chế độ điện ảnh\" ở phía dưới bên phải hoặc thay đổi giao diện bất cứ lúc nào.",
+  "」｜目的語言：「": "” | Ngôn ngữ đích: “",
+  "一句話說明，例如：電影模式翻譯停止": "Một dòng, ví dụ bản dịch dừng lại trong Chế độ điện ảnh",
+  "下次啟動若仍是「鎖定指定視窗」模式，會自動找回同一程式中標題最相近的視窗並重新鎖定；": "Trong lần ra mắt tiếp theo, nếu vẫn ở chế độ \"Kích hoạt với cửa sổ\", ứng dụng sẽ tìm cửa sổ của cùng chương trình mà tiêu đề phù hợp nhất và khóa lại cửa sổ đó một lần nữa;",
+  "下載": "Tải xuống",
+  "中文 (中文/國語)": "Tiếng Trung (Hán tự)",
+  "中文 ZH": "Tiếng Trung ZH",
+  "中翻英開會／雙向對話": "Các cuộc họp / trao đổi hai chiều",
+  "主字幕區同時保留顯示的最新句數（1～8 句）。調整後配合「自適字體」會自動匹配合適字級。": "Bao nhiêu câu mới nhất được khu vực phụ đề chính giữ lại (1–8). Khi \"Tự động vừa khít phông chữ\", kích thước sẽ tự động điều chỉnh.",
+  "主視窗原文（外語）：": "Văn bản gốc cửa sổ chính (ngoại ngữ):",
+  "主視窗工具列顯示項目（勾選即列於上方工具列；開始／設定／視窗按鈕固定顯示）": "Thành phần thanh công cụ cửa sổ chính (thành phần được đánh dấu hiện trên thanh công cụ; nút Start / Settings / cửa sổ luôn hiển thị)",
+  "主視窗工具列／按鈕：": "Thanh công cụ cửa sổ chính / nút:",
+  "主視窗底部狀態列：": "Thanh trạng cửa sổ chính:",
+  "主視窗目標語言譯文：": "Văn bản dịch cửa sổ chính:",
+  "互換來源與目標語言（例如 英文 → 繁中 變成 中文 → 英文）": "Đổi ngôn ngữ nguồn và ngôn ngữ đích (ví dụ: tiếng Anh → tiếng Trung phồn thể trở thành tiếng Trung phồn thể → tiếng Anh)",
+  "人聲切換靈敏度：": "Độ nhạy thay đổi người nói:",
+  "以 🎯 準心鎖定某個程式視窗後，會記住該程式（exe）與視窗標題（例如影片或頻道名稱）。": "Sau khi khóa cửa sổ chương trình bằng 🎯, chương trình (exe) và tiêu đề cửa sổ (ví dụ: tên video hoặc kênh) được ghi nhớ.",
+  "使用本機 3D-Speaker CAM++ 神經網路聲紋模型即時分辨不同人的聲音，為每位發言者建立專屬標籤與色彩。": "Sử dụng mô hình dấu vân giọng neural 3D-Speaker CAM++ để phân biệt giọng nói trực tiếp, gán cho từng người nói một nhãn và màu sắc riêng của họ.",
+  "來源與目標語言選單": "Menu ngôn ngữ nguồn và ngôn ngữ đích",
+  "來源說話語言：": "ngôn ngữ nguồn được nói:",
+  "例如：EVT、PCB、人名、產品代號": "ví dụ: EVT, PCB, một tên, mã sản phẩm",
+  "依電腦等級一次套用建議設定（辨識模型、GPU/CPU、原文更新週期、停頓、聲紋與 OCR、字體自適應模式），": "Áp dụng các thiết lập được khuyến nghị cho cấp độ PC của bạn trong một bước (mô hình giọng nói, GPU/CPU, làm mới văn bản gốc, dừng, dấu vân giọng và OCR, chế độ tự động vừa khít phông chữ),",
+  "俄文": "Nga",
+  "俄文 (Русский)": "Nga (Русский)",
+  "俄文 RU": "Tiếng Nga RU",
+  "俄文 → 英文": "Nga → Tiếng Anh",
+  "保守（低：單人說長句不易誤切）": "Kiểu bảo thủ (thấp: câu đơn người nói dài hiếm khi bị chia)",
+  "保留原文": "Giữ văn bản gốc",
+  "個別微調（獨立設定工具列、原文、譯文、狀態列與選單字體）": "Cá nhân (đặt thanh công cụ, văn bản gốc, dịch vụ, thanh trạng thái và phông chữ menu riêng biệt)",
+  "個離線包 ｜ 總計佔用磁碟：": "gói ngoại tuyến | Dung lượng ổ đĩa tổng:",
+  "停頓": "Ngắt",
+  "停頓斷句靈敏度：": "Độ nhạy phát hiện tạm dừng:",
+  "停頓靈敏度：說話停頓超過": "Độ nhạy dừng: khi lời nói dừng lâu hơn",
+  "偵測到對話聲音時會立即顯示原文與譯文（": "văn bản gốc và văn bản dịch xuất hiện ngay khi phát hiện được lời nói (",
+  "偵測到說話停頓幾毫秒後就將該句送出翻譯：": "Bao nhiêu mili giây im lặng trước khi câu được gửi để dịch:",
+  "偵測模型": "Phát hiện mô hình",
+  "偵測語言配對徽章": "Huy hiệu phát hiện cặp ngôn ngữ",
+  "僅在「Teams專屬」模式生效，指定要側錄的執行檔名稱（預設 ms-teams.exe）。": "Chỉ dùng trong chế độ \"Chỉ Teams\": tập tin thực thi để bắt (ms-teams.exe mặc định).",
+  "僅於選用「雲端 STT」時使用的模型名稱（如 whisper-large-v3-turbo）。": "Tên mô hình chỉ được sử dụng với \"Cloud STT\" (ví dụ: whisper-large-v3-turbo).",
+  "僅於選用「雲端 STT」時生效，填入與 OpenAI Audio Transcriptions 相容的端點網址。": "Chỉ dùng với \"Cloud STT\": một điểm kết nối tương thích với OpenAI Audio Transcriptions.",
+  "僅於選用「雲端 STT」時需要的驗證金鑰，儲存在本機設定檔中。": "Chìa khóa xác thực chỉ cần dùng với \"Cloud STT\"; được lưu trong tệp cài đặt cục bộ.",
+  "僅調整視窗大小時縮放（字幕完全不跳動・僅防溢出）": "Chỉ thay đổi kích thước (phụ đề không bao giờ nhảy, chỉ bảo vệ tràn khỏi vùng giới hạn)",
+  "儲存目前所有修改並關閉設定視窗。": "Lưu tất cả thay đổi và đóng cửa sổ thiết lập.",
+  "免設定線上翻譯服務：": "Dịch vụ dịch trực tuyến không cài đặt:",
+  "免費線上": "Trực tuyến miễn phí",
+  "免費線上翻譯服務選單": "Menù dịch vụ dịch Trực tuyến miễn phí",
+  "免費線上翻譯（不開本機模型，依下方線上服務選擇）": "Dịch Trực tuyến miễn phí (không có mô hình nội bộ; sử dụng dịch vụ trực tuyến dưới đây)",
+  "入門（內顯・記憶體 8GB 以下）": "Đăng ký (đồ họa tích hợp, 8 GB RAM hoặc ít hơn)",
+  "全域字體縮放倍率：": "Cỡ phông toàn cầu:",
+  "全域統一縮放（一鍵等比放大縮小主視窗與設定選單）": "Phân bố toàn cầu (thay đổi kích thước cửa sổ chính và văn bản thiết lập một cách tỷ lệ)",
+  "其他": "Khác",
+  "分辨不同說話人聲並各自標記姓名／顏色": "Phân biệt các giọng nói khác nhau và đánh giá mỗi giọng bằng một tên gọi / màu sắc",
+  "切換 Stitch 設計皮膚": "Đổi giao diện Stitch",
+  "切換成「電影模式」：隱藏上方工具列，可縮小至最小 340×64 並拖曳至任何螢幕影片或聊天畫面上": "Chuyển sang \"Chế độ điện ảnh\": ẩn thanh công cụ phía trên, thu nhỏ xuống 340×64, và có thể kéo qua bất kỳ cửa sổ video hay trò chuyện nào",
+  "切換是否在電影字幕中顯示講者／使用者名稱（預設關閉並自動記憶）": "Bật/tắt người nói / tên người dùng trong phụ đề rạp chiếu phim (tắt mặc định, được ghi nhớ)",
+  "切換音訊來源": "Đổi nguồn âm thanh",
+  "刪除目前表格中所選取的那一列詞彙。": "Xóa hàng đã chọn khỏi bảng.",
+  "前文脈絡句數：": "Câu ngữ cảnh:",
+  "功能建議": "Yêu cầu tính năng",
+  "加上講者名稱": "Đưa tên của người nói vào",
+  "加入 (Enter)": "Thêm (Nhập)",
+  "加入專有名詞": "Thêm từ trong bảng thuật ngữ",
+  "勾選後在主視窗上方顯示「線上自動 / Google GTX / Google Web / MyMemory」快速切換選單。": "Hiển thị menu nhanh \"Online auto / Google GTX / Google Web / MyMemory\" ở phía trên cửa sổ chính.",
+  "勾選時主字幕視窗永遠浮在所有視窗上方（部分系統螢幕排列／Snap 挑選清單會隱藏置頂視窗）；取消勾選即可當成一般視窗參與螢幕分割與前後切換，也可隨時從主視窗工具列一鍵切換。": "Khi được chọn, cửa sổ phụ đề luôn nổi trên tất cả các cửa sổ (một số bố trí Snap có thể ẩn các cửa sổ ở vị trí trên cùng); hãy bỏ chọn để sử dụng nó như một cửa sổ thông thường để Snap và chuyển đổi. Bạn cũng có thể bật/tắt tính năng này từ thanh công cụ chính.",
+  "勾選時每張字幕卡上方會顯示外語原文、下方顯示譯文；取消勾選只顯示目標譯文讓版面更精簡。": "Khi được chọn, mỗi thẻ phụ đề sẽ hiển thị văn bản gốc ở trên và bản dịch ở dưới; hãy tắt để chỉ hiển thị bản dịch cho bố cục sạch hơn.",
+  "北歐霜白 (Nordic Frost)": "Frost Bắc Âu",
+  "匯出 .ass…": "Xuất .ass…",
+  "匯出 .srt…": "Xuất .srt…",
+  "匯出失敗": "Xuất thất bại",
+  "匯出完成": "Xuất hoàn tất",
+  "印尼 ID": "Tiếng Indonesia ID",
+  "印尼文": "Indonesia",
+  "印尼文 (Indonesia)": "Indonesia",
+  "印尼文 → 英文": "Indonesia → Tiếng Anh",
+  "即時切換主視窗與所有設定選單的 Stitch 設計皮膚": "Thay đổi giao diện thiết kế Stitch cho cửa sổ chính và tất cả hộp thoại thiết lập",
+  "即時切換擷取音源（切換後立即套用，不中斷翻譯）": "Thay đổi nguồn âm thanh ngay lập tức (được áp dụng ngay mà không dừng quá trình dịch)",
+  "即時原文更新週期：": "Làm mới văn bản gốc trực tiếp:",
+  "即時緊貼視窗（每次句數變化立即填滿留白）": "Phù hợp theo thời gian thực (lấp đầy khoảng trống mỗi khi số lượng câu thay đổi)",
+  "即時辨識中，停頓即翻譯 ⋯": "Đang nhận dạng trực tiếp, ngừng nói là dịch ⋯",
+  "即時音量計量條": "Đồng hồ dung lượng trực tiếp",
+  "原文": "Bản gốc",
+  "原文同語種": "Ngôn ngữ giống như nguồn",
+  "原文更新週期：說話途中每": "Làm mới văn bản gốc: trong khi có người đang nói, làm mới văn bản gốc trực tiếp mỗi",
+  "原文詞彙": "Term",
+  "取消": "Hủy",
+  "取消最上層鎖定": "Bỏ luôn ở trên",
+  "句": "đường",
+  "句數": "Số dòng",
+  "句（將自動記憶）": "câu (được nhớ)",
+  "另存回報包": "Lưu gói báo cáo",
+  "只將專業詞彙表還原成出廠內建常用工程縮寫清單。": "Chỉ thiết lập lại bảng thuật ngữ thành danh sách tích hợp các viết tắt phổ biến trong kỹ thuật.",
+  "只有原文": "Chỉ văn bản gốc",
+  "只有譯文": "Chỉ dịch",
+  "可點擊「▶ 開始翻譯」": "Nhấn \"▶ Bắt đầu\"",
+  "右鍵點字幕　從該句點選詞彙加入專有名詞": "Nhấp chuột phải vào một phụ đề　Chọn từ trong đó để thêm vào bảng thuật ngữ",
+  "各區塊個別字體大小（px）": "Kích thước phông chữ theo khu vực (px)",
+  "同一視窗": "cửa sổ giống nhau",
+  "同時顯示原文與譯文對照": "Hiển thị văn bản gốc và bản dịch cùng nhau",
+  "同程式的視窗": "cửa sổ của cùng chương trình",
+  "啟動時自動鎖回上次 🎯 鎖定的程式與視窗（影片）": "Khi khởi động, khóa lại chương trình và cửa sổ (video) lần cuối được khóa bằng 🎯",
+  "回報問題": "Báo cáo sự cố",
+  "回報問題 / 建議": "Báo cáo vấn đề / góp ý",
+  "回報範本與診斷資訊已複製到剪貼簿，可直接貼給開發者。": "Mẫu báo cáo và các chỉ số phát hiện đã được sao chép vào clipboard — dán chúng cho nhà phát triển.",
+  "圖片過大": "Hình ảnh quá lớn",
+  "在「個別微調」模式下單獨控制每個區域的文字像素大小。": "Quản lý kích thước điểm ảnh của từng khu vực trong chế độ \"Cá nhân\".",
+  "在主視窗上方顯示 0%～100% 背景透明度滑桿（支援滾輪微調）。": "Hiển thị một thang trượt độ trong suốt nền từ 0% đến 100% ở phía trên cửa sổ chính (hỗ trợ chuột bánh xe).",
+  "在主視窗上方顯示「智慧自動 / 離線翻譯 / 免費線上 / LM Studio / Ollama」快速切換選單，翻譯中可即時無縫切換。": "Hiển thị menu nhanh \"Tự động thông minh / Tạm ngắt / Trực tuyến miễn phí / LM Studio / Ollama\" ở trên cùng của cửa sổ chính; chuyển đổi mượt mà trong quá trình dịch.",
+  "在主視窗上方顯示「系統音訊 / Teams專屬 / 鎖定視窗 / 麥克風」選單。": "Hiển thị menu \"Âm thanh hệ thống / Chỉ Teams / Cửa sổ khóa / Mic\" ở trên cùng của cửa sổ chính.",
+  "在主視窗上方顯示「🎨 皮膚」快速切換鈕，免開設定即可即時切換多種質感配色。": "Hiển thị tùy chọn nhanh \"🎨 Giao diện\" ở phía trên cửa sổ chính để thay đổi chủ đề màu mà không cần mở cài đặt.",
+  "在主視窗上方顯示「🎬 電影模式」快速切換按鈕，隨時縮小成純電影字幕條。": "Hiển thị một nút chuyển nhanh \"🎬 Chế độ điện ảnh\" ở trên cùng của cửa sổ chính để có thể thu nhỏ thành thanh phụ đề chế độ điện ảnh bất cứ lúc nào.",
+  "在主視窗上方顯示「👥 語者」按鈕，檢視或綁定 Teams／聊天程式人名。": "Hiển thị nút \"👥 Người nói\" ở trên cùng của cửa sổ chính để xem hoặc liên kết tên ứng dụng Teams / trò chuyện.",
+  "在主視窗上方顯示「📌 最上層：鎖定 / 關閉」快速切換按鈕。": "Hiển thị một nút chuyển nhanh \"📌 Luôn ở trên: khóa / tắt\" ở Luôn ở trên của cửa sổ chính.",
+  "在主視窗上方顯示「📜 紀錄」按鈕。": "Hiển thị nút \"📜 Lịch sử\" ở phía trên cửa sổ chính.",
+  "在主視窗上方顯示「🔓 穿透 / 🔒 解鎖」按鈕。": "Hiển thị nút \"🔓 Nhấp xuyên qua / 🔒 Mở khóa\" ở trên cùng của cửa sổ chính.",
+  "在主視窗上方顯示「🔠 自適字體」開關按鈕。": "Hiển thị tùy chọn \"🔠 Chữ tự động vừa khít\" ở phía trên cửa sổ chính.",
+  "在主視窗上方顯示來源與目標翻譯語言下拉選單。": "Hiển thị menu ngôn ngữ nguồn và ngôn ngữ đích ở phía trên cửa sổ chính.",
+  "在主視窗上方顯示待命、背景初始化或監聽狀態文字。": "Hiển thị văn bản trạng thái nghỉ ngơi, khởi tạo nền hoặc đang nghe ở đầu cửa sổ chính.",
+  "在主視窗上方顯示目前的語言配對標籤（如 AUTO → 繁中）。": "Hiển thị biểu tượng cặp ngôn ngữ hiện tại ở trên cùng của cửa sổ chính (ví dụ: AUTO → tiếng Trung phồn thể).",
+  "在主視窗上方顯示離線語言包快捷鈕，隨時檢視容量、下載進度或管理語言包。": "Hiển thị phím tắt gói ngôn ngữ ngoại tuyến ở đầu cửa sổ chính để kiểm tra kích thước, tiến độ tải xuống hoặc quản lý các gói.",
+  "在主視窗上方顯示音訊輸入音量動態條。": "Hiển thị đồng hồ dung lượng đầu vào âm thanh ở phía trên cửa sổ chính.",
+  "在主視窗上方顯示類似 Process Explorer 的拖曳準心鈕，拖放到任一螢幕視窗即可鎖定聲音與講者來源。": "Hiển thị một mũi tên chuẩn kiểu Process Explorer ở trên cùng của cửa sổ chính; đặt nó lên bất kỳ cửa sổ nào để khóa nguồn âm thanh và người nói của nó.",
+  "在字幕卡片上方顯示說話者人名徽章（如 Alice Chen 或 語者 1）；點擊徽章可直接改名或套用 Teams 名單。": "Hiển thị huy hiệu tên người nói phía trên mỗi thẻ phụ đề (ví dụ: Alice Chen hoặc Người nói 1); nhấp vào nó để đổi tên hoặc áp dụng tên Teams.",
+  "在每句字幕上方顯示說話者人名與顏色標記（點擊可快速改名）": "Hiển thị tên và màu của người nói phía trên mỗi phụ đề (nhấn để đổi tên)",
+  "在詞彙表最下方新增一筆空白詞彙規則。": "Thêm quy tắc bảng thuật ngữ trống ở cuối bảng.",
+  "在電影模式保留顯示最新": "Trong Chế độ điện ảnh hãy giữ cập nhật mới nhất",
+  "均衡（中：準確區分且迅速反應・推薦）": "Cân bằng (trung bình: chính xác và nhạy bén · được khuyến nghị)",
+  "外觀、工具列與視窗": "Trông đẹp, thanh công cụ và cửa sổ",
+  "套用": "Áp dụng",
+  "套用名稱": "Áp dụng tên",
+  "字幕匯出：": "Xuất phụ đề:",
+  "字幕字型（原文與譯文；一般與電影模式共用）": "Phông phụ đề (văn bản gốc và bản dịch; được chia sẻ bởi Chế độ bình thường và Chế độ điện ảnh)",
+  "字幕字體依視窗大小與保留句數自動縮放塞滿視窗（推薦）": "Độ phân giải phụ đề để lấp đầy cửa sổ dựa trên kích thước và các câu vẫn còn nguyên (khuyến nghị)",
+  "字幕自適應放大：": "Phụ đề tự động vừa khít:",
+  "字級": "Cỡ chữ",
+  "字體自適應更新頻率：": "Tần suất cập nhật tự động vừa khít của phông:",
+  "字體調整模式：": "Chế độ kích thước phông:",
+  "完整半精度 float16（占用較多記憶體，最高精度）": "Độ chính xác toàn nửa float16 (hạn chế bộ nhớ lớn hơn, độ chính xác cao nhất)",
+  "容量大小": "Kích thước",
+  "將所有分頁設定（含音訊、模型、語言、線上服務、字體外觀與詞彙表）一次還原為出廠預設值。": "Đặt lại mọi tab (âm thanh, mô hình, ngôn ngữ, dịch vụ trực tuyến, phông chữ và giao diện, bảng thuật ngữ) về mặc định nhà sản xuất cùng một lúc.",
+  "將會議常見英文縮寫或專有名詞加入此表，可大幅提升 Whisper 辨識準確度並讓翻譯結果統一。": "Thêm các viết tắt thường dùng trong cuộc họp hoặc tên riêng ở đây để cải thiện đáng kể độ chính xác của Whisper và giữ tính nhất quán trong các bản dịch.",
+  "將逐字稿轉為 ASS 字幕（保留雙語大小字樣式與字幕字型）": "Chuyển bản ghi sang phụ đề ASS (giữ nguyên kiểu kích thước hai ngôn ngữ và phông chữ phụ đề)",
+  "將逐字稿轉為 SRT 字幕（通用：PotPlayer、VLC、YouTube、剪輯軟體）": "Chuyển bản ghi sang phụ đề SRT (chung dụng: PotPlayer, VLC, YouTube, phần mềm chỉnh sửa video)",
+  "專有名詞：": "Thời hạn:",
+  "專業詞彙表": "bảng thuật ngữ",
+  "專為「🎬 電影模式」設定獨立的透明度、句數、講者顯示及電影工具列可見按鈕；任何調整會自動記憶。": "Độ trong suốt riêng biệt, số câu, hiển thị người nói và nút thanh công cụ cho \"🎬 Chế độ điện ảnh\"; tất cả thay đổi đều được ghi nhớ.",
+  "展開還原完整介面": "Mở rộng lại giao diện đầy đủ",
+  "展開還原完整控制介面（保留各自視窗尺寸與位置）": "Mở rộng đến giao diện kiểm soát đầy đủ (mỗi chế độ giữ kích thước và vị trí riêng của mình)",
+  "左欄輸入原文關鍵字（如 EVT、PCB），右欄輸入希望保留或翻譯成的詞彙；雙擊表格即可編輯。": "Nhập từ khóa nguồn trong cột bên trái (ví dụ: EVT, PCB) và thuật ngữ ưu tiên ở bên phải; nhấp đúp để chỉnh sửa.",
+  "已偵測": "Đã phát hiện",
+  "已儲存回報包": "Tập tin báo cáo đã lưu",
+  "已取消下載": "Tải xuống đã hủy",
+  "已安裝": "Đã cài đặt",
+  "已暫停（切換來源或按「▶ 開始翻譯」可立即繼續）": "Đang tạm dừng (thay đổi nguồn hoặc nhấn \"▶ Bắt đầu\" để tiếp tục)",
+  "已解除鎖定視窗（自動追蹤最上層與實際發聲程式）": "Cửa sổ đã mở khóa (bây giờ theo cửa sổ phía trên cùng đang thực sự phát âm thanh)",
+  "常用必備（最精巧快速）": "Essentials (nhỏ nhất và nhanh nhất)",
+  "底": "BG",
+  "建議譯法 / 保留規則": "Quy tắc dịch chọn / giữ",
+  "強制 CPU (int8)": "Force CPU (int8)",
+  "強制 GPU (CUDA)": "Đẩy GPU (CUDA)",
+  "強制立即中斷目前所有辨識與翻譯 (全域快捷鍵 Ctrl+Alt+X)": "Ngay lập tức dừng hoàn toàn việc nhận diện và dịch (phím tắt toàn cầu Ctrl+Alt+X)",
+  "影院": "Điện ảnh",
+  "德文": "Đức",
+  "德文 (Deutsch)": "Đức (Deutsch)",
+  "德文 DE": "Tiếng Đức DE",
+  "德文 → 英文": "Đức → Anh",
+  "快速切換免設定線上翻譯服務": "Đổi nhanh dịch vụ dịch trực tuyến không cần cài đặt",
+  "恢復顯示電影字幕工具列": "Hiện lại thanh công cụ chế độ phim",
+  "我 (麥克風)": "Tôi (micrô)",
+  "手動指定後會自動關閉「🔠 自適」；原文字級自動依比例縮放。": "Bật thủ công sẽ tắt \"🔠 Tự động vừa khít\"; văn bản gốc được phân chia tỷ lệ theo.",
+  "找不到可擷取的字幕視窗（視窗可能已隱藏）。": "Không có cửa sổ phụ đề để chụp (có thể bị ẩn).",
+  "找不到可用的 WASAPI 音訊裝置。": "Không tìm thấy thiết bị âm thanh WASAPI có thể sử dụng.",
+  "找不到可用的翻譯模型，請確認模型名稱或切換至「智慧自動」模式。": "Không tìm thấy mô hình dịch có thể sử dụng. Kiểm tra tên mô hình hoặc chuyển sang chế độ \"Tự động thông minh\".",
+  "把診斷摘要複製到剪貼簿，方便貼到 Email 或訊息中回報。": "Sao chép báo cáo chẩn đoán vào khay nhớ để bạn có thể dán nó vào email hoặc tin nhắn.",
+  "抓取聊天程式人名：": "Nhận diện tên ứng dụng chat:",
+  "拖曳準心到任一螢幕視窗放開（如 Chrome / YouTube / Teams）即可鎖定該視窗聲音與辨識講者": "Kéo tâm điểm lên bất kỳ cửa sổ nào và thả tay (ví dụ: Chrome / YouTube / Teams) để khóa âm thanh của nó và xác định người nói",
+  "指定「麥克風」模式下使用的收音裝置；預設為跟隨系統預設麥克風。": "Thiết bị ghi âm cho chế độ \"Microphone\"; mặc định theo micro mặc định của hệ thống.",
+  "指定姓名（輸入或選 Teams 名單）": "Đặt tên (nhập hoặc chọn từ danh sách Teams)",
+  "指定系統音訊擷取的播放裝置。建議選擇「自動追蹤」，插拔耳機時會自動跟隨。": "Thiết bị phát để thu âm thanh hệ thống. Khuyến nghị sử dụng \"Theo tự động\" để thiết bị này theo khi bạn cắm tai nghe.",
+  "指定線上：Google 翻譯 (Clients5 免 Key)": "Trực tuyến cụ thể: Google Translate (Clients5, không cần mật khẩu)",
+  "指定線上：Google 翻譯 (GTX 免 Key)": "Cụ thể trực tuyến: Google Dịch (GTX, không cần mật mã)",
+  "指定線上：MyMemory 免費公開翻譯": "Đặc biệt trực tuyến: Dịch công khai miễn phí MyMemory",
+  "指定說話者姓名": "Định danh người nói",
+  "按下關閉 (✕) 按鈕時：": "Khi nhấn nút Close (✕):",
+  "控制 GPU 權重量化精度：": "Độ chính xác định lượng trọng số GPU:",
+  "控制電影模式上方控制條是否常駐顯示（預設開啟）。": "Liệu thanh điều khiển ở trên phụ đề điện ảnh có luôn hiển thị hay không (mặc định là hiển thị).",
+  "描述：": "Mô tả:",
+  "提供前幾句對話給 LLM 參考，讓代名詞與上下文語氣翻譯更準確（線上免費服務不使用此項）。": "Cho phép LLM nhận các câu trước đó để đại từ và giọng điệu được dịch chính xác hơn (không được các dịch vụ Trực tuyến miễn phí sử dụng).",
+  "提供由 Google Stitch 設計系統打造的 5 套高品質演播廳與劇院配色皮膚；切換選單即可即時預覽並套用到主視窗與所有選單。": "5 giao diện màu studio và nhà hát chất lượng cao được xây dựng với hệ thống thiết kế Google Stitch; chọn một để xem trước và áp dụng cho cửa sổ chính cùng tất cả thoại ngay lập tức.",
+  "換人即停頓翻譯：": "Dịch khi đổi người nói:",
+  "換人講話視同停頓並立即翻譯（不必等靜音）": "Coi sự thay đổi người nói là một khoảng dừng và dịch ngay lập tức (không cần chờ đến khi không có tiếng động)",
+  "搭配「英→繁中」即印翻繁中": "Kết hợp với \"EN→ tiếng Trung phồn thể\" cho Indonesia → tiếng Trung phồn thể",
+  "搭配「英→繁中」即可日翻繁中": "Kết hợp với \"EN→ tiếng Trung phồn thể\" cho Nhật → tiếng Trung phồn thể",
+  "搭配「英→繁中」即可韓翻繁中": "Kết hợp với \"EN→ tiếng Trung phồn thể\" cho Hàn → tiếng Trung phồn thể",
+  "搭配「英→繁中」即德翻繁中": "Kết hợp với \"EN→ tiếng Trung phồn thể\" cho Đức → tiếng Trung phồn thể",
+  "搭配「英→繁中」即法翻繁中": "Kết hợp với \"EN→ tiếng Trung phồn thể\" cho tiếng Pháp → tiếng Trung phồn thể",
+  "搭配「英→繁中」即泰翻繁中": "Kết hợp với \"EN→ tiếng Trung phồn thể\" cho Thái → tiếng Trung phồn thể",
+  "搭配「英→繁中」即西翻繁中": "Kết hợp với \"EN→ tiếng Trung phồn thể\" cho Tây Ban Nha → tiếng Trung phồn thể",
+  "搭配「英→繁中」即越翻繁中": "Kết hợp với \"EN→ tiếng Trung phồn thể\" để Việt → tiếng Trung phồn thể",
+  "操作": "Hành động",
+  "擷取畫面": "Chụp",
+  "放棄尚未按套用／確定的選項變更並關閉（視窗大小位置仍會記住）。": "Loại bỏ những thay đổi chưa được áp dụng / xác nhận và đóng (kích thước cửa sổ và vị trí vẫn được ghi nhớ).",
+  "數值越小越即時，但 CPU／GPU 負擔越高（入門電腦建議 1.2 秒以上）。": "Nhỏ hơn là thời gian thực hơn nhưng tiêu tốn nhiều bộ nhớ CPU/GPU hơn (nên chọn 1,2 giây hoặc hơn trên các PC cấp cơ bản).",
+  "數值越小越靈敏（更快出字幕，但長句較易被切斷）；滾輪或 −/+ 每次 0.05 秒。": "Càng nhỏ thì càng phản hồi tốt hơn (phụ đề xuất hiện sớm hơn, nhưng câu dài dễ bị chia ra hơn); thay đổi bằng bánh xe hoặc −/+ là 0,05 giây mỗi bước.",
+  "於電影字幕工具列顯示 0%～100% 透視 Bar（出廠預設 5%）。": "Hiển thị thanh độ trong suốt từ 0% đến 100% trên thanh công cụ của máy chiếu (mặc định nhà sản xuất là 5%).",
+  "於電影字幕工具列顯示「1句 / 2句 / 3句」快速切換控制。": "Hiển thị tùy chọn nhanh \"1 / 2 / 3 dòng\" trên thanh công cụ của rạp chiếu phim.",
+  "於電影字幕工具列顯示「停頓」秒數調整：停頓多久即斷句翻譯。": "Hiện tùy chọn \"Dừng\" theo giây trên thanh công cụ của Cinema: thời gian dừng sẽ kéo dài bao lâu để kết thúc một câu trong quá trình dịch.",
+  "於電影字幕工具列顯示「原文」秒數調整：說話途中多久刷新一次即時原文。": "Hiện nút điều khiển \"Văn bản gốc\" trên thanh công cụ của rạp chiếu phim: tần suất văn bản gốc trực tiếp được làm mới trong quá trình phát biểu.",
+  "於電影字幕工具列顯示「語者名」開關，可隨時顯示或隱藏說話者名稱。": "Hiển thị tùy chọn \"Tên người nói\" trên thanh công cụ của cinema để có thể hiển thị hoặc ẩn tên người nói bất cứ lúc nào.",
+  "於電影字幕工具列顯示「📌 置頂」切換按鈕。": "Hiển thị tùy chọn \"📌 Luôn ở trên\" trên thanh công cụ của rạp chiếu phim.",
+  "於電影字幕工具列顯示「🔓 穿透」切換按鈕。": "Hiển thị tùy chọn \"🔓 Nhấp xuyên qua\" trên thanh công cụ của rạp chiếu phim.",
+  "於電影字幕工具列顯示介面皮膚切換按鈕。": "Hiển thị một trình chuyển giao giao diện trên thanh công cụ của rạp chiếu phim.",
+  "於電影字幕工具列顯示來源／目標語言下拉選單。": "Hiện menu ngôn ngữ nguồn / ngôn ngữ đích trên thanh công cụ của máy chiếu.",
+  "於電影字幕工具列顯示免費線上服務選單。": "Hiển thị menu dịch vụ Trực tuyến miễn phí trên thanh công cụ của rạp chiếu phim.",
+  "於電影字幕工具列顯示字幕字型下拉選單。": "Hiển thị menu phông phụ đề trên thanh công cụ của Cinema.",
+  "於電影字幕工具列顯示字級輸入框（手動指定時自動關閉自適應）。": "Hiển thị hộp kích thước chữ trên thanh công cụ của Cinema (thiết lập thủ công sẽ tắt tự động vừa khít).",
+  "於電影字幕工具列顯示待命／翻譯狀態文字。": "Hiển thị văn bản trạng thái đang nghỉ ngơi / đang dịch trên thanh công cụ của rạp chiếu phim.",
+  "於電影字幕工具列顯示歷史逐字稿按鈕。": "Thêm nút lịch sử bản ghi trên thanh công cụ của rạp chiếu phim.",
+  "於電影字幕工具列顯示準心視窗鎖定鈕。": "Hiển thị nút khóa cửa sổ biến thiên trên thanh công cụ của cinema.",
+  "於電影字幕工具列顯示翻譯引擎切換選單。": "Hiện menu động cơ dịch trên thanh công cụ của rạp chiếu phim.",
+  "於電影字幕工具列顯示自適應字體開關鈕。": "Hiển thị tùy chọn tự động vừa khít phông chữ trên thanh công cụ của Cinema.",
+  "於電影字幕工具列顯示語者管理視窗按鈕。": "Hiển thị nút quản lý người nói trên thanh công cụ của rạp chiếu phim.",
+  "於電影字幕工具列顯示語言配對標籤。": "Hiển thị biểu tượng cặp ngôn ngữ trên thanh công cụ của rạp chiếu phim.",
+  "於電影字幕工具列顯示離線包管理按鈕。": "Hiển thị nút quản lý gói ngoại tuyến trên thanh công cụ của cinema.",
+  "於電影字幕工具列顯示音源切換選單。": "Hiện menu nguồn âm thanh trên thanh công cụ của rạp chiếu phim.",
+  "於電影字幕工具列顯示音量動態條。": "Hiển thị đồng hồ âm lượng trên thanh công cụ của rạp chiếu phim.",
+  "旗艦（NVIDIA 顯卡・顯存 12GB 以上）": "Flagship (GPU NVIDIA, 12 GB VRAM hoặc hơn)",
+  "日文": "Nhật Bản",
+  "日文 (日本語)": "Nhật Bản (日本語)",
+  "日文 JA": "Tiếng Nhật JA",
+  "日文 → 英文": "Nhật Bản → Anh",
+  "日本語": "日本語",
+  "是否在電影模式中顯示說話者人名（出廠預設關閉，可於電影工具列隨時切換）。": "Hiển thị tên người nói trong Chế độ điện ảnh (tắt mặc định; có thể bật/tắt bất cứ lúc nào từ thanh công cụ Chế độ điện ảnh).",
+  "智慧自動": "Tự động thông minh",
+  "智慧自動線上（Google GTX → Google Clients5 → MyMemory）": "Tự động thông minh trực tuyến (Google GTX → Google Clients5 → MyMemory)",
+  "暫停翻譯": "Tạm dừng dịch",
+  "曜石": "Obsidian",
+  "曜石演播廳 (Obsidian Studio)": "Obsidian Studio",
+  "最大化視窗": "Phóng to cửa sổ",
+  "有附件時會同時存一份回報包，把截圖拖進 GitHub 頁面即可。": "Nếu có các tệp đính kèm, một tập hợp báo cáo cũng sẽ được lưu — chỉ cần kéo các ảnh chụp màn hình vào trang GitHub.",
+  "未選取外部視窗，維持目前來源設定": "Không chọn cửa sổ bên ngoài; giữ nguồn hiện tại",
+  "本工具免費使用、不鎖功能。大部分改進都來自使用者的回報與建議；遇到問題或有想要的功能，歡迎直接回報。": "Công cụ này miễn phí và không có gì bị khóa. Hầu hết các cải tiến đều đến từ phản hồi và đề xuất của người dùng — nếu có điều gì không ổn hoặc bạn muốn một tính năng, vui lòng báo cáo.",
+  "本機 Whisper GPU/CPU（免費・極高隱私）": "GPU/CPU Local Whisper (miễn phí, hoàn toàn riêng tư)",
+  "本機 Whisper 模型：": "Mô hình Local Whisper:",
+  "本機運算裝置：": "Thiết bị tính toán:",
+  "本機（LM Studio／Ollama）或雲端大語言模型翻譯一句最多等多久：": "Bao lâu để chờ một LLM tại chỗ (LM Studio / Ollama) hoặc trên đám mây dịch một câu:",
+  "松青": "Sage",
+  "查詢 GitHub 上的最新版本（只讀取公開的版本資訊，不傳送任何個人資料）。": "Hãy kiểm tra GitHub để xem phiên bản mới nhất (chỉ đọc thông tin phát hành công khai; không gửi dữ liệu cá nhân).",
+  "極省記憶體 CPU INT8（免佔 CUDA 虛擬保留約省 1.4GB+・自動採用 base）": "CPU INT8 bộ nhớ cực thấp (không có đặt trước CUDA, tiết kiệm khoảng 1,4 GB+ · tự động sử dụng cơ bản)",
+  "極簡影院黑 (Cinema Noir)": "Kinh dị đen tối",
+  "標準（內顯・記憶體 16GB）": "Standard (đồ họa tích hợp, 16 GB RAM)",
+  "標題相近的視窗": "cửa sổ với tiêu đề tương tự",
+  "標題：": "Tiêu đề:",
+  "檢查更新": "Kiểm tra các bản cập nhật",
+  "正在啟動背景準備流程…": "Bắt đầu chuẩn bị nền...",
+  "正在等待聊天軟體／會議視窗偵測…": "Đang chờ phát hiện ứng dụng trò chuyện / cửa sổ cuộc họp…",
+  "正在解壓縮語言包…": "Lấy gói ngôn ngữ…",
+  "步驟 1/4：初始化 GPU CUDA 與音訊擷取介面…": "Bước 1/4: Khởi tạo GPU CUDA và thu nhận âm thanh…",
+  "步驟 2/4：載入 Silero VAD 與 CAM++ 說話者聲紋模型…": "Bước 2/4: Nạp mô hình dấu vân giọng của Silero VAD và người nói CAM++…",
+  "步驟 3/4：檢查雲端語音辨識 (STT) 設定…": "Bước 3/4: Kiểm tra thiết lập nhận dạng lời nói qua đám mây (STT)…",
+  "步驟 4/4：確認翻譯引擎連線與暖機…": "Bước 4/4: Kết nối và làm nóng động cơ dịch…",
+  "每天自動檢查是否有新版本": "Kiểm tra các phiên bản mới tự động mỗi ngày",
+  "每次按下「▶ 開始翻譯」時自動將該場次完整雙語字幕存成 .md 與 .txt 檔案。": "Mỗi lần bạn nhấn \"▶ Bắt đầu\", phụ đề song ngữ đầy đủ của buổi đó sẽ được lưu dưới dạng tệp .md và .txt.",
+  "每次點擊 ✕ 時詢問（可選縮到右下角工具列或結束）": "Khi nhấn Ask mỗi lần ✕ (trái xuống thanh menu hoặc thoát)",
+  "決定要擷取電腦哪個來源的聲音：": "Loại âm thanh trên máy tính này để ghi:",
+  "決定語音辨識模型大小：": "Kích thước mô hình nhận giọng nói:",
+  "法文": "Pháp",
+  "法文 (Français)": "Pháp (Français)",
+  "法文 FR": "Tiếng Pháp FR",
+  "法文 → 英文": "Pháp → Anh",
+  "泰文": "Thái",
+  "泰文 (ไทย)": "Thái (tiếng Thái)",
+  "泰文 TH": "Tiếng Thái TH",
+  "泰文 → 英文": "Thái → Tiếng Anh",
+  "混合精度 int8_float16（省約 40% 記憶體，辨識率極高・推薦）": "Độ chính xác hỗn hợp int8_float16 (~40% ít bộ nhớ, độ chính xác tuyệt vời · được khuyến nghị)",
+  "清空畫面紀錄": "Lịch sử trên màn hình rõ ràng",
+  "清除自訂": "Làm sạch tùy chỉnh",
+  "測試結果：": "Kết quả kiểm tra:",
+  "測試翻譯連線": "Kiểm tra kết nối dịch thuật",
+  "準備中": "Đang chuẩn bị",
+  "滑鼠穿透切換按鈕": "Nút chuyển đổi Nhấp xuyên qua",
+  "無 CUDA GPU 裝置": "Không có thiết bị GPU CUDA",
+  "無 NVIDIA 顯卡（內顯）": "Không có GPU NVIDIA (đồ họa tích hợp)",
+  "無法儲存": "Không thể lưu",
+  "無法匯出字幕：": "Không thể xuất phụ đề:",
+  "無法從標題取得講者時，啟用視窗畫面 OCR＋線上輔助搜尋": "Khi không thể tìm thấy người nói từ tiêu đề cửa sổ, hãy sử dụng OCR màn hình + tra cứu trực tuyến",
+  "無法讀取圖片": "Không thể đọc hình ảnh",
+  "狀態 / 下載進度": "Trạng thái / tiến độ tải xuống",
+  "狀態燈與處理進度文字": "Đèn trạng thái và văn bản tiến độ",
+  "狀態燈與進度文字": "Đèn trạng thái và văn bản tiến độ",
+  "琥珀": "Amber",
+  "琥珀錄音室 (Amber Studio)": "Studio Amber",
+  "用途說明": "Mô tả",
+  "留空＝保留原文不翻譯；或輸入希望的譯法（例如 工程驗證測試）": "Bỏ trống để giữ nguyên văn bản gốc; hoặc nhập bản dịch bạn muốn",
+  "畫面 OCR 與線上識別：": "OCR màn hình và tra cứu trực tuyến:",
+  "畫面保留句數：": "Câu được giữ trên màn hình:",
+  "當偵測到其他人接話（即使中間完全沒停頓靜音）時，視同停頓立即定稿並翻譯上一位說話者的內容。": "Khi người khác bắt đầu nói (ngay cả khi không có gián đoạn), coi đó là một gián đoạn: ngay lập tức hoàn tất và dịch lời người nói trước đó.",
+  "當字體調整模式為「全域統一縮放」時，以 80%~200% 等比放大或縮小按鈕、字幕與設定介面文字。": "Trong chế độ \"Tăng quy mô toàn cầu\", các nút tăng quy mô, phụ đề và văn bản thiết lập được tăng tỷ lệ từ 80% đến 200%.",
+  "當未開啟 LM Studio、或選擇「免費線上翻譯」時，指定要採用的免 Key 線上翻譯服務（可選智慧備援、Google GTX、Google Clients5 或 MyMemory）。": "Dịch vụ Trực tuyến miễn phí để sử dụng khi LM Studio không đang chạy hoặc đã chọn \"Trực tuyến miễn phí\" (điều chuyển linh hoạt thông minh, Google GTX, Google Clients5 hoặc MyMemory).",
+  "當音訊來源切到「麥克風」時顯示於字幕與逐字稿的名稱（預設：我 (麥克風)）。": "Tên được hiển thị trong phụ đề và bản ghi khi nguồn âm thanh là micrô (mặc định: Me (micrô)).",
+  "目前已鎖定在最上層：點擊關閉鎖定，即可恢復一般層級並參與 Windows 螢幕排列": "Luôn ở trên: nhấn để xóa luôn ở trên và trả cửa sổ về trạng thái sắp xếp bình thường cùng Windows snapping",
+  "目前已關閉最上層鎖定：點擊可鎖定主視窗永遠浮在所有視窗最上方": "Không luôn ở trên: nhấn để giữ cửa sổ chính luôn ở trên tất cả các cửa sổ khác",
+  "目前鎖定視窗：": "Cửa sổ đang khóa:",
+  "目前音訊來源：「": "Nguồn âm thanh hiện tại: “",
+  "目前顯示名稱": "Tên hiển thị hiện tại",
+  "目標句長：": "Độ dài mục tiêu:",
+  "目標程序名稱：": "Tên quy trình mục tiêu:",
+  "目標選簡中專用": "Đối với mục tiêu tiếng Trung giản thể",
+  "直接結束並關閉程式": "Rời chương trình ngay lập tức",
+  "直接結束程式": "Rời chương trình",
+  "確定": "Đồng ý",
+  "秒": "s",
+  "秒刷新一次即時原文。": "s.",
+  "秒刷新一次即時原文。\n數值越小越即時，但 CPU／GPU 負擔越高（入門電腦建議 1.2 秒以上）。": "s.\nNhỏ hơn là thời gian thực hơn nhưng tiêu tốn nhiều bộ nhớ CPU/GPU hơn (nên chọn 1,2 giây hoặc hơn trên các PC cấp cơ bản).",
+  "秒即斷句並翻譯。": "s, câu kết thúc và được dịch.",
+  "秒即斷句並翻譯。\n數值越小越靈敏（更快出字幕，但長句較易被切斷）；滾輪或 −/+ 每次 0.05 秒。": "s, câu kết thúc và được dịch.\nCàng nhỏ thì càng phản hồi tốt hơn (phụ đề xuất hiện sớm hơn, nhưng câu dài dễ bị chia ra hơn); thay đổi bằng bánh xe hoặc −/+ là 0,05 giây mỗi bước.",
+  "移除選取": "Xóa tùy chọn đã chọn",
+  "穩定防抖動（僅溢出或持續留白 3.5 秒後微調・推薦）": "Ổn định, không rung (chỉ điều chỉnh khi quá tải hoặc 3,5 giây không gian trống · khuyến nghị)",
+  "立即以目前視窗選定的翻譯引擎與來源／目的語言發送一句測試句，確認連線與品質。": "Hãy gửi một câu kiểm tra ngay với động cơ đã chọn cùng các ngôn ngữ nguồn/ngôn ngữ đích để kiểm tra kết nối và chất lượng.",
+  "立即套用目前所有修改到主視窗並儲存，同時保持設定視窗開啟。": "Áp dụng tất cả thay đổi cho cửa sổ chính và lưu, giữ cửa sổ thiết lập mở.",
+  "立即檢查更新": "Kiểm tra ngay",
+  "檢查中…": "Kiểm tra…",
+  "管理說話者與人名": "Quản lý người nói và tên",
+  "管理說話者與人名；點擊查看目前區分的說話者與人名對應": "Quản lý người nói và tên; nhấn để xem bảng phân loại người nói - tên hiện tại",
+  "簡中": "tiếng Trung giản thể",
+  "簡體中文": "Tiếng Trung giản thể",
+  "簡體中文 → 英文": "tiếng Trung giản thể → tiếng Anh",
+  "簡體中文來源專用": "Đối với các nguồn tiếng Trung giản thể",
+  "系統 Loopback 裝置：": "Thiết bị hệ thống loopback:",
+  "系統診斷：": "Chẩn đoán hệ thống:",
+  "系統音訊": "Âm thanh hệ thống",
+  "系統預設輸出 Loopback（自動追蹤耳機/喇叭，最穩定推薦）": "Vòng lặp đầu ra mặc định của hệ thống ( tự động theo tai nghe/người nói · đáng tin cậy nhất)",
+  "結束程式": "Chương trình thoát",
+  "緒": "chuỗi",
+  "線上 Google (Clients5)": "Google trực tuyến (Clients5)",
+  "線上 Google (GTX)": "Google trực tuyến (GTX)",
+  "線上 MyMemory": "MyMemory trực tuyến",
+  "線上回報頁面尚未開放。": "Báo cáo trực tuyến chưa có sẵn.",
+  "線上翻譯鏈逾時": "Dây chuyền dịch thuật trực tuyến hết thời gian",
+  "線上自動": "Trực tuyến tự động",
+  "縮到右下角工具列（系統匣）": "Giảm nhỏ xuống khay",
+  "縮小到右下角工具列（系統匣背景待命）": "Giảm nhỏ xuống khay (vẫn chạy ở nền)",
+  "縮小視窗至工作列": "Thu nhỏ xuống thanh tác vụ",
+  "繁中": "tiếng Trung phồn thể",
+  "繁體中文": "Tiếng Trung phồn thể",
+  "繁體中文 → 英文": "tiếng Trung phồn thể → Tiếng Anh",
+  "繁體中文（台灣）": "Tiếng Trung phồn thể (Đài Loan)",
+  "義大利文 (Italiano)": "Tiếng Ý (Italiano)",
+  "義大利文 → 英文": "Tiếng Ý → Tiếng Anh",
+  "義文 IT": "Tiếng Ý IT",
+  "翻譯引擎無縫切換選單": "Menu chuyển nhanh máy dịch",
+  "翻譯服務預設組：": "Dịch vụ dịch sẵn:",
+  "翻譯模型": "Mô hình dịch thuật",
+  "翻譯模型（auto=自動）：": "Mô hình dịch (auto = tự động):",
+  "翻譯目的語言：": "Ngôn ngữ đích:",
+  "翻譯過程中亦可隨時無縫切換：智慧自動／離線翻譯包／免費線上／LM Studio／Ollama": "Chuyển đổi mượt mà ngay cả khi đang dịch: Tự động thông minh / Gói ngoại tuyến / Trực tuyến miễn phí / LM Studio / Ollama",
+  "聯絡方式：": "Liên hệ:",
+  "背景不透明度：": "Độ mờ nền:",
+  "背景全部就緒，可按「▶ 開始翻譯」": "Đã sẵn sàng — nhấn \"▶ Bắt đầu\"",
+  "背景初始化中…": "Đang khởi tạo nền...",
+  "背景模型仍在準備中，請稍候…": "Mô hình nền vẫn đang được chuẩn bị, vui lòng chờ…",
+  "背景準備中…": "Đang chuẩn bị ở phía sau…",
+  "背景準備期間請稍候數秒，就緒後即可開始翻譯。": "Vui lòng chờ vài giây trong khi các thứ đang được chuẩn bị ở phía sau; bạn có thể bắt đầu khi đã sẵn sàng.",
+  "背景透視度調整條 (1%)": "Thanh trượt độ mờ nền (1%)",
+  "背景透視度：": "Độ trong suốt nền:",
+  "自動依視窗大小縮放字幕字體（更新頻率可於設定調整）": "Phụ đề phông chữ tự động thích nghi với kích thước cửa sổ (tần suất cập nhật có thể điều chỉnh trong cài đặt)",
+  "自動偵測": "Tự nhận diện",
+  "自動偵測各國語言 (Auto)": "Phát hiện ngôn ngữ tự động (Tự động)",
+  "自動儲存會議雙語逐字稿 (.md / .txt)": "Lưu bản ghi cuộc họp song ngữ tự động (.md / .txt)",
+  "自動從 Teams／Zoom／LINE／Google Meet 抓取人名": "Bắt nhặt tên tự động từ Teams / Zoom / LINE / Google Meet",
+  "自動追蹤系統預設輸出裝置": "Theo thiết bị đầu ra mặc định của hệ thống",
+  "自動追蹤系統預設麥克風": "Theo mặc định micrô của hệ thống",
+  "自動（依核心數）": "Tự động (theo số lượng cốt)",
+  "自動（有 NVIDIA GPU 用 CUDA，否則 CPU）": "Tự động (CUDA nếu có GPU NVIDIA, còn không thì CPU)",
+  "自動：依實體核心數分配並保留 1 核給會議軟體與介面；調低可讓出 CPU 給其他程式，調高可加快 CPU 辨識。": "Tự động: phân bổ theo bộ nhân vật lý, giữ 1 bộ nhân cho ứng dụng cuộc họp và giao diện người dùng; hạ mức này để giải phóng CPU cho các chương trình khác, tăng mức này để tăng tốc độ nhận diện CPU.",
+  "自由決定主視窗上方工具列要顯示或隱藏哪些按鈕與選項，保持畫面清爽或放入更多快捷控制項。": "Chọn các nút và menu nào sẽ xuất hiện trên thanh công cụ chính — giữ cho nó gọn gàng hoặc thêm nhiều phím tắt hơn.",
+  "自訂 OpenAI 相容端點": "Điểm cuối tùy chỉnh tương thích với OpenAI",
+  "自訂（保留目前各項設定）": "Tùy chỉnh (giữ cài đặt hiện tại)",
+  "自適字體按鈕": "Nút phông tự động vừa khít",
+  "自適應斷句：": "Phân chia thích ứng:",
+  "若該程式尚未開啟，會在狀態列提示並持續等待它出現。": "Nếu chương trình chưa mở, thanh trạng thái sẽ cho biết như vậy và tiếp tục chờ nó.",
+  "英文 (English)": "Tiếng Anh (Tiếng Anh)",
+  "英文 EN": "Tiếng Anh EN",
+  "英文 → 俄文": "Tiếng Anh → Tiếng Nga",
+  "英文 → 印尼文": "Tiếng Anh → Tiếng Indonesia",
+  "英文 → 德文": "Tiếng Anh → Tiếng Đức",
+  "英文 → 日文": "Tiếng Anh → Tiếng Nhật",
+  "英文 → 法文": "Tiếng Anh → Tiếng Pháp",
+  "英文 → 泰文": "Tiếng Anh → Tiếng Thái",
+  "英文 → 簡體中文": "Tiếng Anh → tiếng Trung giản thể",
+  "英文 → 繁體中文": "Tiếng Anh → tiếng Trung phồn thể",
+  "英文 → 義大利文": "Tiếng Anh → Tiếng Ý",
+  "英文 → 葡萄牙文": "Tiếng Anh → Tiếng Bồ Đào Nha",
+  "英文 → 西班牙文": "Tiếng Anh → Tiếng Tây Ban Nha",
+  "英文 → 越南文": "Tiếng Anh → Tiếng Việt",
+  "英文 → 韓文": "Tiếng Anh → Tiếng Hàn",
+  "英日／中轉英轉日": "EN↔JA / Trung bằng tiếng Anh sang tiếng Nhật",
+  "英韓／中轉英轉韓": "EN↔KO / Trung qua Anh sang Hàn",
+  "葡文": "Tiếng Bồ Đào Nha",
+  "葡文 PT": "Tiếng Bồ Đào Nha PT",
+  "葡萄牙文 (Português)": "Tiếng Bồ Đào Nha (Português)",
+  "葡萄牙文 → 英文": "Tiếng Bồ Đào Nha → Tiếng Anh",
+  "複製全部": "Sao chép tất cả",
+  "複製診斷報告": "Sao chép báo cáo chẩn đoán",
+  "西文": "Tây Ban Nha",
+  "西文 ES": "Tiếng Tây Ban Nha ES",
+  "西班牙文 (Español)": "Tiếng Tây Ban Nha (Español)",
+  "西班牙文 → 英文": "Tây Ban Nha → Anh",
+  "視窗鎖定於最上層（蓋在所有視窗上方；關閉可參與 Windows 螢幕排列）": "Giữ cửa sổ luôn ở trên (trên tất cả các cửa sổ; tắt để sử dụng Windows snapping)",
+  "視窗鎖定於最上層：": "Giữ cửa sổ luôn ở trên:",
+  "觀看 YouTube／Twitch／網頁影片且視窗標題未標明講者時，自動擷取目標視窗畫面執行本機 Windows OCR 並結合影片平台資料辨識主持／頻道主姓名。": "Khi xem video trên YouTube / Twitch / web mà tiêu đề cửa sổ không ghi tên người nói, hãy bắt máy cửa sổ, chạy OCR của Windows tại chỗ và kết hợp với dữ liệu từ nền tảng để xác định tên chủ thể / kênh.",
+  "解決長短句交替時字體忽大忽小的閃動問題：": "Ngăn chữ không nhảy giữa lớn và nhỏ khi câu dài và câu ngắn thay phiên:",
+  "記住上次來源：": "Hãy nhớ nguồn trước:",
+  "記住我的選擇，下次點擊 ✕ 時不再詢問（之後可在設定中更改）": "Hãy ghi nhớ lựa chọn của tôi và đừng hỏi lại khi nhấn ✕ (thay đổi sau đó trong cài đặt)",
+  "記憶體與精度模式：": "Chế độ trí nhớ và độ chính xác:",
+  "設定字幕與紀錄最終要翻譯成的目標語言（可隨時自由切換，亦可在主視窗工具列快速選擇）。": "phụ đề ngôn ngữ và bản ghi được dịch sang (có thể chuyển đổi bất cứ lúc nào, cũng có thể từ thanh công cụ chính).",
+  "設定特定技術詞彙、產品代號或人名翻譯規則（同時用於優化 Whisper 辨識與翻譯）：": "Các quy tắc dịch cho các thuật ngữ kỹ thuật, mã sản phẩm hoặc tên sản phẩm (cũng được dùng để cải thiện nhận diện Whisper):",
+  "設定發言者使用的語言。「自動偵測」可應付多語混合會議；指定單一語言可進一步降低辨識誤判與延遲。": "Ngôn ngữ mà người nói sử dụng. \"Phát hiện tự động\" xử lý các cuộc họp có nhiều ngôn ngữ; chọn một ngôn ngữ giúp giảm lỗi nhận diện và độ trễ.",
+  "設定選單與逐字稿視窗：": "Cửa sổ Cài đặt và bản ghi:",
+  "設定電影模式記憶的底板不透明度（出廠預設為 5%）；每次調整後自動記住。": "Độ mờ nền được ghi nhớ cho Chế độ điện ảnh (mặc định nhà sản xuất 5%); được ghi nhớ sau mỗi thay đổi.",
+  "設定點擊主視窗右上角 ✕ 按鈕時的行為：可選擇每次詢問、縮到右下角系統匣繼續待命，或直接關閉程式。": "Điều gì xảy ra khi nhấn vào ✕ ở góc trên bên phải của cửa sổ chính: hỏi mỗi lần, thu nhỏ xuống thanh tác vụ, hoặc thoát.",
+  "診斷與 Log 解析": "Chẩn đoán và phân tích lịch sử",
+  "語者標識": "Nhãn người nói",
+  "語言包名稱": "gói ngôn ngữ",
+  "語言配對徽章": "Huy hiệu ngôn ngữ cặp",
+  "語音辨識引擎：": "Máy móc nhận lời nói:",
+  "語音辨識（CPU 模式）、離線翻譯與聲紋模型可使用的總執行緒數。": "Tổng số luồng có sẵn cho nhận dạng giọng nói (chế độ CPU), dịch offline và mô hình dấu vân giọng.",
+  "說明：離線翻譯包使用 CTranslate2 + SentencePiece 本機極速直譯，免網路、免開 LM Studio。": "Chú ý: gói ngoại tuyến được dịch tại chỗ bằng CTranslate2 + SentencePiece — không cần internet và cũng không cần LM Studio.",
+  "說話者聲紋區分：": "Tách dấu vân giọng của người nói:",
+  "說話者聲紋與 Teams 人名管理": "dấu vân giọng của người nói và tên Teams",
+  "說話者與人名按鈕": "Nút người nói và tên",
+  "調整主懸浮字幕視窗深色底板的透明度（0% 完全透明背景但文字清晰 ～ 100% 全不透明深色底板，每格 1%）。": "Độ không trong của phần nền tối của cửa sổ phụ đề nổi (0% hoàn toàn trong suốt nhưng văn bản vẫn có thể đọc được ~ 100% hoàn toàn không trong, tăng 1% mỗi bước).",
+  "調整主視窗上方控制按鈕與下拉選單的文字大小。": "Kích thước văn bản của các nút điều khiển và menu ở phía trên cửa sổ chính.",
+  "調整主視窗最底端 GPU／模型與快捷鍵提示列字體大小。": "Kích thước chữ của GPU/model và thanh phím tắt ở phía dưới cửa sổ chính.",
+  "調整判斷「換另一人說話」的聲紋差異門檻；若同一人常被切半請選「保守」，若多人快速輪流插話請選「靈敏」。": "Ngưỡng khác biệt dấu vân giọng cho \"một người khác đang nói\"; chọn \"Thận trọng\" nếu có một người bị chia tách, \"Nhạy cảm\" nếu mọi người nhanh chóng ngắt lời nhau.",
+  "調整未開啟「自適字體」時原文欄的預設字體大小。": "Kích thước chữ mặc định của văn bản văn bản gốc khi \"Tự động vừa khít chữ\" được tắt.",
+  "調整未開啟「自適字體」時譯文主字幕的預設字體大小。": "Kích thước chữ mặc định của phụ đề bản dịch chính khi \"Tự động vừa khít chữ\" bị tắt.",
+  "調整本設定視窗、歷史逐字稿視窗與診斷視窗的介面字體大小。": "Kích thước phông chữ của giao diện cửa sổ thiết lập này, cửa sổ bản ghi và cửa sổ đánh giá.",
+  "請問要如何關閉「譯活」？": "Bạn muốn đóng EvoInterpreter như thế nào?",
+  "請描述：": "Vui lòng mô tả:",
+  "請直接輸入姓名，或從下方聊天軟體名單點選：": "Nhập một tên, hoặc chọn một trong danh sách ứng dụng trò chuyện bên dưới:",
+  "請至少填寫標題或描述。": "Vui lòng điền ít nhất một tiêu đề hoặc mô tả.",
+  "講話尚未結束前，每隔幾秒更新一次正在辨識的灰色預覽字幕。": "Trong khi có người vẫn đang nói, phụ đề xem trước màu xám được nhận diện cập nhật bao nhiêu lần (giây).",
+  "講話未停頓時也預覽翻譯（建議僅雲端快速 API 時勾選）": "Xem trước các bản dịch trước khi người nói dừng lại (khuyến nghị chỉ với các API đám mây nhanh)",
+  "講話還在進行中即同步呼叫翻譯；本機小型模型若負載較高不建議勾選，以免延遲正式定稿句。": "Dịch trong khi lời nói vẫn đang diễn ra; không được khuyến nghị cho các mô hình nội bộ nhỏ khi đang chịu tải, vì có thể làm chậm các câu đã hoàn thiện.",
+  "謝謝你的回報！描述越具體越容易修正。自動附上的診斷資訊與 log 已遮蔽個人資料（金鑰、Email、使用者與電腦名稱、路徑、視窗標題、講話內容），可按「預覽」確認。": "Cảm ơn bạn đã báo cáo! Càng chi tiết thì việc khắc phục sẽ dễ hơn. Phần phân tích và nhật ký được ẩn đi (phím, email, tên người dùng và PC, đường dẫn, tiêu đề cửa sổ, giọng nói) — nhấn \"Xem trước\" để kiểm tra.",
+  "譯法填入與原文相同（翻譯時保留這個詞不翻）": "Dùng chính thuật ngữ đó làm bản dịch (để nó không được dịch)",
+  "譯法：": "Dịch:",
+  "變更後會在下次載入模型時生效（辨識模型會自動重新載入）。": "Hiệu lực từ lần tiếp theo khi một mô hình được tải (mô hình ngôn ngữ tự động tải lại).",
+  "越南文 (Tiếng Việt)": "Tiếng Việt",
+  "越南文 → 英文": "Tiếng Việt → Tiếng Anh",
+  "越文": "Việt Nam",
+  "越文 VI": "Tiếng Việt VI",
+  "透過 Windows UI Automation 即時讀取 Microsoft Teams／Zoom／LINE／Google Meet 正在發言標籤、輔助字幕人名與與會者名單，並自動對應到聲音。": "Đọc được ai đang phát biểu, tên chú thích và danh sách người tham gia từ Microsoft Teams / Zoom / LINE / Google Meet thông qua Windows UI Automation và ghép chúng với giọng nói.",
+  "逐字稿歷史紀錄按鈕": "Nút lịch sử bản ghi",
+  "這組語言無法互換": "Những ngôn ngữ này không thể thay thế cho nhau.",
+  "進入電影模式時是否自動啟用自適應字體填滿字幕框（預設開啟）。": "Bật tự động vừa khít phông chữ để lấp đầy hộp phụ đề khi bước vào Chế độ điện ảnh (mặc định bật).",
+  "進階（NVIDIA 顯卡・顯存 4GB 以上）": "Nâng cao (GPU NVIDIA, 4 GB VRAM trở lên)",
+  "選填：Email、LINE ID 或 GitHub 帳號，方便開發者回覆你": "Tùy chọn: email, ID LINE hoặc tài khoản GitHub để nhà phát triển có thể trả lời",
+  "選定後會嚴格鎖定該模型名稱；即使在 LM Studio 中按 Eject 卸載模型，翻譯時仍會自動重新載入您指定的同一模型，不會偷偷換成其他模型。": "Tên mô hình đã chọn bị khóa: ngay cả khi mô hình được xuất ra trong LM Studio, cùng mô hình đó sẽ được tải lại tự động để dịch, không bao giờ bị đổi thay một cách lặng lẽ.",
+  "選擇 Whisper 執行硬體：有 NVIDIA 顯示卡強烈建議選「自動」或「強制 GPU」以獲得最高即時性。": "Phần cứng cho Whisper: với GPU NVIDIA, \"Auto\" hoặc \"Force GPU\" được khuyến nghị mạnh mẽ để đạt độ trễ thấp nhất.",
+  "選擇「全域統一縮放」可用單一百分比倍率等比縮放全部 UI；選擇「個別微調」可針對各區塊微調像素。": "\"Scaling toàn cầu\" làm phẳng toàn bộ giao diện người dùng bằng một phần trăm; \"Cá nhân\" cho phép bạn điều chỉnh chi tiết từng khu vực bằng điểm ảnh.",
+  "選擇來源語音語言（自動偵測或指定單一語言）": "ngôn ngữ nguồn được nói ( tự phát hiện hoặc một ngôn ngữ cụ thể)",
+  "選擇圖片": "Chọn hình ảnh",
+  "選擇後下方各欄位會立即更新，可再自行微調；按「確定」才生效。": "Các trường dưới đây được cập nhật ngay lập tức và vẫn có thể được điều chỉnh chi tiết; những thay đổi sẽ có hiệu lực khi bạn nhấn \"Đồng ý\".",
+  "選擇目標字幕顯示語言（可即時切換）": "Ngôn ngữ hiển thị phụ đề (đổi bất cứ lúc nào)",
+  "選擇翻譯引擎來源：": "Cơ chế dịch:",
+  "選擇要匯出的逐字稿": "Chọn một bản ghi để xuất",
+  "選擇語音轉文字 (ASR) 執行方式：": "Cách hoạt động của nhận dạng giọng nói sang văn bản (ASR):",
+  "避免講者一口氣講很久時，要等整段結束才出翻譯、讀者來不及看：": "Tránh việc phải chờ một bài nói dài hoàn tất trước khi dịch, điều này khiến độc giả bị bỏ lại phía sau:",
+  "還原視窗大小": "Khôi phục kích thước",
+  "還原預設工程詞彙": "Khôi phục các thuật ngữ kỹ thuật mặc định",
+  "重新解析": "Tái phân tích",
+  "錯誤回報": "Báo cáo lỗi",
+  "鎖定最上層／關閉按鈕": "Nút nạp Luôn ở trên / tắt",
+  "鎖定視窗": "Cửa sổ khóa",
+  "鎖定視窗於最上層（浮在影片／會議上方）": "Luôn ở trên (trôi trên các video / cuộc họp)",
+  "長句自動提早斷句（講話不停時，在換氣或短句間隙就先翻譯）": "Phân chia các câu dài ngay từ đầu (dịch tại những khoảng hơi thở hoặc khoảng trống giữa các cụm từ trong lúc nói liên tục)",
+  "開啟 GitHub 回報頁面並預先填好版本、硬體與主要設定（不含 API Key、檔案路徑或視窗標題）。": "Mở trang thắc mắc GitHub đã được điền sẵn với phiên bản, phần cứng và thiết lập chính (không có khóa API, đường dẫn tệp hoặc tiêu đề cửa sổ).",
+  "開啟 GitHub 新增 Issue 頁面並預填內容（需 GitHub 帳號）。": "Mở một yêu cầu từ GitHub mới với nội dung đã được điền sẵn (cần tài khoản GitHub).",
+  "開啟 Log 資料夾": "Mở thư mục nhật ký",
+  "開啟儲存資料夾": "Mở thư mục lưu trữ",
+  "開啟完整設定選單（模型 / 語言 / 皮膚主題 / 電影模式 / 字體）": "Mở tất cả thiết lập (mô hình / ngôn ngữ / giao diện / Chế độ điện ảnh / phông chữ)",
+  "開啟後切換為無邊框電影字幕條（預設底板 5% 透明、顯示 2 句、開啟自適字體、關閉講者名稱並常駐顯示電影工具列），可拖曳至任一螢幕或影片上。": "Chuyển sang thanh phụ đề rạp chiếu phim không viền (phần nền 5%, 2 dòng, phông chữ tự động vừa khít bật, tên người nói tắt, thanh công cụ rạp chiếu phim hiển thị) mà bạn có thể kéo lên màn hình hoặc video nào đó.",
+  "開啟後會自動依據視窗寬高與保留句數調整字幕字級填滿視窗，不必手動反覆調整字體大小。": "Tự động điều chỉnh phông phụ đề để lấp đầy cửa sổ dựa trên kích thước của nó và các câu đã được giữ nguyên, vì vậy bạn không cần phải liên tục điều chỉnh nó.",
+  "開啟後滑鼠可直接穿透點擊底部視窗（全域快捷鍵 Ctrl+Alt+T）": "Nhấn chuột sẽ chuyển sang cửa sổ bên dưới (phím tắt toàn cầu Ctrl+Alt+T)",
+  "開啟支持開發頁面。": "Mở trang hỗ trợ.",
+  "開啟自動紀錄 Log、原生崩潰傾印與 Windows 事件解析報告，協助排查問題。": "Mở nhật ký tự động, các bản phân tích crash gốc và phân tích sự kiện Windows để hỗ trợ khắc phục sự cố.",
+  "開啟設定選單（自訂電影模式工具列顯示項目與皮膚）": "Mở thiết lập (chọn các mục thanh công cụ điện ảnh và giao diện)",
+  "開啟雙語逐字稿歷史紀錄視窗": "Mở lịch sử bản ghi song ngữ",
+  "開啟離線翻譯語言包管理（檢視容量 MB、下載進度或刪除語言包）": "Quản lý gói dịch vụ ngoại tuyến (kích thước theo MB, tiến độ tải xuống, xóa)",
+  "開始或暫停即時語音辨識與翻譯": "Bắt đầu hoặc tạm dừng nhận dạng giọng nói và dịch",
+  "開始翻譯": "Bắt đầu dịch",
+  "關於與支持": "Về và Hỗ trợ",
+  "關閉": "Đóng",
+  "關閉或縮到右下角系統匣": "Đóng hoặc thu vào khay hệ thống",
+  "關閉視窗選項": "Tùy chọn đóng cửa sổ",
+  "附上最近的 log（已遮蔽個人資料，協助找出原因）": "Gắn các bản ghi log gần đây (dữ liệu cá nhân đã bị ẩn; giúp tìm ra nguyên nhân)",
+  "附上診斷資訊（版本、作業系統、硬體、主要設定）": "Gắn thông số kỹ thuật (phiên bản, hệ điều hành, phần cứng, thiết lập chính)",
+  "附件：": "Tệp đính kèm:",
+  "限制並記憶電影模式同時顯示 1～3 句字幕（出廠預設為 2 句）。": "Hạn chế và ghi nhớ số phụ đề mà Chế độ điện ảnh hiển thị cùng lúc, 1–3 (mặc định nhà sản xuất là 2).",
+  "雙語（譯文在上、原文在下）": "Hai ngôn ngữ (bản dịch trên, văn bản gốc dưới)",
+  "離線 NLLB-200": "Không kết nối NLLB-200",
+  "未載入": "chưa tải",
+  "頻譜聲紋備援": "điều kiện dự phòng phổ",
+  "CPU int8": "CPU int8",
+  "支援單向或搭配英繁包自動轉譯": "Một hướng, hoặc được truyền tự động qua gói tiếng Anh - tiếng Trung phồn thể",
+  "刪除": "Xóa",
+  "離線 NMT": "NMT ngoại tuyến",
+  "離線包未下載": "gói ngoại tuyến chưa được tải xuống",
+  "離線翻譯": "Dịch ngoại tuyến",
+  "離線翻譯語言包管理（NMT 本機離線引擎）": "Gói dịch offline (máy nén NMT địa phương)",
+  "雲端 LLM 端點所需金鑰；本機 LM Studio / Ollama 或免費線上服務可留空。": "Chìa khóa cho điểm cuối LLM đám mây; để trống nếu dùng LM Studio / Ollama tại máy hoặc các dịch vụ Trực tuyến miễn phí.",
+  "雲端 OpenAI 相容 STT（如 Groq Whisper API）": "STT tương thích Cloud OpenAI (ví dụ: Groq Whisper API)",
+  "雲端 STT API": "API Cloud STT",
+  "雲端 STT API Key：": "Chìa khóa API Cloud STT:",
+  "雲端 STT Base URL：": "URL cơ sở Cloud STT:",
+  "雲端 STT 模型：": "Mô hình Cloud STT:",
+  "雲端 STT 模式需要填入 API Key。": "Chế độ Cloud STT yêu cầu một API Key.",
+  "雲端語音辨識需要 API Key": "Nhận dạng giọng nói Cloud cần một khóa API",
+  "電影字幕中文字級（12～64 px，可直接輸入）。": "Kích thước phụ đề cho bản dịch (12–64 px, nhập giá trị).",
+  "電影字幕中文字級（12～64 px，可直接輸入）。\n手動指定後會自動關閉「🔠 自適」；原文字級自動依比例縮放。": "Kích thước phụ đề cho bản dịch (12–64 px, nhập giá trị).\nBật thủ công sẽ tắt \"🔠 Tự động vừa khít\"; văn bản gốc được phân chia tỷ lệ theo.",
+  "電影模式字體自適應開關（預設開啟並自動記憶）": "Chữ tự động vừa khít trong Chế độ điện ảnh (mặc định bật, được ghi nhớ)",
+  "電影模式預設開啟自適應字體": "Chữ tự động vừa khít được bật theo mặc định trong Chế độ điện ảnh",
+  "電影模式顯示控制工具列（預設開啟，確保快速調整）": "Hiện thanh công cụ điều khiển trong Chế độ điện ảnh (mặc định bật để điều chỉnh nhanh)",
+  "電影模式顯示講者／使用者名稱（預設關閉）": "Hiển thị tên người nói / người dùng trong Chế độ điện ảnh (tắt mặc định)",
+  "電影模式背景透明度：": "Độ trong suốt nền phim:",
+  "電影模式顯示句數：": "Các câu thoại trong phim được hiển thị:",
+  "電腦等級 Profile：": "Hồ sơ cấp PC:",
+  "霜白": "Frost",
+  "靈敏（高：快速捕捉短插話與換手）": "Nhạy cảm (cao: bắt được những câu nói nhanh và chuyển tiếp)",
+  "靜謐松青 (Botanical Sage)": "Lá trà thực vật",
+  "韓文": "Hàn",
+  "韓文 (한국어)": "Hàn ngữ",
+  "韓文 KO": "Tiếng Hàn KO",
+  "韓文 → 英文": "Hàn → Tiếng Anh",
+  "音訊、辨識與語者": "Âm thanh, nhận dạng và người nói",
+  "音訊來源切換選單": "Menu chuyển nhanh nguồn âm thanh",
+  "音訊來源選單": "Menu nguồn âm thanh",
+  "音訊擷取來源：": "Nguồn thu âm:",
+  "預覽將送出的內容": "Xem trước về những gì sẽ được gửi",
+  "類型：": "Loại:",
+  "顯示偵測模型清單或連線測試回傳的譯文結果。": "Hiển thị danh sách mô hình được phát hiện hoặc bản dịch trả về từ bài kiểm tra kết nối.",
+  "麥克風": "Micro",
+  "麥克風本人名稱：": "Tên người nói micro",
+  "麥克風裝置：": "Thiết bị micrô:",
+  "麥克風輸入 (自己說話中翻英/測試用)": "Nhập microphone (lời nói của bạn, Trung Quốc→Anh → thử nghiệm)",
+  "點擊可解除鎖定並恢復系統音訊": "Nhấn để mở khóa và quay lại âm thanh hệ thống",
+  "點擊指派或修改語者名稱": "nhấn để gán hoặc đổi tên người nói",
+  "點擊查看目前區分的說話者與人名對應": "Nhấn để xem bản đồ liên kết người nói - tên hiện tại",
+  "點此開啟下載頁面（執行 QuickUpdate 即可更新）": "Nhấn để mở trang tải xuống (chạy QuickUpdate để cập nhật)",
+  "點選字幕中的詞（可連續點選多個組成詞彙），再按 Enter 加入：": "Nhấn vào các từ trong phụ đề (nhấn nhiều lần để tạo thành một thuật ngữ), sau đó nhấn Enter để thêm:",
+  "（舊版 .txt 逐字稿沒有精確起訖時間，每句長度依下一句開始時間推估）": "(Bản ghi Legacy .txt không có thời điểm bắt đầu/tiêu diệt chính xác; thời lượng của từng dòng được ước tính từ thời điểm bắt đầu của dòng tiếp theo.)",
+  "）。若需切換來源或翻譯引擎，直接從上方群組工具列切換即可無縫生效。": "). Để thay đổi nguồn hoặc động cơ dịch, hãy sử dụng các nhóm thanh công cụ ở trên — những thay đổi sẽ áp dụng ngay lập tức.",
+  "）｜拖曳視窗任意處移動": ") | Kéo đến bất kỳ vị trí nào để di chuyển cửa sổ",
+  "＋ 新增詞條": "＋ Thêm thuật ngữ",
+  "－ 刪除選取列": "－ Xóa hàng đã chọn",
+  "🅰 字型選擇 (預設)": "🅰 Chọn phông (mặc định)",
+  "🌐 全語言萬用離線直譯包 (NLLB-200 600M INT8)": "🌐 Gói ngoại tuyến toàn bộ ngôn ngữ (NLLB-200 600M INT8)",
+  "⛔ 已停止支援": "⛔ Không còn được hỗ trợ",
+  "在主視窗工具列最右邊顯示「📚」按鈕：先在字幕裡用滑鼠反白要查的字或片語，按一下就用瀏覽器開線上字典。": "Hiển thị nút “📚” ở cuối bên phải thanh công cụ chính: chọn một từ hoặc cụm từ trong phụ đề, sau đó nhấp vào để mở một từ điển trực tuyến trong trình duyệt của bạn.",
+  "於電影字幕工具列最右邊顯示「📚」按鈕：先在字幕裡用滑鼠反白要查的字或片語，按一下就用瀏覽器開線上字典。": "Hiển thị nút “📚” ở cuối phải của thanh công cụ rạp chiếu phim: chọn một từ hoặc cụm từ trong phụ đề, sau đó nhấp vào để mở một từ điển trực tuyến trong trình duyệt của bạn.",
+  "已停止支援：不會再用來翻譯，可以刪除釋放磁碟空間": "Không còn được hỗ trợ: không còn dùng để dịch; xóa nó để giải phóng dung lượng ổ đĩa",
+  "🎙 正在即時監聽「": "🎙 Nghe trực tiếp \"",
+  "🎨 介面皮膚主題：": "🎨 Giao diện:",
+  "🎨 介面皮膚快速切換鈕": "🎨 Nút chuyển nhanh giao diện",
+  "🎨 切換介面皮膚": "🎨 Giao diện Switch",
+  "🎨 北歐霜白": "🎨 Băng giá Bắc Âu",
+  "🎨 曜石演播": "🎨 Hắc diện thạch",
+  "🎨 極簡影院": "🎨 Rạp tối giản",
+  "🎨 琥珀錄音": "🎨 Hổ phách",
+  "🎨 皮膚快速切換": "🎨 Thay đổi nhanh giao diện",
+  "🎨 靜謐松青": "🎨 Xanh thông dịu",
+  "🎬 電影模式": "🎬 Chế độ phim",
+  "🎬 電影模式專屬設定與工具列顯示項目（獨立記憶・僅「恢復全域預設」時還原預設）": "🎬 Cài đặt Chế độ điện ảnh và các mục thanh công cụ (được ghi nhớ riêng; chỉ có thể khôi phục bằng \"Khôi phục mặc định toàn cục\")",
+  "🎬 電影模式已就緒 — 直接按住拖曳任意處移動，或於上方工具列點 ▶ 開始翻譯": "🎬 Chế độ điện ảnh sẵn sàng — kéo đến bất kỳ vị trí nào để di chuyển, hoặc nhấn ▶ trên thanh công cụ để bắt đầu",
+  "🎬 電影模式按鈕": "🎬 Nút Chế độ điện ảnh",
+  "🎬 電影模式監聽中（": "🎬 Nghe Chế độ điện ảnh",
+  "🎬 電影模式（極簡透明條狀字幕框，可縮放至 340×64 並拖曳到任何螢幕畫面）": "🎬 Chế độ điện ảnh (thanh phụ đề trong suốt tối thiểu, có thể điều chỉnh kích thước xuống tới 340×64 và có thể di chuyển lên trên màn hình bất kỳ)",
+  "🎬 電影模式（獨立字幕條）": "🎬 Chế độ điện ảnh (thanh phụ đề độc lập)",
+  "🎬 電影模式：": "🎬 Chế độ điện ảnh:",
+  "🎯 準心鎖定視窗按鈕": "🎯 Nút khóa cửa sổ Crosshair",
+  "🎯 鎖定指定視窗聲音（配合主視窗 🎯 準心拖曳選擇）": "🎯 Đóng vào âm thanh của một cửa sổ cụ thể (kéo 🎯 hồng tâm trong cửa sổ chính)",
+  "🎯 鎖定視窗": "🎯 Khóa cửa sổ",
+  "🐙 在 GitHub 送出": "🐙 Gửi lên GitHub",
+  "GitHub 暫時限制查詢次數，請稍後再試": "GitHub hiện đang giới hạn tốc độ yêu cầu; vui lòng thử lại sau.",
+  "無法解析最新版本號": "Không thể đọc số phiên bản mới nhất",
+  "尚未設定 GitHub repo": "Không có kho lưu trữ GitHub nào được cấu hình",
+  "打開看到 404 表示你還沒加入這個專案：請改按「另存回報包」。": "Trang 404 có nghĩa là bạn chưa tham gia dự án này: hãy dùng \"Lưu tập hợp báo cáo\" thay thế.",
+  "🐞 回報問題 / 建議": "🐞 Báo cáo vấn đề / góp ý",
+  "👁 預覽內容": "👁 xem trước",
+  "👤 名稱：開": "👤 Tên: bật",
+  "👤 名稱：關": "👤 Tên: tắt",
+  "👤 講者／使用者名稱開關 (預設)": "👤 Bật tắt người nói / tên người dùng (mặc định)",
+  "👥 語者": "👥 người nói",
+  "👥 語者聲紋管理按鈕": "👥 Nút quản lý dấu vân giọng của người nói",
+  "💡 將滑鼠移到任一設定選項或按鈕上方，即可跳出浮動說明氣泡並於此顯示詳細定義。": "💡 Hãy di chuột qua bất kỳ thiết lập hay nút nào để xem một bong bóng trợ giúp nổi lên và mô tả đầy đủ của nó ở đây.",
+  "💧 透視調整條 (1%・預設)": "💧 Đường opacity (1% · mặc định)",
+  "💾 另存回報包 (.zip)": "💾 Lưu tập tin báo cáo (.zip)",
+  "📋 複製診斷資訊": "📋 Chép chẩn đoán",
+  "📌 置頂": "📌 Luôn trên",
+  "📌 置頂中": "📌 Đang ghim",
+  "📌 置頂鎖定按鈕 (預設)": "📌 Nút đính trên cùng (mặc định)",
+  "📌 鎖定最上層顯示": "📌 Luôn ở trên",
+  "📎 加入圖片…": "📎 Thêm hình ảnh…",
+  "📜 紀錄": "📜 Lịch sử",
+  "📜 逐字稿紀錄按鈕": "📜 Nút lịch sử bản ghi",
+  "📝 顯示句數切換 (1~3 句・預設)": "📝 Bộ chuyển số câu (1–3 · mặc định)",
+  "📦 管理離線語言包": "📦 Quản lý gói ngôn ngữ ngoại tuyến",
+  "📦 離線包": "📦 gói ngoại tuyến",
+  "📦 離線語言包管理按鈕": "📦 Nút gói ngôn ngữ ngoại tuyến",
+  "📦 離線語言包管理鈕": "📦 Nút gói ngôn ngữ ngoại tuyến",
+  "📷 擷取字幕視窗": "📷 Phần cửa sổ phụ đề",
+  "🔁 原文更新週期 (預設)": "🔁 Thời gian làm mới văn bản gốc (mặc định)",
+  "🔄 檢查更新": "🔄 Kiểm tra các bản cập nhật",
+  "🔄 版本更新": "🔄 Cập nhật",
+  "🔄 立即掃描視窗名單": "🔄 Đang quét danh sách cửa sổ",
+  "🔍 偵測硬體並建議": "🔍 Phát hiện phần cứng và đề xuất",
+  "🔒 解鎖": "🔒 Mở khóa",
+  "🔓 滑鼠穿透按鈕 (預設)": "🔓 Nút Nhấp xuyên qua (mặc định)",
+  "🔓 穿透": "🔓 Xuyên chuột",
+  "🔠 自適": "🔠 Tự vừa",
+  "🔠 自適字體按鈕 (預設)": "🔠 Nút phông tự động vừa khít (mặc định)",
+  "🔢 字級輸入 (預設)": "🔢 Nhập kích thước phông (mặc định)",
+  "🧰 顯示工具列": "🧰 Hiện thanh công cụ",
+  "🧰 顯示電影字幕工具列": "🧰 Hiển thị thanh công cụ phụ đề rạp chiếu phim",
+  "🧹 清除本場聲紋記憶": "🧹 Xóa dấu vân giọng của phiên này",
+  "🩺 檢視自動 Log 與崩潰／卡頓診斷解析": "🩺 Xem nhật ký tự động và phân tích lỗi / đóng băng",
+  "• 定稿的譯文不會再變動；原文仍會持續更新到整句結束。": "• Bản dịch cam kết không bao giờ thay đổi; văn bản gốc tiếp tục được cập nhật cho đến khi câu kết thúc.",
+  "• 某一段在連續兩次辨識都相同、並以逗號或句號結尾時，就先定稿並翻譯。": "• Khi một cụm từ được nhận diện giống hệt hai lần liên tiếp và kết thúc bằng dấu phẩy hoặc dấu chấm, nó sẽ được ghi vào bản dịch ngay lập tức.",
+  "⇄ 語言互換按鈕 (預設)": "⇄ Nút thay đổi ngôn ngữ (mặc định)",
+  "⇄ 語言互換按鈕": "⇄ Nút thay đổi ngôn ngữ",
+  "⏱ 停頓靈敏度": "⏱ Độ nhạy dừng",
+  "於電影字幕工具列顯示 ⇄ 按鈕，一鍵互換來源與目標語言（英→中 ⇄ 中→英）。": "Hiển thị nút ⇄ trên thanh công cụ của phim để đổi ngôn ngữ nguồn và ngôn ngữ đích chỉ bằng một cú nhấp (EN→ZH ⇄ ZH→EN).",
+  "於電影字幕工具列顯示「🔓 穿透」切換按鈕（也可用 Ctrl+Alt+T）。": "Hiển thị tùy chọn \"🔓 Nhấp xuyên qua\" trên thanh công cụ của cinema (hoặc nhấn Ctrl+Alt+T).",
+  "講到一半就先翻譯已講完的子句（逗號、句號處），同一句的譯文一段段接上": "Dịch các cụm từ đã hoàn thành (dưới dấu phẩy và dấu chấm) trong khi người nói vẫn đang nói; bản dịch câu ngày càng được hoàn thiện từng phần một",
+  "逐段定稿：": "Đã cam kết tiến triển:",
+  "長句不必等整句講完才出翻譯：": "Câu dài không còn phải đợi đến cuối mới được dịch nữa:",
+  "🅰 字型選擇": "🅰 Chọn phông",
+  "👤 講者／使用者名稱開關": "👤 Chuyển đổi người nói / tên người dùng",
+  "📌 置頂鎖定按鈕": "📌 Nút luôn ở trên",
+  "🔁 原文更新週期": "🔁 Khoảng thời gian làm mới văn bản gốc",
+  "🔓 滑鼠穿透按鈕": "🔓 Nút Nhấp xuyên qua",
+  "🔠 自適字體按鈕": "🔠 Nút phông tự động vừa khít",
+  "首次設定精靈": "Trình hướng dẫn thiết lập",
+  "🧭 首次設定精靈": "🧭 Trình tạo thiết lập",
+  "🧭 重新執行首次設定精靈": "🧭 Chạy công cụ hướng dẫn thiết lập lại",
+  "重新選擇用途、語言與離線包並測試收音。會關閉設定視窗（尚未按「套用」的變更不會儲存）。": "Chọn mục sử dụng, ngôn ngữ và gói ngoại tuyến một lần nữa rồi kiểm tra âm thanh. Đóng Cài đặt (những thay đổi chưa được áp dụng sẽ bị loại bỏ).",
+  "介面語言：": "Ngôn ngữ giao diện:",
+  "略過，稍後再設定": "Skip, sắp xếp sau",
+  "上一步": "Lùi",
+  "下一步": "Tiếp theo",
+  "完成": "Hoàn tất",
+  "你主要想用來做什麼？": "Bạn chủ yếu sẽ dùng nó để làm gì?",
+  "依用途套用合適的顯示方式，之後隨時可在工具列或 ⚙ 設定調整。": "Chúng tôi sẽ chọn một thanh công cụ phù hợp cho bạn sử dụng. Bạn có thể thay đổi nó bất cứ lúc nào trong thanh công cụ hoặc ⚙ Cài đặt.",
+  "🎧  開會": "🎧  Các cuộc họp",
+  "Teams、Zoom、Google Meet 等線上會議": "Teams, Zoom, Google Meet và các cuộc họp trực tuyến khác",
+  "翻譯對方說的話，並顯示講者名稱": "Dịch những gì người khác nói và hiển thị tên người nói",
+  "🎬  看影片": "🎬  Video",
+  "YouTube、串流影音、線上課程": "YouTube, phát trực tuyến, khóa học trực tuyến",
+  "使用精簡半透明的電影模式": "Sử dụng Chế độ điện ảnh nhỏ gọn, trong suốt",
+  "🔁  雙向對話（對方＋我）": "🔁  Cuộc trò chuyện hai chiều (họ + tôi)",
+  "對方的話翻給我看、我說的話翻給對方": "Lời của họ được dịch thành lời tôi, lời tôi được dịch thành lời họ",
+  "要翻譯什麼語言？": "Những ngôn ngữ nào?",
+  "選擇對方說的語言與你想看的字幕語言。": "Chọn ngôn ngữ đang được nói và ngôn ngữ mà bạn muốn có phụ đề.",
+  "對方說的語言：": "Ngôn ngữ được nói:",
+  "翻譯成：": "Dịch sang:",
+  "翻譯引擎：智慧自動": "Cơ chế dịch: Tự động thông minh",
+  "翻譯引擎維持目前設定，可在 ⚙ 設定變更。": "Công cụ dịch giữ thiết lập hiện tại của bạn (thay đổi trong ⚙ Cài đặt).",
+  "✅ 需要的離線翻譯包已安裝。": "✅ Các gói ngoại tuyến cần thiết đã được cài đặt.",
+  "斷網或線上服務暫時失敗時仍可翻譯；在背景下載，不影響使用。": "Giữ chức năng dịch khi không kết nối mạng hoặc khi các dịch vụ trực tuyến bị ngắt. Tải xuống ngầm trong nền mà không làm gián đoạn bạn.",
+  "收音測試": "Kiểm tra âm thanh",
+  "確認程式聽得到聲音。": "Hãy đảm bảo ứng dụng có thể nghe âm thanh.",
+  "🔊 電腦播放的聲音（對方）": "🔊 Âm thanh máy tính (chúng)",
+  "🎙 麥克風（我）": "🎙 Micro (tôi)",
+  "🔔 播放測試音": "🔔 Nghe thử âm thanh",
+  "🎧 請戴耳機：雙向對話會同時收對方的聲音與你的麥克風，用喇叭外放時麥克風會收到對方的聲音，造成重複翻譯。": "🎧 Vui lòng đeo tai nghe: chế độ hai chiều sẽ nghe cả phía bên kia và micrô của bạn. Với người nói, micrô của bạn sẽ thu được giọng của họ và nó sẽ được dịch lại hai lần.",
+  "🎧 建議戴耳機。請播放一段有人說話的影片或加入會議，看到下方音量條跳動就表示收音正常。": "🎧 Khuyến nghị dùng tai nghe. Chạy video có giọng nói hoặc tham gia cuộc họp; nếu thanh mức bên dưới di chuyển, việc thu âm hoạt động.",
+  "請播放聲音，或按「播放測試音」…": "Chạy một đoạn âm thanh, hoặc nhấn \"Chơi âm thanh kiểm tra\"...",
+  "請對著麥克風說幾句話…": "Hãy nói vài từ vào micrô của bạn…",
+  "✅ 有收到聲音，收音正常": "✅ Âm thanh đã nhận được, việc ghi lại hoạt động tốt",
+  "✅ 離線翻譯包已下載完成": "✅ gói ngoại tuyến đã tải xuống",
+  "離線翻譯包已就緒": "Gói ngoại tuyến sẵn sàng",
+  "離線翻譯包下載失敗": "Việc tải gói ngoại tuyến thất bại",
+  "✅ 設定完成，按 ▶ 開始翻譯": "✅ Cài đặt hoàn tất. Nhấn ▶ để bắt đầu dịch",
+  "⛔ 已強制中斷翻譯 — 所有音訊擷取與進行中翻譯已立即終止": "⛔ Công cụ dịch dừng — việc ghi tất cả âm thanh và dịch trong quá trình diễn ra đều ngay lập tức dừng lại",
+  "⛔ 已強制中斷翻譯": "⛔ Lực dịch chuyển dừng lại",
+  "⛔ 正在強制中斷翻譯…": "⛔ Dịch ngắt do Force...",
+  "對方": "Họ",
+  "我": "Tôi",
+  "雙向對話": "hai chiều",
+  "• 雙向對話：系統音訊（對方）依設定方向翻譯，麥克風（我）自動反向翻譯給對方；建議戴耳機。": "• Cuộc trò chuyện hai chiều: âm thanh hệ thống (chúng) được dịch theo hướng đã định, micrô (tôi) được dịch ngược lại cho chúng; khuyến nghị dùng tai nghe.",
+  "↺ 全部恢復預設快捷鍵": "↺ Đặt tất cả phím tắt về mặc định",
+  "⛔ 強制中斷翻譯": "⛔ Dừng dịch chuyển bằng lực",
+  "「雙向對話」模式下字幕卡與逐字稿顯示的講者標籤（對方＝系統音訊、我＝麥克風），並以不同顏色區分。": "Nhãn của người nói được hiển thị trên thẻ phụ đề và trong bản ghi ở chế độ hai chiều (them = âm thanh hệ thống, me = micrô), mỗi nhãn có màu riêng.",
+  "並丟棄與對方最近 12 秒內說過內容高度相似的句子。戴耳機最可靠。": "và phát ra những câu rất giống với những gì họ đã nói trong 12 giây qua. Đeo tai nghe là cách đáng tin nhất.",
+  "互換來源與目標語言": "Đổi ngôn ngữ nguồn và ngôn ngữ đích",
+  "停用這個快捷鍵（不向 Windows 註冊）。": "Tắt phím tắt này (chưa được đăng ký với Windows).",
+  "其他：右鍵點字幕卡片，可從該句點選詞彙加入專有名詞。": "Ngoài ra: nhấn chuột phải vào thẻ phụ đề để chọn từ trong đó cho bảng thuật ngữ.",
+  "切換滑鼠穿透": "Bật/tắt Nhấp xuyên qua chuột",
+  "切換雙向對話（對方＋我）": "Bật/tắt cuộc trò chuyện hai chiều (họ + tôi)",
+  "切換電影模式": "Bật/tắt Chế độ điện ảnh",
+  "對方：": "Họ:",
+  "我：": "Tôi:",
+  "強制中斷": "Dừng mạnh",
+  "強制中斷目前辨識與翻譯": "Định vị và dịch hiện tại bằng cách dừng mạnh",
+  "強制立即中斷目前所有辨識與翻譯": "Ngay lập tức dừng hoàn toàn mọi việc nhận diện và dịch.",
+  "快捷鍵": "Phím tắt",
+  "快速加入專有名詞": "Từ trong bảng thuật ngữ Quick-add",
+  "不使用": "Không có",
+  "於電影字幕工具列顯示「🔓 穿透」切換按鈕（也可用全域快捷鍵）。": "Hiển thị tùy chọn \"🔓 Nhấp xuyên qua\" trên thanh công cụ của Cinema (hoặc sử dụng phím tắt toàn cầu).",
+  "清除": "Rõ",
+  "用喇叭外放時，對方的聲音會被麥克風收進去而被誤當成「我」說的話。": "Với người nói, giọng của họ được thu bởi micro của bạn và bị nhầm thành những gì bạn đã nói.",
+  "穿透": "Xuyên chuột",
+  "解除穿透": "Tắt xuyên chuột",
+  "設定視窗開著時全域快捷鍵暫停作用，按「套用」或「確定」後生效。": "Phím tắt toàn cầu bị dừng trong khi cài đặt đang mở; những thay đổi có hiệu lực sau khi áp dụng hoặc OK.",
+  "開啟後滑鼠可直接穿透點擊底部視窗": "Hãy để các cú nhấp chuột của chuột truyền sang cửa sổ bên dưới.",
+  "開啟後：對方說話期間（含 0.6 秒尾音）暫停處理麥克風，同時講話時以對方優先；": "Khi bật: micrô bị tạm dừng trong lúc họ nói (cộng thêm 0,6 giây), và họ có ưu tiên nếu cả hai đều nói;",
+  "開始／暫停": "Bắt đầu/Tạm dừng",
+  "開始／暫停翻譯": "Bắt đầu / dừng dịch",
+  "防回音：對方說話時暫停麥克風，並丟棄與對方剛說過內容相似的句子": "Echo guard: dừng micrô trong lúc họ nói và bỏ các câu giống những gì họ vừa nói",
+  "隱藏": "ẩn",
+  "隱藏／顯示字幕視窗": "Ẩn / hiển thị cửa sổ phụ đề",
+  "雙向對話標籤：": "Nhãn hai chiều:",
+  "雙向對話防回音：": "Bảo vệ phản hồi hai chiều:",
+  "預設": "Mặc định",
+  "顯示 / 隱藏字幕視窗": "Hiện / ẩn cửa sổ phụ đề",
+  "點一下欄位，直接按下想要的組合鍵即可（需搭配 Ctrl、Alt 或 Win；F13～F24 可單獨使用）。": "Nhấp vào một trường và nhấn tổ hợp phím bạn muốn (phải bao gồm Ctrl, Alt hoặc Win; có thể dùng riêng các phím từ F13 đến F24).",
+  "點擊快速鍵": "Nhấn phím tắt",
+  "📘 加入專有名詞": "📘 Thêm từ trong bảng thuật ngữ",
+  "🔁 雙向對話": "🔁 Hai chiều",
+  "🔁 雙向對話（對方＋我）": "🔁 Cuộc trò chuyện hai chiều (họ + tôi)",
+  "🔁 雙向對話（系統音訊＝對方、麥克風＝我，各自反向翻譯）": "🔁 Cuộc trò chuyện hai chiều (âm thanh hệ thống = họ, micrô = tôi, mỗi người dịch cho đối phương theo hướng ngược lại)",
+  "✅ 所有快捷鍵都可以使用": "✅ Tất cả phím tắt đều có sẵn",
+  "快捷鍵無法使用": "Phím tắt không khả dụng",
+  "已關閉雙向對話": "Cuộc trò chuyện hai chiều đã tắt",
+  "🔁 已切換為雙向對話（對方＋我）": "🔁 Đã chuyển sang cuộc trò chuyện hai chiều (họ + tôi)",
+  "系統音訊＝對方、麥克風＝我，字幕以標籤與顏色區分（建議戴耳機）": "Âm thanh hệ thống = chúng, micrô = tôi; phụ đề được đánh dấu và mã màu (khuyến nghị dùng tai nghe)",
+  "需搭配 Ctrl、Alt 或 Win 鍵": "Cần Ctrl, Alt hoặc Win",
+  "無法辨識的按鍵": "khóa không được nhận",
+  "預設音訊裝置已移除，正在重新連接…": "Thiết bị âm thanh mặc định đã được gỡ xuống, đang kết nối lại…",
+  "偵測到新的音訊裝置，正在連接…": "Thiết bị âm thanh mới được phát hiện, đang kết nối…",
+  "系統音訊：等待音訊裝置連線…（接上後會自動恢復）": "Âm thanh hệ thống: đang chờ thiết bị âm thanh… (tiếp tục khi được kết nối tự động)",
+  "麥克風：等待音訊裝置連線…（接上後會自動恢復）": "Microphone: đang chờ thiết bị âm thanh… ( tự động tiếp tục khi kết nối)",
+  "🛟 自動恢復": "🛟 Khôi phục tự động",
+  "音訊中斷": "Âm thanh bị gián đoạn",
+  "音訊已中斷超過 30 秒仍未恢復，請檢查耳機或音訊裝置是否已連線。": "Âm thanh đã bị gián đoạn hơn 30 giây. Vui lòng kiểm tra xem tai nghe hoặc thiết bị âm thanh của bạn đã được kết nối chưa.",
+  "自動恢復紀錄：尚無（音訊中斷、睡眠喚醒、停擺時會自動恢復並記錄）": "Nhật ký khôi phục tự động: chưa có (lỗi âm thanh bị ngắt, trạng thái ngủ/đi thức và tình trạng gián đoạn được khôi phục và ghi lại tự động)",
+  "💤 電腦已從睡眠喚醒，正在重新連接音訊…": "💤 Khởi động lại từ trạng thái ngủ, kết nối lại âm thanh…",
+  "音訊裝置中斷": "Cài đặt thiết bị âm thanh bị vô hiệu",
+  "睡眠喚醒": "ngủ/mở mắt",
+  "停擺救回": "Giải cứu stall",
+  "Teams 重開": "Các đội khởi động lại",
+  "音訊裝置中斷、電腦睡眠喚醒、有聲音卻沒有辨識結果、Teams 重開時會自動接回並記錄原因與秒數（logs\\recovery.jsonl）。": "Âm thanh được kết nối lại tự động sau khi thiết bị bị mất kết nối, nghỉ ngơi/đi ngủ, kết quả âm thanh không được nhận diện, hoặc khởi động lại Teams; mỗi lần khôi phục đều được ghi nhật ký với lý do và thời gian (logs/recovery.jsonl).",
+  "智慧自動（AI 離線翻譯優先 → LM Studio / Ollama → 線上或離線翻譯）": "Tự động thông minh (Dịch ngoại tuyến bằng AI trước → LM Studio / Ollama → dịch trực tuyến hoặc dịch ngoại tuyến)",
+  "離線翻譯（已下載的 AI 離線翻譯或語言包・完全免連網）": "Dịch ngoại tuyến bằng AI (tải Dịch ngoại tuyến bằng AI hoặc gói · hoàn toàn ngoại tuyến)",
+  "• 智慧自動：已下載 AI 離線翻譯就優先使用；否則偵測 LM Studio / Ollama 本機模型，若未啟動則自動改用下方選定的免設定線上翻譯。": "• Tự động thông minh: sử dụng Dịch ngoại tuyến bằng AI nếu đã tải xuống; nếu không thì dùng mô hình LM Studio/Ollama tại chỗ khi đang chạy, còn lại là dịch vụ trực tuyến không cần cài đặt được chọn ở bên dưới.",
+  "已下載 AI 離線翻譯就優先用它；否則偵測到本機 LM Studio／Ollama 就用本機模型，再來是免費線上翻譯；斷網或線上失敗時改用離線包。": "Sử dụng Dịch ngoại tuyến bằng AI trước khi tải xuống; nếu không thì dùng mô hình LM Studio/lõi của bản địa, sau đó là Dịch trực tuyến miễn phí; gói ngoại tuyến sẽ chiếm ưu tiên khi dịch vụ ngoại tuyến hoặc trực tuyến thất bại.",
+  "AI 離線翻譯 (Hy-MT3)": "Dịch ngoại tuyến bằng AI (Hy-MT3)",
+  "🧠 AI 高品質離線翻譯（Hy-MT3）": "🧠 Dịch ngoại tuyến bằng AI chất lượng cao (Hy-MT3)",
+  "全語言互譯，品質勝過 Google 翻譯；有 NVIDIA 顯卡每句約 0.2 秒": "Dịch giữa tất cả các ngôn ngữ, tốt hơn Google Translate; khoảng 0,2 giây mỗi câu với card đồ họa NVIDIA",
+  "⚠ AI 離線翻譯無法啟動，改用其他翻譯引擎（詳情見 log）": "⚠ Dịch ngoại tuyến bằng AI không thể bắt đầu; đang sử dụng bộ máy dịch khác (xem nhật ký)",
+  "🧠 AI 離線翻譯啟動中，就緒前先用其他翻譯引擎…": "🧠 Bắt đầu Dịch ngoại tuyến bằng AI; đang sử dụng một động cơ khác cho đến khi sẵn sàng…",
+  "品質勝過免費線上翻譯、完全離線；偵測到 NVIDIA 顯卡，每句約 0.2 秒。下載期間先用其他翻譯。": "Tốt hơn cả dịch Trực tuyến miễn phí và hoàn toàn ngoại tuyến; phát hiện GPU NVIDIA, khoảng 0,2 giây mỗi câu. Các động cơ khác được sử dụng trong quá trình tải xuống.",
+  "沒有偵測到 NVIDIA 顯卡：要用 CPU 執行，每句約 1.5 秒以上，速度不夠時會自動改用其他翻譯。": "Không phát hiện GPU NVIDIA: chạy trên CPU trong vòng 1,5 giây hoặc hơn mỗi câu; các engine khác sẽ được sử dụng tự động nếu quá chậm.",
+  "✅ AI 高品質離線翻譯已安裝。": "✅ Dịch ngoại tuyến bằng AI chất lượng cao đã được cài đặt.",
+  "正在解壓縮推論程式…": "Đọc chương trình suy luận…",
+  "⚠ AI 離線翻譯意外結束，改用其他翻譯引擎（下一句會自動重啟一次）": "⚠ Dịch ngoại tuyến bằng AI đã ngừng bất ngờ; đang sử dụng động cơ khác (động cơ này tự động khởi động lại sau đó)",
+  "正在驗證語言包…": "Xác minh gói ngôn ngữ…",
+  "語言包缺少 metadata.json": "Gói ngôn ngữ thiếu metadata.json",
+  "推論程式壓縮檔缺少 llama-server.exe": "Lưu trữ chương trình suy luận đang thiếu llama-server.exe",
+  "✏️ 改名…": "✏️ Thay tên…",
+  "🔗 合併到…": "🔗 Hòa vào…",
+  "同一個人被拆成兩個語者時，把這位併到另一位（之後的句子也會算同一人）": "Khi một người được chia thành hai người nói, hãy hợp nhất người này vào người kia (các câu tiếp theo được tính là cùng một người)",
+  "📝 會後摘要…": "📝 Tóm tắt cuộc họp…",
+  "用已設定的本機 LLM 或雲端 API 整理會議重點、決議與待辦；送到雲端前每次都會先問": "Sử dụng LLM tại chỗ hoặc API đám mây đã cấu hình để liệt kê những điểm nổi bật, quyết định và công việc cần làm; hỏi lại mỗi lần trước khi gửi bất cứ thứ gì đến đám mây",
+  "選擇要摘要的逐字稿": "Chọn một bản ghi để tóm tắt",
+  "逐字稿 (*.jsonl *.txt)": "Bản ghi (*.jsonl *.txt)",
+  "傳送到雲端？": "Gửi lên đám mây?",
+  "會議內容會離開這台電腦，並依該服務的條款處理。要繼續嗎？": "Nội dung cuộc họp sẽ rời khỏi máy tính này và được xử lý theo điều khoản của dịch vụ đó. Tiếp tục?",
+  "（每次產生摘要都會再問一次）": "(Bạn sẽ được yêu cầu mỗi lần bạn tạo báo cáo tóm tắt)",
+  "會後摘要需要一個大型語言模型，但目前沒有找到可用的：": "Tóm tắt cuộc họp cần một mô hình ngôn ngữ lớn, nhưng hiện tại không có mô hình nào sẵn có:",
+  "• 本機：開啟 LM Studio 或 Ollama 並載入模型（資料不離開電腦），或": "• Nơi: mở LM Studio hoặc Ollama và tải một mô hình (dữ liệu vẫn ở trên máy tính này), hoặc",
+  "• 雲端：在「設定 → 翻譯」選 OpenAI／Gemini 等並填 API 金鑰，或在語音辨識填 Groq／OpenAI 金鑰。": "• Cloud: trong Cài đặt → Dịch chọn OpenAI / Gemini v.v., và nhập một khóa API, hoặc nhập khóa Groq / OpenAI để nhận dạng giọng nói.",
+  "設定好之後再按一次「📝 會後摘要…」。": "Sau đó nhấn \"📝 Tóm tắt cuộc họp...\" một lần nữa.",
+  "會後摘要": "Tóm tắt cuộc họp",
+  "這份逐字稿沒有可摘要的句子。": "Bản ghi này không có câu nào để tóm tắt.",
+  "無法讀取逐字稿": "Không thể đọc bản ghi",
+  "會後摘要失敗": "Tóm tắt cuộc họp thất bại",
+  "摘要沒有完成：": "Tóm tắt chưa hoàn thành:",
+  "LLM 回傳空白內容": "LLM đã trả về một câu trả lời rỗng",
+  "模型只回了思考過程，沒有寫出摘要（推理模型）。請在 LM Studio／Ollama 改用一般的指令模型。": "Mô hình chỉ trả về lý do của nó và không viết bất kỳ tóm tắt nào (mô hình lý luận). Vui lòng chuyển sang mô hình hướng dẫn thông thường trong LM Studio/Ollama.",
+  "✅ 沒有其他翻譯可用，先用 AI 離線翻譯（在這台電腦上比較慢）": "✅ Hiện không có cách nào khác có thể dịch chính xác được; đang sử dụng Dịch ngoại tuyến bằng AI (trên máy tính này chạy chậm)",
+  "AI 離線翻譯正在啟動，請稍候": "Dịch ngoại tuyến bằng AI đang bắt đầu, vui lòng chờ",
+  "⚠ AI 離線翻譯正在啟動，請稍候": "⚠ Dịch ngoại tuyến bằng AI đang bắt đầu, vui lòng chờ",
+  "顯示卡記憶體不足，可能被其他程式佔用": "Bộ nhớ đồ họa không đủ, có thể đang được các chương trình khác sử dụng",
+  "⚠ 顯示卡記憶體不足，可能被其他程式佔用": "⚠ Bộ nhớ đồ họa không đủ, có thể đang được các chương trình khác sử dụng",
+  "原因不明": "Lý do không rõ",
+  "⚠ 原因不明": "⚠ Lý do không rõ",
+  "選擇逐字稿…": "Chọn bản ghi…",
+  "改用其他場會議的逐字稿匯出字幕": "Xuất phụ đề từ bản ghi cuộc họp khác",
+  "逐字稿：還沒有（開始翻譯後會自動產生）": "Bản ghi: chưa có (được tạo tự động khi bạn bắt đầu dịch)",
+  "匯出字幕": "Xuất phụ đề",
+  "還沒有逐字稿可以匯出（開始翻譯後會自動產生）。": "Chưa có bản ghi để xuất (một bản ghi được tạo tự động khi bạn bắt đầu dịch).",
+  "已鎖定最上層（點擊取消）": "Đang luôn ở trên (bấm để tắt)",
+  "鎖定最上層（浮在影片／會議上方）": "Luôn ở trên (nổi trên video / cuộc họp)",
+  "📖 原文開關 (預設)": "📖 Bộ chuyển đổi văn bản gốc (mặc định)",
+  "於電影字幕工具列顯示「原文」按鈕，一鍵切換是否顯示外語原文（關閉後只顯示譯文，倍速看片更好讀）。": "Hiển thị nút \"Văn bản gốc\" trên thanh công cụ của rạp chiếu để bật tắt dòng ngôn ngữ nguồn (tắt = chỉ dịch, dễ đọc hơn khi tốc độ phát cao).",
+  "📖 原文：開": "📖 Bản gốc: bật",
+  "📖 原文：關": "📖 Bản gốc: tắt",
+  "目前顯示外語原文：點擊改成只顯示譯文": "Hiện văn bản gốc: nhấn để chỉ hiển thị bản dịch",
+  "目前只顯示譯文：點擊恢復顯示外語原文": "Chỉ hiển thị bản dịch: nhấn để lại hiển thị văn bản gốc",
+  "收起整條電影工具列（不是隱藏原文；要只看譯文請按「📖 原文」）。滑鼠移入視窗右上角或從系統匣可隨時恢復": "Ẩn thanh công cụ toàn bộ của rạp chiếu phim (điều này không ẩn văn bản gốc; dùng \"📖 Văn bản gốc\" chỉ để dịch). Khiến nó trở lại từ góc trên bên phải hoặc khay",
+  "原": "Gốc",
+  "講到完整子句就先預覽翻譯（橘字），翻好後變白字": "Xem trước từng mệnh đề đã hoàn thiện ngay lập tức (màu cam), chuyển sang màu trắng khi được dịch",
+  "只有新的一段子句（逗號、句號處）或很長沒停的句子才送去預翻譯，不會每次辨識都翻。": "Chỉ một điều khoản mới (ở dạng dấu phẩy hoặc dấu chấm) hoặc một câu dài không bị ngắt quãng được gửi để xem trước, chứ không phải mọi kết quả nhận diện.",
+  "• 只用在不按次計費的引擎：AI 離線翻譯、離線包、LM Studio／Ollama、免費線上翻譯。": "• Chỉ với các engine không tính phí theo yêu cầu: Dịch ngoại tuyến bằng AI, gói ngoại tuyến, LM Studio / Ollama, dịch Trực tuyến miễn phí.",
+  "• 付費雲端 API 不會預翻譯（避免多花錢）；勾了上面「未停頓也預覽翻譯」時改用那個模式。": "• API đám mây trả phí không bao giờ có xem trước (để tránh chi phí thêm); nếu tùy chọn \"Xem trước bản dịch trước các khoảng dừng\" ở trên được chọn, thì sẽ sử dụng chế độ đó thay thế.",
+  "每句至少顯示到讀完才換下一句（依語速自動調整，講太快時暫時多一行）": "Giữ mỗi dòng cho đến khi có thể đọc được (thích ứng với tốc độ nói; thêm một dòng tạm thời khi lời nói quá nhanh)",
+  "翻譯剛出來就被下一句擠掉時打開：每句至少留 1.2 秒以上（句子越長留越久），": "Bật nếu bản dịch biến mất ngay khi xuất hiện: mỗi dòng giữ ít nhất 1,2 giây (dòng dài hơn sẽ giữ lâu hơn),",
+  "看影片開倍速（例如 1.75 倍）時自動縮短；講太密時舊句子暫時淡淡地多留一行，絕不落後超過一句。": "Ngắn hơn khi xem video ở tốc độ cao hơn (ví dụ 1.75x); khi lời nói quá dày đặc, dòng trước đó sẽ bị mờ trong chốc lát, không bao giờ để lại hơn một dòng sau.",
+  "同一人很快接著講的短句合併成一句顯示": "Hợp các câu ngắn do cùng một người nói lặp lại liên tiếp",
+  "同一位講者 1 秒內接著講的短句（例如「好。」「我們開始吧。」）合併成一張字幕卡，減少畫面跳動。": "Câu ngắn từ cùng người nói trong vòng 1 giây (ví dụ: \"Được.\" \"Chúng ta bắt đầu.\") chia một thẻ, nên màn hình lướt ít hơn.",
+  "原文顏色導讀：剛辨識到的字全亮、較舊的字半透明": "Hướng dẫn đọc nguồn: những từ được công nhận mới nhất sáng sủa, những từ cũ đã phai nhạt",
+  "原文跟著講者講到哪亮到哪：最新辨識到的幾個字全亮，之前的字半透明，方便對照聽到的位置。預設關閉。": "Dòng nguồn sáng lên khi người nói nói: những từ mới nhất rực rỡ và những từ cũ đã nhạt dần, nên bạn có thể theo dõi chúng đang ở đâu. Tắt mặc định.",
+  "管理學到的修正…": "Quản lý các sửa đổi đã học…",
+  "學到的修正（v3.15）：": "Sửa đổi học được (v3.15):",
+  "右鍵字幕卡選「修正這句」改過的錯字與譯法會記下來，之後自動套用；在這裡查看、刪除或全部清除。只存在這台電腦，不會上傳。": "Những lỗi chính tả và bản dịch mà bạn sửa bằng cách nhấn chuột phải › Sửa câu này được ghi nhớ và tự động áp dụng từ đó trở đi. Xem, xóa hoặc dọn chúng ở đây. Chỉ lưu trên máy tính này, không bao giờ tải lên.",
+  "修正這句字幕": "Sửa phụ đề này",
+  "直接改錯字或譯法，EI 會記住你的修正，之後自動套用（只存在這台電腦）。": "Sửa lỗi chính tả hoặc bản dịch trực tiếp. EI ghi nhớ việc bạn sửa và áp dụng tự động từ nay về sau (được lưu chỉ trên máy tính này).",
+  "原文：": "văn bản gốc:",
+  "譯文：": "Dịch:",
+  "要記住的修正：": "Những điều cần ghi nhớ về sửa đổi:",
+  "（還沒有修改）": "(chưa có gì thay đổi)",
+  "加入專有名詞…": "Thêm vào bảng thuật ngữ…",
+  "從這句挑詞加進詞彙表：辨識時會優先聽成這個詞，翻譯時照你指定的譯法": "Chọn các từ trong câu này để vào bảng thuật ngữ: nhận diện ưu ái chúng và dịch sử dụng cách diễn đạt của bạn",
+  "學到的修正…": "Điều chỉnh đã học…",
+  "套用並記住": "Áp dụng và nhớ",
+  "學到的修正": "Sửa đổi học được",
+  "右鍵字幕卡選「修正這句」時記住的內容；只存在這台電腦，不會上傳。": "Điều gì được ghi nhớ từ chuột phải › Sửa câu này. Chỉ lưu trên máy tính này, không bao giờ tải lên.",
+  "類型": "Chọn",
+  "原本": "Là",
+  "改成": "Bây giờ",
+  "刪除選取": "Xóa đã chọn",
+  "全部清除": "Xóa tất cả",
+  "確定要清除所有學到的修正嗎？這個動作不能復原。": "Xóa tất cả các sửa đổi đã học? Việc này không thể hoàn tác được.",
+  "辨識修正": "Khắc phục nhận diện",
+  "翻譯記憶": "Bộ nhớ dịch",
+  "譯文用詞": "Câu văn dịch",
+  "不用了": "Không cần",
+  "加入": "Thêm",
+  "常聽到的縮寫與會議名單上的名字，建議加入專有名詞": "Đề xuất thêm các từ viết tắt thường dùng và tên danh sách cuộc họp vào bảng thuật ngữ",
+  "會議中同一個縮寫或英文名字出現 3 句以上、或 Teams 名單上的名字還不在專有名詞時，字幕區上方會出現一次建議，按「加入」就好；按「不用了」以後不再建議這個詞。": "Khi cùng một viết tắt hoặc tên tiếng Anh xuất hiện trong 3+ câu, hoặc tên đội hình Teams chưa có trong bảng thuật ngữ, một đề xuất duy nhất sẽ xuất hiện phía trên phụ đề. Nhấn Thêm để thêm; Không cảm ơn sẽ ngừng đưa ra từ đó.",
+  "👍 翻得好": "👍 Dịch tốt",
+  "👎 翻得不好（會後校對優先看）": "👎 Dịch sai (đã kiểm tra đầu tiên trong Hiệu đính)",
+  "✏ 修正這句…": "✏ Sửa câu này…",
+  "✏ 修正這句…（講完才能改）": "✏ Sửa câu này… (sau khi hoàn thành)",
+  "📘 加入專有名詞…": "📘 Thêm vào bảng thuật ngữ…",
+  "👍 已記下": "👍 Ghi nhận",
+  "👎 已標記，會後校對會優先看這句": "👎 Đã đánh dấu; Hiệu đính sẽ kiểm tra câu này trước tiên",
+  "常誤聽為：": "Thường nghe nhầm là:",
+  "選填：辨識常聽錯成什麼，用逗號分隔（例如 Ava、阿佛）": "Tùy chọn: nhận thức thường được nghe thay vào đó, cách nhau bởi dấu phẩy (ví dụ: Ava)",
+  "之後辨識出這些寫法會自動改成上面的專有名詞（只存在這台電腦，可在設定「管理學到的修正」刪除）": "Từ nay, các cách viết này sẽ được thay đổi thành thuật ngữ trên (chỉ lưu trên máy tính này; xóa chúng ở Cài đặt › Quản lý các sửa đổi đã học)",
+  "跟專有名詞一樣": "Giống như thuật ngữ",
+  "太長": "quá dài",
+  "中文至少要 2 個字": "Tiếng Trung cần ít nhất 2 ký tự",
+  "一般小寫英文字需要上下文（請照字幕上的寫法，或用右鍵「修正這句」）": "Một từ thường viết thường cần ngữ cảnh (hãy nhập nó theo cách xuất hiện trong phụ đề, hoặc dùng chuột phải › Sửa câu này)",
+  "會後校對": "Hiệu đính",
+  "校對完成，沒有找到明確的錯誤。": "Hiệu đính hoàn tất; không tìm thấy lỗi rõ ràng nào.",
+  "AI 找到下面這些可能聽錯／翻錯的句子。勾選要記住的（預設只勾你會議中標 👎 的），EI 之後會自動套用；只存在這台電腦。": "AI đã tìm thấy những câu có thể nghe nhầm hoặc dịch sai. Đánh dấu những câu cần ghi nhớ (chỉ những câu bạn đã đánh dấu 👎 sẽ được đánh dấu mặc định); EI sẽ áp dụng chúng tự động. Chỉ lưu trên máy tính này.",
+  "記住": "Giữ",
+  "原文 → 改成": "văn bản gốc → đã chỉnh sửa",
+  "譯文 → 改成": "Dịch → đã chỉnh sửa",
+  "原因": "Lý do",
+  "全選": "Chọn tất cả",
+  "產生會議摘要": "Tạo Tóm tắt cuộc họp",
+  "開始": "Bắt đầu",
+  "再試一次用顯示卡辨識…": "Một lần nữa đang thử nhận diện card đồ họa…",
+  "背景全部就緒（顯示卡暫時不能用，語音辨識先用 CPU），可按「▶ 開始翻譯」": "Mọi thứ đã sẵn sàng (lá cổng đồ họa hiện tại không khả dụng, nên nhận diện sử dụng CPU); nhấn \"▶ Bắt đầu\"",
+  "顯示卡暫時不能用，改用 CPU 辨識…": "Card đồ họa hiện không khả dụng; đang dùng CPU để nhận diện…",
+  "語音辨識改用 CPU": "Nhận diện lời nói chuyển sang CPU",
+  "⚠ 顯示卡暫時不能用（可能是顯示卡記憶體被其他程式占滿，例如 LM Studio），語音辨識先用 CPU，會比較慢。關掉占用顯示卡的程式後，停止再開始翻譯就會改回顯示卡。": "⚠ Card đồ họa hiện tại không khả dụng (bộ nhớ của nó có thể đã đầy do một chương trình khác, ví dụ LM Studio), vì vậy nhận diện sẽ sử dụng CPU và sẽ chậm hơn. Đóng chương trình sử dụng card đồ họa, sau đó dừng và bắt đầu dịch để chuyển lại.",
+  "🤖 會議助理": "🤖 Trợ lý cuộc họp",
+  "🤖 會議助理（重點與待辦）": "🤖 Trợ lý cuộc họp (điểm chính và các điểm hành động)",
+  "會議進行中整理重點與待辦，一鍵複製到 Teams／Email": "Thu thập các điểm chính và các điểm hành động trong cuộc họp; sao chép sang Teams/Email chỉ với một cú nhấp.",
+  "會議助理 — 重點與待辦": "Trợ lý cuộc họp — điểm chính và các điểm hành động",
+  "會議進行中，用你已設定的 AI（本機 LM Studio／Ollama，或雲端 API）每隔一陣子整理重點與待辦。只整理這場會議，不會自動寄出任何東西。": "Trong cuộc họp, AI mà bạn đã thiết lập (LM Studio tại chỗ/Ollama hoặc API trên đám mây) thường xuyên tóm tắt các điểm chính và các điểm hành động. Chỉ sử dụng cuộc họp này, và không có gì được gửi tự động.",
+  "會議中自動整理": "Tóm tắt tự động trong cuộc họp",
+  "立即整理": "Tóm tắt ngay bây giờ",
+  "把還沒整理的句子馬上整理一次": "Tóm tắt các câu chưa được đưa vào ngay lập tức",
+  "複製到 Teams": "Sao chép cho Teams",
+  "複製成有標題和項目符號的格式，到 Teams 聊天或 Outlook 直接貼上": "Sao chép với tiêu đề và dấu gạch ngang; dán trực tiếp vào trò chuyện Teams hoặc Outlook",
+  "寄 Email…": "Email…",
+  "開啟郵件程式的新郵件（主旨與內容已填好），不會自動寄出": "Mở một tin nhắn mới trong ứng dụng email của bạn với tiêu đề và nội dung đã được điền; không có gì được gửi tự động.",
+  "複製純文字": "Sao chép thành văn bản đơn giản",
+  "勾選上面開始整理": "Đánh dấu ô ở trên để bắt đầu",
+  "還沒有內容。會議中累積幾句話後會自動整理；也可以按「立即整理」。": "Chưa có gì. Nó tự động tóm tắt sau vài câu; bạn cũng có thể nhấn \"Tóm tắt ngay\".",
+  "還沒有內容。": "Chưa có gì cả.",
+  "已複製，到 Teams 或 Outlook 按 Ctrl+V 貼上": "Đã sao chép; nhấn Ctrl+V trong Teams hoặc Outlook để dán",
+  "已複製純文字": "Sao chép thành văn bản đơn giản",
+  "內容太長放不進郵件連結：已複製，在新郵件裡按 Ctrl+V 貼上": "Quá dài để làm liên kết email: đã sao chép; nhấn Ctrl+V trong tin nhắn mới",
+  "找不到預設的郵件程式：內容已複製，請貼到郵件裡": "Không tìm thấy ứng dụng thư thoại mặc định: đã sao chép; dán vào email",
+  "會議助理需要一個大型語言模型，但目前沒有找到可用的：開啟 LM Studio 或 Ollama 並載入模型（資料不離開電腦），或在「設定 → 翻譯」選 OpenAI／Gemini 等並填 API 金鑰。": "Trợ lý cuộc họp cần một mô hình ngôn ngữ lớn, nhưng không có mô hình nào sẵn có: LM Studio mở hoặc Ollama và tải một mô hình (dữ liệu vẫn ở trên chiếc PC này), hoặc chọn OpenAI/Gemini, v.v. trong Cài đặt › Dịch và nhập mã API.",
+  "已暫停": "Đang tạm dừng",
+  "沒有同意送到雲端，會議助理沒有開": "Gửi lên đám mây chưa được phê duyệt, vì vậy Trợ lý cuộc họp đã tắt",
+  "這場會議沒有同意送到雲端，會議助理沒有開": "Gửi lên đám mây không được phê duyệt cho cuộc họp này, vì vậy Trợ lý cuộc họp đang tắt",
+  "整理中…": "Tóm lại…",
+  "這次整理失敗（模型沒有照格式回答），下次會再試": "Cập nhật này thất bại (mô hình không trả lời theo định dạng mong đợi); nó sẽ thử lại lần sau",
+  "逐字稿中心": "Trung tâm bản ghi",
+  "🗂 逐字稿中心": "🗂 Trung tâm bản ghi",
+  "過去的會議一場一場列出來：跨場搜尋、複製（可不含時間）、匯出 Word／雙語字幕": "Các cuộc họp trước từng lần một: tìm kiếm trên các cuộc họp, sao chép (tùy chọn, có thể không có thời gian đánh dấu), xuất Word / phụ đề hai ngôn ngữ",
+  "搜尋所有會議：原文、譯文、講者都找（空白分開＝每個詞都要有；繁簡都可以）": "Tìm kiếm tất cả cuộc họp: văn bản gốc, bản dịch và người nói (tách bằng khoảng trống = mọi từ phải xuất hiện)",
+  "🔍 搜尋": "🔍 Tìm kiếm",
+  "重新整理": "Làm mới",
+  "開啟資料夾": "Mở thư mục",
+  "雙語": "Hai ngôn ngữ",
+  "內容：": "Nội dung:",
+  "含時間": "Giờ đánh dấu",
+  "含講者": "người nói",
+  "📋 複製這場": "📋 Chép cuộc họp này",
+  "📄 匯出 Word…": "📄 Xuất Word…",
+  "🎬 匯出字幕 .srt…": "🎬 Chuyển phụ đề sang định dạng .srt…",
+  "📋 複製原文": "📋 Sao chép văn bản gốc",
+  "📋 複製譯文": "📋 Sao chép dịch vụ",
+  "📋 複製雙語": "📋 Sao chép song ngữ",
+  "📋 已複製": "📋 Đã sao chép",
+  "精簡": "Tối thiểu",
+  "會議": "Hội nghị",
+  "完整": "Đầy đủ",
+  "出廠預設": "Mặc định nhà máy",
+  "自訂（目前的勾選）": "Tùy chỉnh (tick hiện tại)",
+  "⚡ 工具列一鍵設定：": "⚡ Bản thiết lập thanh công cụ:",
+  "一次決定主視窗與電影模式工具列要顯示哪些按鈕：精簡＝只留開始翻譯一定會用到的；會議＝加上講者、鎖定視窗、翻譯引擎、置頂、穿透；完整＝全部顯示；出廠預設＝跟新安裝一樣。選了之後下面的勾選仍可再微調（會顯示「自訂」）。": "Chọn các nút mà thanh công cụ cửa sổ chính và thanh công cụ điện ảnh hiển thị cùng một lúc: Minimal = chỉ những gì bạn cần để bắt đầu dịch; Meeting = thêm người nói, khóa cửa sổ, động cơ dịch, luôn ở trên cùng và Nhấp xuyên qua; Full = mọi thứ; Mặc định nhà sản xuất = giống như khi cài mới. Bạn vẫn có thể điều chỉnh chi tiết các ô đánh dấu bên dưới (hiển thị dưới dạng Tùy chỉnh).",
+  "中文": "Người Trung Quốc",
+  "英文": "Tiếng Anh",
+  "雙向對話時把我說的話用英文念進 Teams（本機 Kokoro 語音，不上網）": "Trong hai chiều chat, hãy nói lời của tôi vào Teams bằng tiếng Anh (âm thanh Kokoro địa phương, ngoại tuyến)",
+  "🔊 念給對方聽（英文語音）": "🔊 Đọc cho đối phương",
+  "• 沒裝 VB-CABLE：從喇叭播放，Teams 分享畫面時勾選「包含電腦音效」對方才聽得到。": "• Không có VB-CABLE: phát lên các thiết bị người nói của bạn; chúng chỉ nghe được nếu bạn chia màn hình trên Teams với tùy chọn \"Include computer sound\".",
+  "• 裝了免費的 VB-CABLE：語音念到「CABLE Input」，Teams 的麥克風選「CABLE Output」；": "• Với VB-CABLE miễn phí: giọng nói được dẫn đến \"CABLE Input\"; chọn \"CABLE Output\" làm micro trong Teams;",
+  "下載／管理語音包": "Tải xuống / quản lý gói giọng nói",
+  "取得 VB-CABLE（免費虛擬麥克風）": "Đăng ký VB-CABLE (micro phản hồi ảo miễn phí)",
+  "同時把你的真麥克風轉送過去，對方照常聽得到你本人（念的時候只送語音）。要開著本 App 才有轉送。": "  Microphone thực của bạn cũng được chuyển tiếp, nên họ vẫn nghe thấy bạn (chỉ có giọng nói khi đang nói). Việc chuyển tiếp chỉ hoạt động khi ứng dụng này đang mở.",
+  "念出我最新一句（英文語音給對方聽）": "Nói câu cuối cùng của tôi (giọng Anh cho họ)",
+  "念給對方聽：": "Đọc cho đối phương:",
+  "念給對方聽：念出我最新一句的英文": "Đọc cho đối phương: nói theo tiếng Anh của câu gần đây nhất của tôi",
+  "念給對方聽：把我說的話用英文語音念進 Teams（本機語音，不上網）": "Đọc cho đối phương: nói lời của tôi trong Teams bằng giọng Anh (giọng địa phương, ngoại tuyến)",
+  "我說完一句就自動念（關閉時按 🔊 或快捷鍵才念）": "Nói tự động sau mỗi câu của tôi (nếu không thì nhấn 🔊 hoặc phím tắt)",
+  "按工具列 🔊、設定快捷鍵或右鍵字幕卡「🔊 念給對方聽」念出最新一句；也可以設成說完自動念。": "Nhấn 🔊 trên thanh công cụ, phím tắt, hoặc nhấp chuột phải vào một thẻ → \"🔊 Đọc cho đối phương\" để nói câu mới nhất; hoặc nói tự động.",
+  "用 VB-CABLE 時把我的麥克風也轉送過去（對方照常聽得到我本人說話）": "Với VB-CABLE, tôi cũng có thể phát âm thanh micrô của mình (họ vẫn nghe tôi nói).",
+  "第一次使用要下載語音包（約 124 MB，只下載一次）。": "Lần đầu tiên, tải về gói giọng nói (~124 MB, một lần).",
+  "自動念：": "Tự động nói:",
+  "試聽": "xem trước",
+  "語音包與虛擬麥克風：": "Gói giọng nói & micrô ảo:",
+  "語音與語速：": "Giọng nói và tốc độ:",
+  "雙向對話時，把「我」說的話翻成的英文用本機 Kokoro 語音念出來，送進 Teams：": "Trong hai chiều chat, bản dịch tiếng Anh của những gì tôi nói được phát bằng giọng Kokoro địa phương vào Teams:",
+  "麥克風轉送：": "Đẩy mic:",
+  "🔊 念給對方聽還沒開：到 ⚙ 設定 →「音訊、辨識與語者」開啟": "🔊 Đọc cho đối phương đang tắt: bật nó trong ⚙ Cài đặt → \"Âm thanh, nhận dạng & người nói\"",
+  "🔊 請先下載「念給對方聽（英文語音）」語音包": "🔊 Đầu tiên hãy tải gói \"Đọc cho đối phương (Giọng Anh)\"",
+  "🔊 還沒有可以念的英文句子（雙向對話時念「我」說的話的英文）": "🔊 Chưa có câu tiếng Anh để nói (trong hai chiều chat, nó nói theo tiếng Anh của những gì tôi đã nói)",
+  "🔊 正在載入語音（第一次約 1 秒）…": "🔊 Đang tải giọng nói (khoảng 1 giây lần đầu)…",
+  "🔊 沒有偵測到 VB-CABLE：從喇叭播放（Teams 分享畫面時勾選「包含電腦音效」對方才聽得到）": "🔊 VB-CABLE không tìm thấy: đang phát trên người nói (chia màn hình trong Teams với \"Include computer sound\" để họ nghe được)",
+  "🔊 念給對方聽：找不到播放裝置": "🔊 Đọc cho đối phương: không có thiết bị phát lại",
+  "念給對方聽：找不到播放裝置": "Đọc cho đối phương: không có thiết bị phát lại",
+  "停止念": "Đừng nói nữa",
+  "語音包：已安裝": "Gói giọng nói: đã cài đặt",
+  "VB-CABLE：已安裝（Teams 麥克風選「CABLE Output」）": "VB-CABLE: đã được cài đặt (chọn \"CABLE Output\" làm micrô Teams)",
+  "VB-CABLE：沒有偵測到（改從喇叭播放；Teams 分享畫面時勾選「包含電腦音效」）": "VB-CABLE: không tìm thấy (được phát trên người nói; chia màn hình của bạn trong Teams với \"Đồng bộ âm thanh máy tính\")",
+  "請先下載語音包": "Trước tiên hãy tải gói giọng nói xuống",
+  "語音輸出打不開": "Không thể mở đầu ra giọng nói",
+  "試聽中…": "Đang xem trước…",
+  "女聲（美式）": "Nữ (Hoa Kỳ)",
+  "男聲（美式）": "Nam (Mỹ)",
+  "女聲（英式）": "Nữ (Vương quốc Anh)",
+  "男聲（英式）": "Nam giới (Vương quốc Anh)",
+  "語速 ": "Tốc độ ",
+  " 倍": "×",
+  "；": "; ",
+  "Teams 行程已重啟": "Các đội đã khởi động lại xử lý",
+  "找不到音訊裝置": "Không tìm thấy thiết bị âm thanh",
+  "音訊裝置開啟失敗": "Không thể mở thiết bị âm thanh",
+  "電腦睡眠喚醒": "PC tỉnh dậy từ giấc ngủ",
+  "顯卡": "GPU",
+  "LLM 輸出夾帶翻譯說明文字": "Kết quả LLM bao gồm chú thích của dịch giả",
+  "第三方授權": "Giấy phép từ bên thứ ba",
+  "開啟本程式使用的開源軟體、模型與其授權清單。": "Mở danh sách phần mềm và mô hình mã nguồn mở mà ứng dụng này sử dụng, cùng giấy phép của chúng.",
+  "LLM 沒有輸出譯文": "LLM không trả về bản dịch nào",
+  "LLM 輸出不是中文（夾帶日文假名或韓文）": "Phát sinh của LLM không phải tiếng Trung (chứa kanji Nhật hoặc Hàn)",
+  "LLM 輸出不是日文": "Phát biểu của LLM không phải tiếng Nhật",
+  "LLM 輸出不是韓文": "Kết quả LLM không phải tiếng Hàn.",
+  "LLM 輸出夾帶中日韓文字（目標不是中日韓）": "Đầu ra của LLM chứa văn bản tiếng Trung, Nhật Bản, Hàn Quốc (mục tiêu không phải CJK)",
+  "LLM 輸出夾帶前文": "Phát biểu của LLM lặp lại một câu đã từng được nói trước đó",
+  "LLM 輸出沒有翻成目標語言（整句英文）": "Đầu ra của LLM không được dịch sang ngôn ngữ đích (toàn bộ là tiếng Anh)",
+  "• 實測顯示卡功耗約從 40 W 降到 24 W（跟沒開 App 差不多），定稿延遲不變。": "• Công suất GPU đo được giảm từ khoảng 40 W xuống 24 W (khoảng tương đương khi ứng dụng bị đóng); độ trễ ở câu hoàn chỉnh không thay đổi.",
+  "• 恢復顯示後 0.5 秒內接上；隱藏期間的句子會提示「隱藏期間 N 句」，按一下在逐字稿裡看。": "• Bản ghi văn bản trực tiếp tiếp tục sau 0,5 giây khi cửa sổ được hiển thị lại; các câu từ lúc nó bị ẩn cho thấy dòng chữ \"N dòng khi bị ẩn\" — nhấp vào để xem chúng trong bản ghi.",
+  "• 雙向對話模式不省（防回音需要暫時辨識）。": "• Không được áp dụng trong chế độ hai chiều (chốt bảo vệ phản hồi cần nhận dạng trực tiếp).",
+  "字幕視窗藏到系統匣或縮小時，暫停「邊講邊出字」的暫時辨識與預翻譯，每句講完照常辨識、翻譯、存逐字稿。": "Khi cửa sổ phụ đề bị ẩn trong khay hoặc được thu nhỏ, việc nhận diện trực tiếp (trong khi nói) và dịch xem trước sẽ dừng lại; mọi câu đã hoàn thành vẫn được nhận diện, dịch và lưu vào bản ghi.",
+  "視窗隱藏或縮小時省電（只做講完一句的辨識與翻譯）": "Tiết kiệm năng lượng khi cửa sổ được ẩn hoặc giảm nhỏ (chỉ nhận diện và dịch các câu đã hoàn thành)",
+  "LLM 輸出夾帶標籤": "Đầu ra LLM chứa thẻ định dạng",
+  "チャンネル登録お願いします": "チャンネル登録お願いします",
+  "チャンネル登録よろしくお願いします": "チャンネル登録よろしくお願いします",
+  "⏲ 字幕自動消失開關": "⏲ Chỉnh sửa tùy chọn xóa phụ đề tự động",
+  "字幕自動消失秒數：": "Hủy tự động sau (giây):",
+  "於電影字幕工具列顯示「⏲ 自動消失」按鈕，一鍵開關「沒有下一句時字幕自動消失」（秒數在上方設定）。": "Hiển thị nút \"⏲ Xóa tự động\" trên thanh công cụ của rạp chiếu để bật/tắt \"Xóa phụ đề khi không có câu mới tiếp theo\" (thời gian được đặt ở trên).",
+  "最後一句出現（或更新）後過多久沒有下一句就消失，預設 6 秒。": "Bao lâu sau khi câu cuối cùng xuất hiện (hoặc được cập nhật) mà không có câu mới trước khi phụ đề hiện rõ. Mặc định 6 giây.",
+  "沒有下一句時字幕自動消失": "Hủy phụ đề khi không có câu mới tiếp theo",
+  "電影模式超過下面設定的秒數沒有下一句，畫面上的字幕自動消失（看片時對白結束不會一直留著字）；下一句一出來就照常顯示，逐字稿不受影響。": "Trong Chế độ điện ảnh, khi không có câu mới đến cho các giây được đặt bên dưới, phụ đề trên màn hình sẽ xóa (như vậy các dòng không bị lưu lại sau khi đoạn hội thoại kết thúc). Câu tiếp theo sẽ hiển thị như bình thường; bản ghi không bị ảnh hưởng.",
+  "點擊開啟：沒有下一句時字幕自動消失（秒數在設定調整）": "Nhấn để bật: xóa phụ đề khi không có câu mới tiếp theo (giây trong Cài đặt)",
+  "目前沒有下一句時字幕會自動消失：點擊關閉（秒數在設定調整）": "Phụ đề hiện đang rõ khi không có câu mới tiếp theo: nhấn để tắt (giây trong Cài đặt)",
+  "成語、英文片語差一個字時自動改回正確寫法": "Tự động sửa các cụm từ và câu tiếng Anh sai một chữ",
+  "成語／片語校正：": "Sửa idiom/phrase:",
+  "辨識結果裡差一個字的四字成語（蕩然無效 → 蕩然無存、雷利風行 → 雷厲風行），": "Sửa các thành ngữ bốn chữ tiếng Trung được nhận diện với một chữ sai (蕩然無效 → 蕩然無存, 雷利風行 → 雷厲風行),",
+  "或聽錯一個詞的英文片語（nip it in the butt → nip it in the bud）自動改回正確寫法。": "và các cụm từ tiếng Anh với một từ nghe nhầm (nip it in the butt → nip it in the bud).",
+  "全部在本機查表，不會變慢；你用「修正這句」教過的改法永遠優先。": "Chạy ở máy local mà không có độ trễ thêm; sửa những gì bạn đã dạy với \"Sửa câu này\" luôn chiến thắng.",
+  "🔎 線上查譯名": "🔎 Tìm trên mạng",
+  "到 Wikidata／維基百科查常見譯名。只會送出上面「專有名詞」那一個詞，不會送出字幕或逐字稿。": "Tìm kiếm các phiên bản hiển thị phổ biến trên Wikidata/Wikipedia. Chỉ gửi thuật ngữ trong ô trên — không bao giờ là phụ đề hay bản ghi.",
+  "查詢中…": "Nhìn lên…",
+  "查無結果，請直接輸入譯法。": "Không có kết quả. Hãy tự nhập bản dịch.",
+  "線上資料來源暫時拒絕查詢（這個網路查詢太頻繁），請稍後再試，或直接輸入譯法。": "Nguồn trực tuyến hiện đang từ chối các yêu cầu (có quá nhiều yêu cầu từ mạng này). Hãy thử lại sau, hoặc tự nhập bản dịch.",
+  "連不上線上資料來源，請確認網路，或直接輸入譯法。": "Không thể truy cập nguồn trực tuyến. Hãy kiểm tra mạng của bạn, hoặc tự nhập bản dịch.",
+  "線上資料來源回傳的內容看不懂，請直接輸入譯法。": "Nguồn trực tuyến đã trả về một thứ không ngờ tới. Hãy tự nhập bản dịch.",
+  "只能查一個詞（60 個字以內）。": "Chỉ có một từ duy nhất (tối đa 60 ký tự) có thể được tra cứu.",
+  "維基百科": "Wikipedia",
+  "最近的字幕裡像這個詞的寫法（勾選才會加進「常誤聽為」）：": "Các cách viết trong phụ đề gần đây có vẻ giống từ này (điền vào để thêm vào \"Thường nghe nhầm là\"):",
+  "看影片時，從畫面上的名牌自動填講者名字": "Khi xem video, điền tên người nói từ các tấm danh thiếp hiển thị trên màn hình.",
+  "影片名牌：": "Thẻ tên video:",
+  "新聞、訪談影片畫面上出現「職稱＋姓名」的名牌（例如「國民黨主席 鄭麗文」）時，用本機 Windows OCR 讀出來。同一位講者有兩句以上說話時畫面上都只有這張名牌，才會把名字填上；你自己取的名字不會被改。只在本機辨識、畫面不存檔、不連網；會議視窗不會辨識。需要同時開啟上面的「畫面 OCR」與「抓取聊天程式人名」。": "Khi một video tin tức hoặc phỏng vấn cho thấy thẻ tên có tiêu đề và tên (ví dụ \"Rachel Reeves, Thống đốc\"), nó được đọc bằng công nghệ OCR tích hợp của Windows trên máy tính này. Tên chỉ được nhập sau khi cùng người nói đã nói hai câu trở lên với chỉ có thẻ đó hiển thị trên màn hình; tên mà bạn tự nhập thì không bao giờ bị thay đổi. Việc nhận diện là ở phạm vi địa phương, các khung hình không được lưu và không có gì được gửi lên mạng; cửa sổ cuộc họp không bao giờ được đọc. Cần \"Screen OCR\" và \"Nhận tên từ ứng dụng trò chuyện\" ở trên.",
+  "下載辭典": "Tải sách từ điển",
+  "加專有名詞時不連網查中英對照（約 12 萬筆）；CC BY-SA 4.0；裝好約佔 21 MB": "Tìm kiếm tiếng Trung–tiếng Anh ngoại tuyến khi thêm một thuật ngữ (khoảng 120.000 mục); CC BY-SA 4.0; khoảng 21 MB trên đĩa",
+  "加專有名詞時不連網查台灣用語譯名（129 個領域、約 129 萬筆）；國家教育研究院，政府資料開放授權；裝好約佔 73 MB": "Tìm kiếm ngoại tuyến các bản dịch sử dụng Taiwan khi thêm một thuật ngữ (129 trường hợp, khoảng 1,29 triệu mục); Học viện Nghiên cứu Giáo dục Quốc gia, Giấy phép Dữ liệu Chính phủ Mở; khoảng 73 MB trên đĩa",
+  "🌐 線上再查（維基）": "🌐 Cũng hãy tìm kiếm trên mạng (Wiki)",
+  "📖 下載本機辭典後，查譯名不用連網、也比較快（國教院學術名詞＋CC-CEDICT，下載約 40 MB，裝好約佔 94 MB）。": "📖 Với các từ điển địa phương, việc tra cứu không cần mạng và nhanh hơn (NAER các thuật ngữ học thuật + CC-CEDICT, khoảng 40 MB để tải xuống, khoảng 94 MB trên đĩa).",
+  "📖 辭典：CC-CEDICT（中英對照）": "📖 Từ điển: CC-CEDICT (Trung–Anh)",
+  "📖 辭典：國教院學術名詞（英中對照）": "📖 Từ điển: Thuật ngữ học thuật NAER (Tiếng Anh–Trung Quốc)",
+  "🔎 查譯名": "🔎 Nhìn lên",
+  "先查這台電腦上的辭典，不連網、不送出任何東西。要查維基請再按「線上再查」。": "Tìm kiếm các từ điển trên máy tính này trước: không có mạng, không gửi gì cả. Để tìm kiếm Wikipedia cũng được, nhấn “Cũng hãy tìm kiếm trực tuyến”.",
+  "本機辭典沒有這個詞，可以按「線上再查」，或直接輸入譯法。": "Không có trong các từ điển địa phương. Nhấp vào \"Cũng hãy tra trực tuyến\", hoặc tự nhập bản dịch.",
+  "線上沒有更多候選。": "Không còn ứng viên trực tuyến nữa.",
+  "📖 辭典下載中，可以繼續加詞。完成後會通知，之後按「查譯名」就先查本機辭典。": "📖 Đang tải từ điển; bạn có thể tiếp tục thêm các thuật ngữ. Bạn sẽ được thông báo khi quá trình hoàn tất, và sau đó \"Tìm kiếm\" sẽ tìm kiếm các từ điển tại chỗ trước tiên.",
+  "國教院學術名詞": "Các thuật ngữ học thuật NAER",
+  "本機辭典已就緒": "Từ điển địa phương đã sẵn sàng",
+  "本機辭典下載失敗": "Không thể tải từ điển địa phương",
+  "建立辭典索引…": "Xây dựng bảng chỉ định từ điển…",
+  "辭典下載不完整，請稍後再試": "Tải từ điển chưa hoàn tất; vui lòng thử lại sau.",
+  "已取消": "Hủy",
+  "下載位址不是預期的來源": "Địa chỉ tải xuống không phải là nguồn như mong đợi",
+  "檔案比預期大太多": "Tệp này lớn hơn nhiều so với dự kiến.",
+  "辭典檔案格式不對": "Tệp từ điển có định dạng không mong đợi",
+  "辭典檔案解不開": "Tệp từ điển không thể giải nén",
+  "找不到辭典檔案清單": "Danh sách tệp từ điển bị thiếu",
+  "加強氣音辨識：": "Ngôn ngữ thì thầm:",
+  "有人用氣音（悄悄話）講話時也盡量辨識": "Cũng hãy cố gắng nhận ra tiếng thì thầm.",
+  "氣音沒有聲帶振動，平常的人聲偵測幾乎聽不到，整句會沒有字幕。": "Tiếng thì thầm không có âm thanh được phát ra bằng giọng nói, nên việc phát hiện giọng nói thông thường hầu như không nghe thấy nó, và toàn bộ câu không có phụ đề.",
+  "打開後，聲音明顯比環境底噪大就先送去辨識，辨識把握度不夠的不顯示。": "Khi bật, âm thanh rõ ràng lớn hơn tiếng ồn nền được gửi đến hệ thống nhận dạng, và những kết quả mà bộ nhận dạng không đảm bảo về mặt tin cậy sẽ không được hiển thị.",
+  "只影響送去辨識的那份聲音，你聽到的聲音完全不變。": "Chỉ bản sao âm thanh được gửi đến quá trình nhận dạng mới bị ảnh hưởng; những gì bạn nghe không thay đổi.",
+  "代價：沒人講話時也會多跑辨識（比較耗電）；音樂、音效多的影片可能多出幾句錯字。": "Chi phí: nhận diện cũng hoạt động khi không ai đang nói (cường độ mạnh hơn); các video có nhiều nhạc hoặc hiệu ứng âm thanh có thể hiển thị vài dòng sai.",
+  "預設關閉；只用在本機 Whisper（雲端辨識不適用）。": "Tắt mặc định; chỉ Whisper cục bộ (không dùng với nhận diện đám mây).",
+  "一般模式同時顯示幾句字幕（1～8 句，可直接輸入；將自動記憶）": "Phụ đề bao nhiêu câu hiện trên chế độ bình thường cùng lúc (1–8, nhập giá trị; ghi nhớ)",
+  "一般模式字幕中文字級（12～64 px，可直接輸入）。": "Kích thước phụ đề chế độ bình thường cho bản dịch (12–64 px, nhập giá trị).",
+  "一般模式字幕中文字級（12～64 px，可直接輸入）。\n手動指定後會自動關閉「🔠 自適」；原文字級自動依比例縮放。": "Kích thước phụ đề chế độ bình thường cho bản dịch (12–64 px, nhập giá trị).\nBật thủ công sẽ tắt \"🔠 Tự động vừa khít\"; văn bản gốc được phân chia tỷ lệ theo.",
+  "在主視窗上方顯示「停頓」秒數調整：停頓多久即斷句翻譯。": "Hiện tùy chọn \"Dừng\" theo giây trên thanh công cụ chính: thời gian dừng nào sẽ kết thúc một câu để dịch.",
+  "在主視窗上方顯示「原文」按鈕，一鍵切換是否顯示外語原文（跟「同時顯示原文與譯文對照」是同一個設定）。": "Hiển thị nút \"Văn bản gốc\" trên thanh công cụ chính để bật tắt dòng ngôn ngữ nguồn (cài đặt giống với \"Hiển thị văn bản gốc và bản dịch cùng nhau\").",
+  "在主視窗上方顯示「原文」秒數調整：說話途中多久刷新一次即時原文。": "Hiện nút điều khiển \"Văn bản gốc\" trên thanh công cụ chính: tần suất văn bản gốc trực tiếp được làm mới trong lúc nói.",
+  "在主視窗上方顯示「句數」調整：一般模式同時顯示幾句字幕（跟上面的「顯示句數」是同一個設定）。": "Hiện thanh công cụ \"Dòng\" trên thanh công cụ chính: số câu trong chế độ bình thường được hiển thị cùng lúc (cài đặt giống như \"Câu được hiển thị\" ở trên).",
+  "在主視窗上方顯示字幕字型下拉選單（一般與電影模式共用）。": "Hiện menu phông phụ đề trên thanh công cụ chính (được chia sẻ bởi Chế độ bình thường và Chế độ điện ảnh).",
+  "在主視窗上方顯示字級輸入框：直接指定一般模式的字幕字級（手動指定時自動關閉自適應）。": "Hiển thị hộp kích thước phông chữ trên thanh công cụ chính: đặt kích thước phụ đề chế độ bình thường trực tiếp (đặt thủ công sẽ tắt tự động vừa khít).",
+  "📖 原文開關": "📖 Điều chuyển văn bản gốc",
+  "🔢 字級輸入": "🔢 Nhập kích thước phông",
+  "📝 顯示句數切換 (1~8 句)": "📝 Số câu (1–8)",
+  "🚦 狀態燈與處理進度文字": "🚦 Đèn trạng thái và văn bản tiến độ",
+  "📶 即時音量計量條": "📶 Đồng hồ dung lượng trực tiếp",
+  "🔖 偵測語言配對徽章": "🔖 Huy hiệu phát hiện cặp ngôn ngữ",
+  "🔊 音訊來源切換選單": "🔊 Menu chuyển nhanh nguồn âm thanh",
+  "🌐 來源與目標語言選單": "🌐 Menu ngôn ngữ nguồn và ngôn ngữ đích",
+  "🧠 翻譯引擎無縫切換選單": "🧠 Menu chuyển nhanh máy dịch",
+  "🆓 免費線上翻譯服務選單": "🆓 Menù dịch vụ dịch Trực tuyến miễn phí",
+  "💧 背景透視度調整條 (1%)": "💧 Thanh trượt độ mờ nền (1%)",
+  "📌 鎖定最上層／關閉按鈕": "📌 Nút nạp Luôn ở trên / tắt",
+  "🔓 滑鼠穿透切換按鈕": "🔓 Nút chuyển đổi Nhấp xuyên qua",
+  "👥 說話者與人名按鈕": "👥 Nút người nói và tên",
+  "📜 逐字稿歷史紀錄按鈕": "📜 Nút lịch sử bản ghi",
+  "🚦 狀態燈與進度文字": "🚦 Đèn trạng thái và văn bản tiến độ",
+  "🔖 語言配對徽章": "🔖 Huy hiệu ngôn ngữ cặp",
+  "🔊 音訊來源選單": "🔊 Menu nguồn âm thanh",
+  "🔀 語言互換按鈕 (預設)": "🔀 Nút thay đổi ngôn ngữ (mặc định)",
+  "環境聲音比氣音還大時幫不上忙；中文氣音目前只能救回一部分。": "Không thể không thấy, khi bối cảnh vang lớn hơn tiếng thì thầm; đến nay, tiếng Mandarine thì thầm chỉ được khôi phục một phần mà thôi.",
+  "🔦 原文導讀開關": "🔦 bộ chuyển hướng dẫn đọc",
+  "在主視窗上方顯示「導讀」按鈕，一鍵開關原文顏色導讀（原文跟著講者講到哪亮到哪；跟「原文顏色導讀」是同一個設定）。": "Hiển thị nút \"Hướng dẫn\" trên thanh công cụ chính: một lần nhấn bật hoặc tắt hướng dẫn đọc nguồn (văn bản gốc sáng lên cho đến khi người nói có thể nhìn thấy; thiết lập giống như \"Hướng dẫn đọc nguồn\").",
+  "於電影字幕工具列顯示「導讀」按鈕，一鍵開關原文顏色導讀（原文跟著講者講到哪亮到哪；跟「原文顏色導讀」是同一個設定）。": "Hiển thị nút \"Hướng dẫn\" trên thanh công cụ của rạp chiếu phim: một cú nhấp bật hoặc tắt hướng dẫn đọc nguồn (văn bản gốc sáng lên tùy theo khoảng cách của người nói; thiết lập giống với \"Hướng dẫn đọc nguồn\").",
+  "🔦 導讀：開": "🔦 Dẫn đọc: bật",
+  "🔦 導讀：關": "🔦 Dẫn đọc: tắt",
+  "目前原文會跟著講者講到哪亮到哪：點擊關閉導讀": "Văn bản gốc giờ sáng lên đến tận chỗ người nói: nhấn để tắt hướng dẫn",
+  "點擊開啟原文顏色導讀：原文跟著講者講到哪亮到哪（要開著原文才看得到）": "Nhấn để bật hướng dẫn đọc nguồn: văn bản gốc sẽ sáng lên đến vị trí của người nói (hiện chỉ khi văn bản gốc được hiển thị)",
+  "自動（NVIDIA 用 CUDA；沒有就用內顯加速包，再不行用 CPU）": "Tự động (CUDA trên NVIDIA; nếu không thì gói GPU tích hợp, sau đó là CPU)",
+  "內顯或 AMD／Intel 顯示卡（省 CPU，需要 ⚡ 加速包）": "GPU tích hợp hoặc AMD/Intel (tiết kiệm CPU, cần gói ⚡)",
+  "⚡ 內顯語音辨識加速（省 CPU）": "⚡ Nhận dạng giọng nói bằng GPU tích hợp (tiết kiệm CPU)",
+  "⚡ 內顯語音辨識：small 模型（更準）": "⚡ Nhận dạng giọng nói GPU tích hợp: mô hình nhỏ (độ chính xác cao hơn)",
+  "沒有 NVIDIA 顯示卡的電腦：語音辨識改用內顯（或 AMD／Intel 顯示卡）跑，CPU 空出來做別的事；不能用時自動改回 CPU。裝好後到設定把「推理裝置」選「內顯」": "Đối với máy tính không có thẻ NVIDIA: nhận dạng giọng nói hoạt động trên GPU tích hợp (hoặc AMD/Intel) và giải phóng CPU cho các công việc khác; tự động chuyển sang CPU khi GPU không thể được sử dụng. Sau khi cài đặt, chọn \"GPU tích hợp\" trong mục Thiết bị suy luận trong Cài đặt",
+  "沒有 NVIDIA 顯示卡的電腦：語音辨識改用內顯（或 AMD／Intel 顯示卡）跑，CPU 空出來做別的事；": "Đối với máy tính PC không có card NVIDIA: nhận dạng giọng nói hoạt động trên GPU tích hợp (hoặc AMD/Intel) và giải phóng CPU để thực hiện các công việc khác; ",
+  "不能用時自動改回 CPU。裝好後到設定把「推理裝置」選「內顯」": "Tự động quay lại CPU khi không thể sử dụng được. Sau khi cài đặt, chọn \"GPU tích hợp\" trong mục Thiết bị xử lý dự đoán ở Cài đặt",
+  "要先裝上面那一包。中文錯字率約少一半，每句慢約 0.7 秒；設定的語音模型選 small 以上時使用": "Cần gói trên. Khoảng một nửa các lỗi tiếng Trung, chậm khoảng 0,7 giây mỗi câu; được dùng khi mô hình phát âm trong Cài đặt là nhỏ hoặc lớn hơn",
+  "內顯加速包還沒下載": "Gói GPU tích hợp chưa được tải xuống",
+  "內顯已停用": "GPU tích hợp đã tắt",
+  "內顯這次不能用": "Lần này GPU tích hợp không có sẵn",
+  "找不到可用的內顯": "Không tìm thấy GPU tích hợp có thể sử dụng",
+  "正在確認內顯可以用來辨識…": "Kiểm tra xem GPU tích hợp có thể chạy nhận diện được hay không…",
+  "內顯辨識這次不能用，改用 CPU 辨識…": "Lần này không thể nhận diện GPU tích hợp; đang sử dụng CPU…",
+  "下載並啟用": "Tải xuống và bật",
+  "正在下載內顯加速包…（📦 離線包可以看進度）": "Đang tải gói GPU tích hợp… (xem tiến độ dưới 📦 Gói ngoại tuyến)",
+  "內顯加速包下載失敗": "Việc tải xuống gói GPU tích hợp thất bại",
+  "內顯辨識加速已就緒": "Việc nhận diện GPU tích hợp đã sẵn sàng",
+  "語音辨識改用內顯跑；不能用時會自動改回 CPU": "Khả năng nhận lời nói hiện đang chạy trên GPU tích hợp; khi không thể sử dụng GPU tích hợp, nó tự động chuyển sang CPU",
+  "讓對方看得到我說的話的譯文（雙向對話時是「我」說的話；其他收音方式是每一句）：": "Hãy để bên kia đọc bản dịch những gì tôi nói (trong hai chiều trò chuyện: các câu của tôi; trong các chế độ âm thanh khác: mỗi câu):",
+  "• 📋 複製：把最新一句的譯文放進剪貼簿，到 Teams 聊天貼上再送出。本 App 不會自己貼上或送出。": "• 📋 Chép: ghi bản dịch câu mới nhất vào clipboard; dán vào trò chuyện Teams và gửi nó đi. Ứng dụng này không bao giờ tự dán hoặc tự gửi.",
+  "• 📺 字幕分享視窗：只有譯文的深色視窗（視窗名稱是 Live Subtitles）。在 Teams 按分享、選這個視窗，": "• 📺 cửa sổ chia sẻ phụ đề: một cửa sổ tối với chỉ có bản dịch (tên cửa sổ: Phụ đề trực tiếp). Trong Teams chọn Chia sẻ và chọn cửa sổ này,",
+  "對方就看得到字幕；視窗拉大字就變大，只顯示已經定稿的字。": "  Và bên kia thấy phụ đề; cửa sổ lớn hơn hiển thị văn bản lớn hơn, và chỉ hiển thị văn bản đã cam kết.",
+  "兩個功能在系統匣選單一直都有，也可以到「快捷鍵」設定組合鍵。": "Cả hai đều luôn nằm trong menu khay, và bạn có thể tạo các tổ hợp phím tắt trong mục \"Phím tắt\".",
+  "給對方看：": "Đối với phía còn lại:",
+  "自動複製譯文：": "Sao chép dịch tự động:",
+  "字幕分享視窗：": "cửa sổ chia sẻ phụ đề:",
+  "工具列顯示「📋 複製給對方」「📺 字幕分享視窗」兩個按鈕": "Hiển thị các nút \"📋 Sao chép cho họ\" và \"📺 cửa sổ chia sẻ phụ đề\" trên thanh công cụ",
+  "每定稿一句就自動複製譯文（關閉時按 📋 或快捷鍵才複製）": "Chép bản dịch tự động sau mỗi câu đã hoàn thành (tắt: chỉ khi bạn nhấn 📋 hoặc phím tắt)",
+  "最多顯示 ": "Hãy đến ",
+  " 句": " câu",
+  "複製最新一句的譯文（到聊天視窗貼上給對方）": "Chép bản dịch câu mới nhất (dán vào chat cho họ)",
+  "字幕分享視窗：只有譯文，在 Teams 分享這個視窗給對方看": "Cửa sổ chia sẻ phụ đề: chỉ bản dịch; chia sẻ cửa sổ này trong Teams để họ có thể đọc được",
+  "關閉字幕分享視窗": "Đóng cửa sổ chia sẻ phụ đề",
+  "複製最新一句的譯文（貼到聊天給對方）": "Chép bản dịch câu mới nhất (để dán vào thoại)",
+  "開／關字幕分享視窗（給對方看）": "Mở / đóng cửa sổ chia sẻ phụ đề (cho bên kia)",
+  "📋 複製最新一句的譯文（給對方）": "📋 Chép bản dịch mới nhất (cho họ)",
+  "📺 字幕分享視窗（給對方看）": "📺 cửa sổ chia sẻ phụ đề (cho họ)",
+  "📋 已自動複製這句的譯文：到聊天視窗貼上就能傳給對方": "📋 Dịch tự động được sao chép: dán vào trò chuyện để gửi cho họ",
+  "📋 已複製最新一句的譯文：到聊天視窗貼上就能傳給對方": "📋 Bản dịch mới nhất đã sao chép: dán vào thoại để gửi cho họ",
+  "📋 還沒有可以複製的譯文（雙向對話時複製的是「我」說的話的譯文）": "📋 Chưa có gì để sao chép (trong hai chiều chat nó sao chép bản dịch những gì tôi đã nói)",
+  "📺 字幕分享視窗已開啟：在 Teams 分享「Live Subtitles」這個視窗，對方就看得到譯文": "📺 cửa sổ chia sẻ phụ đề đã mở: chia sẻ cửa sổ \"Phụ đề trực tiếp\" trong Teams và họ sẽ thấy bản dịch",
+  "📺 字幕分享視窗已關閉": "📺 Cửa sổ chia sẻ phụ đề đóng",
+  "分享視窗提早出字：": "cửa sổ chia sẻ, văn bản đầu tiên:",
+  "講到一半就先顯示已經定稿的段落（關閉時整句講完才顯示）": "Hiển thị các phần đã ghi đè trong khi câu vẫn đang được nói (tắt: chỉ sau khi toàn bộ câu đã được nói)",
+  "句子還沒講完，前面已經定稿的段落（你字幕上的白字）先顯示在字幕分享視窗，對方不用等整句講完。": "Trước khi câu được hoàn thành, các phần đã được đảm bảo (văn bản trắng trong phụ đề của bạn) xuất hiện trong cửa sổ chia sẻ phụ đề, nhờ đó bên kia không phải chờ toàn bộ câu.",
+  "顯示出來的字不會再改，只會往後接；還沒定稿的橘字不會顯示。": "Văn bản đã xuất hiện không bao giờ thay đổi, chỉ được mở rộng; văn bản xem trước màu cam không bao giờ được hiển thị.",
+  "需要開著「逐段定稿」才有段落可以提早顯示。複製譯文不受影響：複製的一直是整句講完的譯文。": "Cần bật \"Commit by clause\", nếu không sẽ không có phần nào được hiển thị sớm. Việc sao chép không bị ảnh hưởng: nó luôn sao chép bản dịch của một câu đã hoàn thiện.",
+  "ℹ 雲端語音辨識每分鐘次數有限：定稿優先，即時預覽會變少": "ℹ Nhận dạng giọng nói trong đám mây chỉ cho phép vài yêu cầu mỗi phút: kết quả cuối cùng là ưu tiên hàng đầu, xem trước trực tiếp sẽ ít hơn",
+  "ℹ 雲端語音辨識每分鐘次數有限：定稿用雲端，即時預覽改用本機辨識": "ℹ Nhận dạng giọng nói trên đám mây chỉ cho phép vài yêu cầu mỗi phút: kết quả cuối cùng sử dụng đám mây, xem trước trực tiếp sử dụng nhận dạng tại chỗ",
+  "✅ 雲端語音辨識恢復了": "✅ Nhận dạng giọng nói qua đám mây đã hoạt động trở lại",
+  "不能用": "Không khả dụng",
+  "（翻譯失敗：翻譯忙不過來，這句先略過）": "(Chuyển ngữ thất bại: người dịch đang quá tải, câu này đã được bỏ qua)",
+  "沒有在時間內回應": "Không phản hồi kịp thời",
+  "連不上或不能用": "Không thể liên lạc được hoặc không có thể sử dụng",
+  "服務異常": "Lỗi dịch vụ",
+  "設定被拒絕": "Cài đặt bị từ chối",
+  "連不上": "không thể truy cập",
+  "金鑰被拒絕": "Chìa khóa API bị từ chối",
+  "額度用完": "Quota đã hết",
+  "雲端 STT API（次數有限）": "API Cloud STT (hạn mức tốc độ)",
+  "雲端 STT API＋本機辨識（雲端次數有限）": "API Cloud STT + nhận diện tại chỗ (tốc độ trên đám mây bị giới hạn)",
+  "雲端 STT 回應的格式不對": "Phản hồi STT của đám mây có định dạng không như mong đợi",
+  "只在翻譯模式選「智慧自動」時才會自動切換；自己選定其他翻譯模式時，一律照你選的雲端辨識做。": "Chuyển đổi tự động chỉ xảy ra khi chế độ dịch là \"Tự động thông minh\"; với bất kỳ chế độ dịch nào khác, ứng dụng luôn sử dụng nhận diện từ đám mây mà bạn đã chọn.",
+  "只會用這台已經下載過的語音模型，不會自動下載。關閉後雲端不能用時不會改用本機辨識。": "Chỉ sử dụng mô hình phát biểu đã tải xuống trên máy tính này; không có gì được tải xuống tự động. Khi tắt, ứng dụng không bao giờ chuyển sang nhận diện tại chỗ.",
+  "翻譯選「智慧自動」時，雲端辨識不能用就自動改用本機辨識": "Với dịch vụ \"Tự động thông minh\", chuyển sang nhận diện tại địa phương khi không có dịch vụ đám mây.",
+  "雲端語音辨識額度用完、被拒絕或連不上時，自動改用這台電腦的本機辨識，雲端恢復後自動切回。": "Khi nhận dạng lời nói trên đám mây hết hạn mức, bị từ chối hoặc không thể kết nối được, ứng dụng sẽ chuyển sang nhận dạng tại máy tính này, và quay lại sau khi đám mây hoạt động trở lại.",
+  "雲端辨識備援：": "Bước dự phòng nhận diện Cloud:",
+  "線上查字典：先在字幕裡用滑鼠反白要查的字或片語（在字上按住拖曳，或雙擊一個詞），再按這裡": "Từ điển trực tuyến: đầu tiên dùng chuột để nhấn phụ đề vào một từ hoặc cụm từ (kéo qua các từ, hoặc nhấp đúp vào một từ), sau đó nhấp vào đây",
+  "要查的：": "Cần tra:",
+  "介面語言（點一下選擇）": "Ngôn ngữ giao diện (bấm để chọn)",
+  "全不選": "Chọn không",
+  "加入後的寫法（可改）": "Thêm như (dễ chỉnh sửa)",
+  "加入詞彙表": "Thêm vào bảng thuật ngữ",
+  "勾選要加入的詞。右邊的寫法預設跟原文一樣（保留不翻譯）；要翻成別的寫法可以直接改。": "Đánh dấu các thuật ngữ để thêm. Cột bên phải giữ nguyên thuật ngữ như hiện tại (không dịch); chỉnh sửa nó để dùng cách hiển thị khác.",
+  "可以一次選好幾個檔；也可以直接把檔案拖進這個視窗。": "Bạn có thể chọn nhiều tệp cùng lúc, hoặc kéo các tệp vào cửa sổ này.",
+  "從會議邀請、議程或簡報（.pptx／.docx／.ics…）找出人名、產品名與縮寫，勾選後加到這張表的最前面。": "Tìm tên người, tên sản phẩm và viết tắt trong lời mời họp, chương trình hoặc slide (.pptx/.docx/.ics…); các thuật ngữ đã đánh dấu sẽ được đặt ở đầu bảng này.",
+  "或在這裡貼上邀請、議程的文字，再按「從貼上的文字找詞」": "Hoặc dán văn bản lời mời hoặc chương trình tại đây, sau đó nhấn \"Tìm các điều khoản trong văn bản đã dán\".",
+  "把會議邀請、議程或簡報拖進來（.pptx、.docx、.xlsx、.ics、.eml、.txt），或貼上文字。勾選要加入專有名詞的詞：語音辨識與翻譯就會照著用。": "Kéo vào lời mời họp, chương trình chi tiết hoặc slide (.pptx, .docx, .xlsx, .ics, .eml, .txt), hoặc dán văn bản. Đánh điểm các thuật ngữ để thêm vào bảng thuật ngữ: nhận dạng lời nói và dịch thuật sẽ sử dụng chúng sau đó.",
+  "會前備詞": "Điều khoản chuẩn bị cuộc họp",
+  "次數": "Times",
+  "詞": "Term",
+  "還沒有讀任何文件": "Chưa đọc tài liệu nào",
+  "📂 選擇檔案…": "📂 Chọn tệp…",
+  "📋 會前備詞…": "📋 Điều kiện chuẩn bị cuộc họp…",
+  "📋 會前備詞（從議程、簡報、邀請找專有名詞）": "📋 Nội dung chuẩn bị cuộc họp (từ chương trình, slide, lời mời)",
+  "🔍 從貼上的文字找詞": "🔍 Tìm các thuật ngữ trong văn bản được dán",
+  "選擇會議文件": "Chọn tài liệu họp",
+  "會議文件 (*.pptx *.docx *.xlsx *.ics *.eml *.txt *.md *.csv);;所有檔案 (*.*)": "Tài liệu họp (*.pptx *.docx *.xlsx *.ics *.eml *.txt *.md *.csv);;Tất cả tệp (*.*)",
+  "讀取失敗": "không thể đọc",
+  "貼上的文字": "văn bản dán",
+  "人名": "Người",
+  "產品／型號": "Sản phẩm / mẫu",
+  "縮寫": "Tên viết tắt",
+  "專有名詞": "Tên riêng",
+  "檔案壞掉或不是 Office 檔，讀不出來。": "Tệp bị hỏng hoặc không phải tệp Office, vì vậy không thể đọc được.",
+  "檔案裡的項目太多，讀不出來。": "Tệp có quá nhiều phần để đọc.",
+  "檔案裡的文字部分太大，讀不出來。": "Văn bản trong tệp này quá lớn để đọc.",
+  "檔案壞掉或有密碼保護，讀不出來。": "Tệp bị hỏng hoặc được bảo vệ bằng mật khẩu, vì vậy không thể đọc được.",
+  "這不是 Word 檔（.docx），讀不出來。": "Đây không phải là tệp Word (.docx), nên không thể đọc được.",
+  "這不是 PowerPoint 檔（.pptx），讀不出來。": "Đây không phải là tệp PowerPoint (.pptx), nên không thể đọc được.",
+  "這封信讀不出來。": "Email này không thể đọc được.",
+  "舊版 Office 格式（.doc／.ppt／.xls）讀不出來：請另存成 .docx／.pptx／.xlsx，或直接貼上文字。": "Các định dạng văn phòng cũ (.doc/.ppt/.xls) không thể đọc được: hãy lưu thành .docx/.pptx/.xlsx, hoặc dán văn bản vào.",
+  "Outlook 的 .msg 讀不出來：請把邀請另存成 .ics，或直接貼上邀請的文字。": "Tệp Outlook .msg không thể đọc: lưu lời mời dưới dạng .ics, hoặc dán văn bản của nó.",
+  "PDF 讀不出來：請複製裡面的文字貼上。": "Các tệp PDF không thể đọc được: sao chép văn bản và dán vào.",
+  "這種檔案讀不出來：支援 .pptx、.docx、.xlsx、.ics、.eml、.txt。": "Loại tệp này không thể đọc: .pptx, .docx, .xlsx, .ics, .eml và .txt được hỗ trợ.",
+  "找不到這個檔案。": "Không tìm thấy tệp.",
+  "檔案太大（超過 40 MB），讀不出來。": "Tệp quá lớn (vượt quá 40 MB) để đọc.",
+  "檔案打不開（可能正被其他程式使用）。": "Tệp không thể mở được (có thể một chương trình khác đang sử dụng nó).",
+  "• 預設關：分段翻譯看不到後半句，實測譯文品質比整句翻譯差；關著時講話中仍有橘字預覽，白字等整句講完一次翻好。": "• Tắt mặc định: một đoạn văn được dịch mà không có phần còn lại của câu, và chất lượng đo lường thấp hơn so với khi dịch toàn bộ câu. Khi tắt thì bạn vẫn thấy xem trước màu cam trong khi ai đó đang nói; văn bản màu trắng xuất hiện sau khi câu đã hoàn tất, được dịch một lần duy nhất.",
+  "🗒 剛剛講了什麼": "🗒 Tôi đã bỏ lỡ điều gì?",
+  "🔄 重新整理": "🔄 Làm mới",
+  "📋 複製": "📋 Sao chép",
+  "最近 5 分鐘還沒有字幕。開始監聽、有人講話之後再按一次。": "Vẫn chưa có phụ đề trong 5 phút cuối. Hãy bắt đầu nghe và thử lại sau khi có ai đó đã nói.",
+  "「剛剛講了什麼」需要一個大型語言模型，但目前沒有找到可用的：開啟 LM Studio 或 Ollama 並載入模型（資料不離開電腦），或在「設定 → 翻譯」選 OpenAI／Gemini 等並填 API 金鑰。": "\"Cái gì tôi đã bỏ lỡ\" cần một mô hình ngôn ngữ lớn, nhưng hiện chưa có: mở LM Studio hoặc Ollama và tải một mô hình (dữ liệu vẫn ở trên máy tính này), hoặc chọn OpenAI / Gemini, v.v. trong Cài đặt → Dịch và nhập khóa API.",
+  "沒有同意送到雲端，這場會議不整理。按「重新整理」可以再選一次。": "Việc gửi đến đám mây không được phép, nên không có gì được tóm tắt cho cuộc họp này. Nhấn Refresh để chọn lại.",
+  "正在找可以用的大型語言模型…": "Tìm mô hình ngôn ngữ để sử dụng…",
+  "模型沒有回覆內容，請按「重新整理」再試一次。": "Mô hình không trả lại gì. Nhấn Cập nhật để thử lại.",
+  "💬 快速回話": "💬 Trả lời nhanh",
+  "打你想說的話（中文）：": "Nhập những gì bạn muốn nói (bằng ngôn ngữ của bạn):",
+  "🌐 翻譯（Ctrl+Enter）": "🌐 Dịch (Ctrl+Enter)",
+  "🔊 念給對方": "🔊 Đọc cho đối phương",
+  "念英文給對方聽（Teams 麥克風選 CABLE Output 時對方聽得到）": "Hãy nói tiếng Anh với họ (họ nghe thấy khi Teams dùng CABLE Output làm micrô)",
+  "語音只會念英文；譯文不是英文時不能念": "Giọng nói chỉ nói tiếng Anh; nó không thể nói bản dịch bằng một ngôn ngữ khác.",
+  "先打要說的話": "Hãy nhập trước những gì bạn muốn nói",
+  "翻譯中…": "Dịch…",
+  "沒有翻出來，請再試一次": "Không có phản hồi nào về bản dịch, vui lòng thử lại",
+  "📋 已複製，到聊天視窗貼上": "📋 Đã sao chép, dán vào trò chuyện",
+  "🔊 念給對方聽中": "🔊 Nói với họ",
+  "🔔 叫到你": "🔔 Tên của bạn",
+  "❓ 問你": "❓ Hỏi bạn",
+  "❓ 提問": "❓ Câu hỏi",
+  "剛剛講了什麼：最近 5 分鐘的重點": "Tôi đã bỏ lỡ điều gì: những điểm chính trong 5 phút vừa qua",
+  "快速回話：打中文，翻成對方的語言（可複製或念給對方）": "Trả lời nhanh: nhập bằng ngôn ngữ của bạn, sẽ nhận được ở ngôn ngữ của họ (sao chép nó hoặc để người đó nói ra)",
+  "• 「別人的問句也標出來」預設關：會議裡問句很多，全部亮起來就不像提示了。": "• \"Đồng thời cũng hỏi những câu hỏi của người khác\" bị tắt mặc định: các cuộc họp đầy câu hỏi, và nếu tất cả chúng đều sáng lên thì đó không còn là một gợi ý nữa.",
+  "• 只看講完的句子；你自己說的話（雙向對話的麥克風）不看。沒有名字可以比對時什麼都不會發生。": "• Chỉ các câu đã hoàn thành mới được kiểm tra; những gì bạn tự nói (micro trong chế độ hai chiều) thì không. Khi không có tên nào để tìm, sẽ không xảy ra chuyện gì cả.",
+  "• 比對的名字：Teams 上你自己的顯示名稱（自動），加上這裡填的英文名、暱稱（用逗號或「、」分開）。": "• Tên đang được tìm kiếm: tên hiển thị của bạn trong Teams (tự động), cùng với các tên tiếng Anh hoặc biệt danh mà bạn nhập ở đây (chia bằng dấu phẩy).",
+  "例：Mei-Ling, Vivian, 小陳（Teams 上你的顯示名稱會自動加入）": "ví dụ: Mei-Ling, Vivian, Bob (tên hiển thị trên Teams của bạn được thêm tự động)",
+  "別人的問句也標出來（❓ 提問）": "Mark cũng hỏi các câu hỏi của người khác (❓ Câu hỏi)",
+  "剛剛講了什麼（最近 5 分鐘重點）": "Tôi đã bỏ lỡ điều gì (những điểm chính của 5 phút cuối)",
+  "問句：": "Câu hỏi:",
+  "在主視窗工具列顯示「💬」按鈕：打中文，翻成對方的語言，可以複製到聊天，或念給對方聽。": "Hiển thị nút \"💬\" trong thanh công cụ chính: nhập ngôn ngữ của bạn, chuyển nó sang ngôn ngữ của họ, sau đó sao chép nó vào trò chuyện hoặc để họ nói ra.",
+  "在主視窗工具列顯示「🗒」按鈕：用你已經設定好的大型語言模型，把最近 5 分鐘的內容整理成幾條重點（送到雲端前每場會議會先問你）。": "Hiển thị nút \"🗒\" trong thanh công cụ chính: mô hình ngôn ngữ mà bạn đã thiết lập trước đó sẽ chuyển những 5 phút cuối cùng thành một vài điểm chính (trước khi bất cứ điều gì được đưa lên đám mây, bạn sẽ được yêu cầu, trong mỗi cuộc họp).",
+  "快速回話（打中文翻成對方的語言）": "Trả lời nhanh (nhập bằng ngôn ngữ của bạn, dịch sang ngôn ngữ của họ)",
+  "我的英文名／暱稱：": "Tên tiếng Anh của tôi / biệt danh:",
+  "於電影字幕工具列顯示「💬」按鈕：打中文，翻成對方的語言，可以複製到聊天，或念給對方聽。": "Hiển thị nút \"💬\" trong thanh công cụ của rạp chiếu phim: nhập ngôn ngữ của bạn, chuyển nó sang ngôn ngữ của họ, sau đó sao chép nó vào trò chuyện hoặc để người đó nói với họ.",
+  "於電影字幕工具列顯示「🗒」按鈕：用你已經設定好的大型語言模型，把最近 5 分鐘的內容整理成幾條重點（送到雲端前每場會議會先問你）。": "Hiển thị nút \"🗒\" trong thanh công cụ của rạp chiếu phim: mô hình ngôn ngữ mà bạn đã thiết lập sẽ chuyển những 5 phút cuối thành một vài điểm chính (trước khi bất cứ điều gì được chuyển lên đám mây, bạn sẽ được hỏi trong mỗi cuộc họp).",
+  "會議小幫手：別人叫你的名字，或叫了你之後接著問問題，那一句字幕的邊框變成琥珀色，上面標「🔔 叫到你」或「❓ 問你」。": "Trợ lý gặp gỡ: khi ai đó nói tên bạn, hoặc đặt câu hỏi ngay sau khi gọi bạn, phụ đề đó sẽ có viền màu vàng và nhãn \"🔔 Tên của bạn\" hoặc \"❓ Đã hỏi bạn\".",
+  "被叫到名字或被問問題時，那一句亮起來（🔔 叫到你／❓ 問你）": "Nhấn mạnh câu khi ai đó gọi tên bạn hoặc hỏi bạn (🔔 Tên bạn / ❓ Đã hỏi bạn)",
+  "被點名提示：": "Gọi tên:",
+  "💬 快速回話（打中文翻成對方的語言）": "💬 Trả lời nhanh (nhập bằng ngôn ngữ của bạn, dịch sang ngôn ngữ của họ)",
+  "🗒 剛剛講了什麼（最近 5 分鐘重點）": "🗒 Tôi đã bỏ lỡ điều gì (những điểm chính của 5 phút cuối)",
+  "Teams 開始使用麥克風（在會議或通話裡，靜音也算）連續 4 秒 → 自動開始監聽；麥克風放開 8 秒 → 自動停止，逐字稿照常存好。": "Khi Teams sử dụng micrô (trong cuộc họp hoặc cuộc gọi, cả khi đang tắt tiếng) liên tiếp trong 4 giây, việc nghe bắt đầu; sau 8 giây kể từ khi tháo micrô, việc nghe dừng lại và bản ghi được lưu như bình thường.",
+  "• 偵測看的是 Windows 記錄的「哪個程式在用麥克風」，不讀會議內容、不看視窗標題。": "• Phát hiện sử dụng hồ sơ của Windows về ứng dụng nào đang sử dụng micrô; nó không bao giờ đọc nội dung cuộc họp hay tiêu đề cửa sổ.",
+  "• 只停自動開始的那一場：你自己按開始的，會議結束時不會幫你停。": "• Chỉ có phiên bắt đầu tự động bị dừng: nếu bạn tự nhấn nút Bắt đầu, nó sẽ tiếp tục chạy sau cuộc họp.",
+  "• 會議中你自己按停止，這場會議就不會再自動開始。": "• Nếu bạn nhấn Stop trong một cuộc họp, cuộc họp đó sẽ không tự động bắt đầu lại.",
+  "加入 Teams 會議時自動開始翻譯，會議結束自動停止": "Bắt đầu dịch khi tôi tham gia cuộc họp Teams, dừng lại khi cuộc họp kết thúc",
+  "開會自動開始：": "Khởi động tự động khi họp:",
+  "🎙 偵測到 Teams 會議，自動開始監聽（設定可以關掉）": "🎙 Đã phát hiện cuộc họp Teams, việc nghe tự động bắt đầu (bạn có thể tắt điều này trong Cài đặt)",
+  "🎙 Teams 會議結束，自動停止，逐字稿已存好": "🎙 Cuộc họp Teams đã kết thúc, việc lắng nghe đã dừng lại và bản ghi được lưu.",
+  "會議結束": "Cuộc họp đã kết thúc",
+  "Teams 會議結束，自動停止，逐字稿已存好": "Cuộc họp Teams đã kết thúc, việc lắng nghe đã dừng lại và bản ghi được lưu.",
+  "偵測方式：Teams 開始使用麥克風（在會議或通話裡）。之後可在 ⚙ 設定 →「音訊、辨識與語者」改。": "Cách phát hiện: Teams bắt đầu sử dụng micrô (trong cuộc họp hoặc cuộc gọi). Bạn có thể thay đổi điều này sau đó trong ⚙ Cài đặt → Âm thanh, nhận dạng & người nói.",
+  "影片檔只用本機語音辨識（整部影片的聲音不送到雲端）；目前設定是雲端語音辨識，要做影片字幕請先在設定改成本機辨識": "Tệp video chỉ sử dụng nhận dạng giọng nói cục bộ (âm thanh của phim không được gửi đến đám mây). Hiện nhận dạng giọng nói đã được đặt sang đám mây; hãy chuyển sang cục bộ trong Cài đặt để tạo phụ đề cho video.",
+  "語音辨識模型還沒準備好": "Mô hình nhận dạng lời nói chưa sẵn sàng",
+  "🎬 影片檔雙語字幕（整部翻好存成 .srt）": "🎬 phụ đề song ngữ cho tệp video (lưu dưới dạng .srt)",
+  "🎬 放開：整部影片翻成雙語 .srt": "🎬 Drop: dịch toàn bộ video thành .srt hai ngôn ngữ",
+  "🎬 影片檔雙語字幕": "🎬 phụ đề song ngữ cho tệp video",
+  "排隊中": "Đang xếp hàng",
+  "等待中": "Đang chờ",
+  "翻譯中": "Dịch",
+  "暫停（正在即時監聽）": "Đang tạm dừng (nghe trực tiếp)",
+  "失敗": "Thất bại",
+  "完成（{n} 句）": "Xong ({n} dòng)",
+  "正在即時監聽：影片字幕先暫停，停止監聽後自動接著做。": "Nghe trực tiếp đang hoạt động: phụ đề video bị tạm dừng và tự tiếp tục khi bạn ngừng nghe.",
+  "語音辨識模型還在準備，好了就開始。": "Mô hình nhận dạng lời nói vẫn đang tải; công việc sẽ bắt đầu khi nó sẵn sàng.",
+  "影片": "Video",
+  "狀態": "Trạng thái",
+  "➕ 加入影片…": "➕ Thêm video…",
+  "⏹ 取消這部": "⏹ Hủy thứ này",
+  "📂 打開資料夾": "📂 Mở thư mục",
+  "關閉（背景照做）": "Đóng (vẫn tiếp tục hoạt động)",
+  "選擇影片檔": "Chọn tệp video",
+  "讀不到這個檔案的聲音": "Không thể đọc âm thanh của tệp này",
+  "整部都沒有聽到人講話，沒有產生字幕": "Không có lời nói nào được nghe trong toàn bộ tệp; không có phụ đề nào được tạo.",
+  "拖進來的不是影片或聲音檔（支援 mp4、mkv、avi、mov、mp3…）": "Đó không phải là tệp video hay âm thanh (mp4, mkv, avi, mov, mp3… đều được hỗ trợ)",
+  "影片字幕完成": "Phụ đề video đã hoàn thành",
+  "影片或聲音檔 (*.3gp *.aac *.avi *.flac *.flv *.m2ts *.m4a *.m4v *.mkv *.mov *.mp3 *.mp4 *.mpeg *.mpg *.mts *.ogg *.opus *.rm *.rmvb *.ts *.vob *.wav *.webm *.wma *.wmv)": "Tệp video hoặc âm thanh (*.3gp *.aac *.avi *.flac *.flv *.m2ts *.m4a *.m4v *.mkv *.mov *.mp3 *.mp4 *.mpeg *.mpg *.mts *.ogg *.opus *.rm *.rmvb *.ts *.vob *.wav *.webm *.wma *.wmv)",
+  "AI 離線翻譯 7B 這場不能用，已改用 1.8B 繼續翻（下次開始會再試 7B）": "Dịch ngoại tuyến bằng AI 7B không thể sử dụng trong phiên này; chuyển sang 1.8B và tiếp tục (7B sẽ được thử lại vào lần khởi động tiếp theo)",
+  "🧠 這場用 AI 離線翻譯 7B 高品質版（準備好之前先用 1.8B）": "🧠 Sử dụng Dịch ngoại tuyến bằng AI 7B (chất lượng cao) trong buổi này (1.8B cho đến khi sẵn sàng)",
+  "個離線包 ｜ 總計佔用磁碟：計算中…": "gói ngoại tuyến | Tổng dung lượng ổ đĩa: đang tính toán…",
+  "計算中…": "Đang tính toán…",
+  "要先裝上面那包。翻譯更好（盲測 26:5），每句約 0.3 秒；按開始時顯示卡剩 6.8 GB 以上才用，不夠就照用上面那包": "Cần dùng gói trên trước. Dịch tốt hơn (test mù 26:5), khoảng 0,3 giây mỗi câu; chỉ dùng khi card đồ họa có 6,8 GB dung lượng trống khi bạn nhấn Start, nếu không thì sẽ dùng gói trên",
+  "🧠 AI 離線翻譯・7B 高品質（NVIDIA 顯示卡）": "🧠 Dịch ngoại tuyến bằng AI · Chất lượng cao 7B (đồ họa NVIDIA)",
+  "改成省資源設定": "Sử dụng các mức độ sáng nhẹ hơn",
+  "改用智慧自動": "Chuyển sang Tự động thông minh",
+  "知道了": "Đã hiểu",
+  "新功能：字幕翻錯或聽錯時，在字幕上按右鍵選「修正這句」，EI 會記住你的修正，之後同樣的字會自動改好（只存在這台電腦）": "Mới: khi phụ đề bị nghe nhầm hoặc dịch sai, nhấp chuột phải lên nó và chọn \"Sửa câu này\". EI ghi nhớ việc bạn sửa và từ đó sẽ sửa lại những từ tương tự (được lưu chỉ trên máy tính này)",
+  "💡 越用越準：字幕翻錯或聽錯時，在字幕上按右鍵選「修正這句」，EI 會記住你的修正，之後同樣的字會自動改好（只存在這台電腦）。": "💡 Càng sử dụng càng tốt: khi phụ đề bị nghe nhầm hoặc dịch sai, nhấp chuột phải lên nó và chọn \"Sửa câu này\". EI ghi nhớ việc bạn đã sửa và từ đó sẽ sửa lại những từ tương tự (được lưu chỉ trên máy tính này).",
+  "上次 EI 沒有正常結束（可能閃退了）。按「回報問題」會附上紀錄（不含會議內容），幫我們找原因": "Lần trước EI không đóng bình thường (có thể đã bị lỗi). \"Báo cáo sự cố\" gắn các bản ghi log (không có nội dung cuộc họp) để chúng tôi có thể tìm ra nguyên nhân.",
+  "打開生詞本": "Sách từ vựng mở",
+  "📓 生詞本（會議中較難的英文字）": "📓 Sách từ vựng (từ vựng tiếng Anh khó hơn từ các cuộc họp)",
+  "📓 生詞本": "📓 Sách từ vựng",
+  "開會時自動收集較難的英文字（附原句，只存在這台電腦）": "Thu thập các từ tiếng Anh khó hơn trong các cuộc họp (cùng câu; chỉ lưu trên máy tính này)",
+  "這場會議": "Cuộc họp này",
+  "全部（還沒學會的）": "Tất cả (chưa học xong)",
+  "學會的": "Đã học",
+  "沒有本機辭典，生詞沒有中文解釋（只有例句和譯文）。辭典在 📦 離線包清單，按了才下載。": "Không có từ điển địa phương được cài đặt, nên các từ không có nghĩa tiếng Trung (chỉ có câu và bản dịch của nó). Các từ điển nằm trong danh sách gói ngoại tuyến 📦 và chỉ được tải xuống khi bạn nhấp vào.",
+  "📦 下載本機辭典…": "📦 Tải ngữ điển địa phương…",
+  "生詞": "Từ",
+  "解釋（本機辭典）": "Ý nghĩa (bảng từ điển địa phương)",
+  "例句": "Ví dụ",
+  "👀 看解釋": "👀 Hiện ý nghĩa",
+  "✓ 記得": "✓ Được nhớ",
+  "↻ 還不熟": "↻ Chưa",
+  "← 回清單": "← Quay lại danh sách",
+  "✓ 我會了": "✓ Tôi biết đó",
+  "↩ 還沒學會": "↩ Chưa học xong",
+  "🗑 刪除": "🗑 Xóa",
+  "🔁 複習": "🔁 Đánh giá",
+  "💾 匯出 CSV…": "💾 Xuất CSV…",
+  "還沒有生詞：開會時聽到較難的英文字會自動收到這裡": "Chưa có lời nào: những từ tiếng Anh khó hơn được nghe trong các cuộc họp được thu thập ở đây",
+  "還沒有標成學會的字": "Chưa có từ nào được đánh dấu là đã học",
+  "匯出生詞本": "Xuất sách từ vựng",
+  "已匯出（Excel、Anki 都能開）": "Xuất (mở trong Excel hoặc Anki)",
+  "匯出失敗：": "Chạy xuất thất bại: ",
+  "（沒有解釋；裝了本機辭典才有）": "Không có ý nghĩa; cần từ điển địa phương.",
+  "新功能：📓 生詞本：開會時聽到較難的英文字會自動收集（附原句），從系統匣「📓 生詞本」打開複習或匯出（只存在這台電腦）": "Mới: 📓 Sách từ vựng: những từ tiếng Anh khó hơn được nghe trong các cuộc họp được thu thập cùng câu của chúng; mở \"📓 Sách từ vựng\" từ khay để xem lại hoặc xuất (chỉ lưu trên máy tính này)",
+  "📓 生詞本：開會時聽到較難的英文字會自動收集（附原句、本機辭典解釋），從系統匣「📓 生詞本」打開複習或匯出（只存在這台電腦）。": "📓 Sách từ vựng: những từ tiếng Anh khó hơn được nghe trong các cuộc họp được thu thập cùng câu ví dụ và nghĩa trong từ điển địa phương; mở \"📓 Sách từ vựng\" từ khay để xem lại hoặc xuất (chỉ lưu trên máy tính này).",
+  "在主視窗工具列顯示「🔍」按鈕：框住螢幕任一塊（對方分享的簡報、聊天、網頁），用這台電腦的文字辨識讀出來再翻譯；框到的人名、術語可以勾選加入專有名詞。只在按的時候抓一次畫面，不存圖。": "Hiển thị nút \"🔍\" trên thanh công cụ chính: khung toàn bộ phần màn hình (bản trình chiếu chung, trò chuyện, trang web); công nghệ nhận dạng văn bản của máy tính này sẽ đọc nó và dịch nó. Tên và thuật ngữ mà nó tìm thấy có thể được đánh dấu và thêm vào bảng thuật ngữ. Màn hình chỉ được chụp một lần, chỉ khi bạn nhấn vào màn hình đó, và không bao giờ được lưu lại.",
+  "於電影字幕工具列顯示「🔍」按鈕：框住螢幕任一塊（對方分享的簡報、聊天、網頁），用這台電腦的文字辨識讀出來再翻譯；框到的人名、術語可以勾選加入專有名詞。只在按的時候抓一次畫面，不存圖。": "Hiển thị nút \"🔍\" trên thanh công cụ của rạp chiếu phim: chụp bất kỳ phần nào của màn hình (bản trình chiếu chia sẻ, trò chuyện, trang web); công nghệ nhận dạng văn bản của máy tính này sẽ đọc nó và dịch nó. Tên và thuật ngữ mà nó tìm thấy có thể được đánh dấu và thêm vào bảng thuật ngữ. Màn hình chỉ được chụp một lần, chỉ khi bạn nhấn vào màn hình, và không bao giờ được lưu.",
+  "框選翻譯（框住螢幕任一塊翻成中文）": "Dịch một khu vực màn hình (tất cả phần của màn hình)",
+  "框選翻譯：框住螢幕任一塊（簡報、聊天、網頁），讀出文字再翻譯": "Dịch một khu vực màn hình: chuyển đổi bất kỳ phần nào của màn hình (slide, trò chuyện, trang web) để đọc và dịch nó",
+  "🔍 框選翻譯": "🔍 Dịch khu màn hình",
+  "🔍 框選翻譯（框住螢幕任一塊）": "🔍 Dịch khu vực màn hình (tạo khung cho bất kỳ phần nào của màn hình)",
+  "拖曳框選要翻譯的地方　Esc 或右鍵取消": "Kéo khối vào phần bạn muốn dịch    Esc hoặc nhấp chuột phải để hủy",
+  "⚠️ 抓不到螢幕畫面，框選翻譯這次不能用": "⚠️ Không thể ghi lại màn hình; dịch chuyển khu vực màn hình không khả dụng lần này",
+  "⏳ 辨識畫面文字並翻譯中…": "⏳ Đọc văn bản và dịch…",
+  "⚠️ 這台電腦不能辨識畫面文字（Windows 沒有可用的 OCR 語言）。": "⚠️ Máy tính này không thể đọc văn bản trên màn hình (Windows không có phần mềm OCR để chuyển đổi ngôn ngữ được cài đặt).",
+  "框裡沒有看到文字，再框一次試試（字太小時框大一點）。": "Không tìm thấy văn bản trong khung. Hãy thử lại (vẽ một khu vực lớn hơn nếu văn bản nhỏ).",
+  "⚠️ 看到文字了，但翻譯沒有成功；先顯示原文。": "⚠️ Văn bản đã được tìm thấy nhưng bản dịch thất bại; hiển thị văn bản gốc.",
+  "📘 框到的人名、術語（勾選後加入專有名詞，排在最前面）：": "📘 Tên và thuật ngữ tìm thấy (đánh dấu để thêm vào đầu bảng thuật ngữ):",
+  "📘 加入勾選的詞": "📘 Thêm các điều khoản đã đánh dấu",
+  "🔍 再框一次": "🔍 Làm lại khung",
+  "按住說話（雙向對話：按住才收我的聲音，放開念英文給對方）": "Đẩy để nói (hai chiều: giọng của tôi chỉ được lấy khi đang giữ nút; khi thả ra, tiếng Anh sẽ được nói với họ)",
+  "按住說話：": "Nhấn để nói:",
+  "按住說話：雙向對話時按住快捷鍵才收我的聲音，放開就念英文給對方（開著時不轉送麥克風）": "Push to talk: trong chế độ hai chiều, giọng của tôi chỉ được lấy khi tôi giữ phím tắt; khi thả ra, tiếng Anh sẽ được nói với họ (micro không được chuyển tiếp trong khi đang ở trạng thái đó)",
+  "沒按的時候麥克風什麼都不送（旁邊的人講話不會被翻譯或送出去）；開著時對方只聽到英文語音，聽不到你的原聲。": "Khi không giữ micrô thì không phát bất cứ thứ gì (những người đang nói gần đó không được dịch hoặc phát); khi đang hoạt động, họ chỉ nghe được giọng tiếng Anh, chứ không phải giọng của bạn.",
+  "要先設定快捷鍵，並打開上面的「念給對方聽」。": "Đầu tiên hãy thiết lập phím tắt, sau đó bật \"Đọc cho đối phương\" ở trên.",
+  "雙向對話時用：按住「快捷鍵」分頁設定的「按住說話」鍵講中文，放開就把這句翻成英文念給對方，像對講機。": "Đối với chế độ hai chiều: giữ phím \"Push to talk\" (đặt ở tab Phím tắt) trong lúc bạn nói; khi thả ra, câu được dịch sang tiếng Anh và nói cho họ nghe, giống như máy phát sóng.",
+  "🎙 按住說話還沒開：到 ⚙ 設定 →「音訊、辨識與語者」打開": "🎙 Chế độ Push to talk đã tắt: bật nó trong ⚙ Cài đặt → \"Âm thanh, nhận dạng & người nói\"",
+  "🎙 按住說話只在雙向對話（對方＋我）時有用：先切到雙向對話": "🎙 Truyền thoại hoạt động chỉ trong chế độ hai chiều (anh ấy + tôi): hãy chuyển sang hai chiều trước tiên",
+  "🎙 按住說話中…放開就念給對方": "🎙 Nhấn để nói… thả ra để nói với họ",
+  "🎙 按住說話：超過 60 秒或收不到放開，已自動放開": "🎙 Kích hoạt để nói: tự động phát ra (giữ quá 60 giây, hoặc không thể phát hiện được khi thả)",
+  "🎙 按住說話：要念給對方聽，請到 ⚙ 設定 →「音訊、辨識與語者」打開「念給對方聽」": "🎙 Push to talk: Đọc cho đối phương; bật \"Đọc cho đối phương\" trong ⚙ Cài đặt → \"Âm thanh, nhận dạng & người nói\"",
+  "換成沒被占用的組合": "Chuyển sang một tổ hợp miễn phí",
+  "✏ 自己打": "✏ Hãy viết của riêng mình",
+  "⭐ 存成常用片語": "⭐ Lưu như một cụm từ",
+  "建議回答（被問到時列出幾句可以回的話）": "Gợi ý phản hồi (một vài điều bạn có thể nói khi được hỏi)",
+  "💡 建議回答": "💡 Đáp lại được đề xuất",
+  "💡 建議回答（被問到時列出幾句可以回的話）": "💡 Đáp lại đề xuất (một vài điều bạn có thể nói khi được hỏi)",
+  "📖 常用片語": "📖 Cụm từ",
+  "🔄 再想幾個": "🔄 Đề xuất lại",
+  "複製這句，到聊天視窗貼上": "Sao chép câu trả lời này, sau đó dán vào trò chuyện",
+  "從常用片語刪掉這句": "Hủy điều này khỏi các cụm từ của bạn",
+  "念給對方聽（Teams 麥克風選 CABLE Output 時對方聽得到）": "Hãy nói điều đó với họ (họ nghe được khi micrô Teams ở chế độ CABLE Output)",
+  "語音只會念英文；這句不是英文時不能念": "Chỉ có tiếng Anh được nói; câu trả lời này không phải tiếng Anh.",
+  "已從常用片語刪掉": "Đã gỡ khỏi các cụm từ của bạn",
+  "（沒有翻出來）": "(chưa dịch)",
+  "⭐ 已存成常用片語": "⭐ Lưu lại như cụm từ",
+  "常用片語裡已經有這句了": "Điều này đã có trong các cụm từ của bạn",
+  "💡 建議回答：列出幾句可以直接回的話（複製或念給對方）": "💡 Các câu trả lời được đề xuất: vài điều bạn có thể nói ngay lập tức (sao chép hoặc nói ra chúng)",
+  "沒有找到可用的大型語言模型：先用常用回話片語（開 LM Studio／Ollama 或在設定填雲端金鑰後，會照會議內容寫建議）": "Không tìm thấy mô hình ngôn ngữ, nên đây là những cụm từ phổ biến (mở LM Studio hoặc Ollama, hoặc thêm khóa đám mây trong Cài đặt để nhận được phản hồi được viết từ cuộc họp)",
+  "沒有同意送到雲端：先用常用回話片語。按「🔄 再想幾個」可以再選一次。": "Không được gửi đến đám mây, nên đây là những cụm từ phổ biến. Nhấn \"🔄 Đề xuất lại\" để chọn lần nữa.",
+  "模型沒有給出建議：先用常用回話片語。": "Mô hình không đưa ra bất kỳ gợi ý nào, nên đây là những cụm từ phổ biến.",
+  "常用回話片語（自己加的片語在「✏ 自己打」→「⭐ 存成常用片語」）": "Các cụm từ phổ biến (thêm của bạn bằng \"✏ Nhập của tôi\" → \"⭐ Lưu làm cụm từ\")",
+  "改成省電設定": "Sử dụng các thiết lập tiết kiệm năng lượng",
+  "關掉翻譯預覽": "Tắt xem trước dịch",
+  "完成（{n} 句、{k} 位講者，已存進逐字稿中心）": "Hoàn tất ({n} dòng, {k} người nói, lưu vào trung tâm bản ghi)",
+  "完成（{n} 句，已存進逐字稿中心）": "Hoàn tất ({n} dòng, lưu vào trung tâm bản ghi)",
+  "📝 摘要與待辦…": "📝 Tóm tắt và công việc cần làm…",
+  "把影片或會議錄影拖到這裡（或字幕視窗上），整部翻好後在影片旁邊存成同名的雙語 .srt，PotPlayer 等播放器會自動載入；已經有同名字幕就另存「片名.語言.srt」，不會覆蓋。同時分好講者，存成逐字稿中心裡的一場，可以搜尋、匯出、做摘要與待辦。": "Đặt video hoặc bản ghi cuộc họp ở đây (hoặc trong cửa sổ phụ đề). Khi một tệp hoàn chỉnh được hoàn thành, một phụ đề .srt song ngữ có cùng tên sẽ được lưu bên cạnh nó, và các trình phát như PotPlayer sẽ tải nó tự động; nếu phụ đề có tên đó đã tồn tại thì nó sẽ được lưu dưới dạng \"name.language.srt\", không bao giờ bị xóa. Người nói cũng được tách riêng, và bản ghi được lưu dưới dạng phiên trong trung tâm bản ghi, nơi bạn có thể tìm kiếm, xuất nó và tạo báo cáo tóm tắt cùng danh sách công việc cần làm.",
+  "📦 會後紀錄包": "📦 Bộ hội nghị",
+  "會後紀錄包": "Bộ hội nghị",
+  "一鍵做出整理好的 Word（重點、決議、待辦、雙語逐字稿）和可以直接貼的文字；交代給你、有期限的事存成行事曆檔": "Chỉ một cú nhấp là tạo ra một tệp Word gọn gàng (đánh dấu, quyết định, các điểm hành động, bản ghi song ngữ) và văn bản sẵn sàng dán; những thứ được giao cho bạn có ngày sẽ được lưu dưới dạng tệp lịch.",
+  "可以直接貼到 Email 或 Teams 聊天的文字（逐字稿在 Word 檔裡）：": "Văn bản để dán vào email hoặc trò chuyện Teams (bản ghi có trong tệp Word):",
+  "📋 複製文字": "📋 Sao chép văn bản",
+  "📄 開啟 Word": "📄 Mở Word",
+  "📅 加進行事曆": "📅 Thêm vào lịch",
+  "不到 1 分鐘": "dưới 1 phút",
+  "約剩 {m} 分鐘": "còn {m} phút",
+  "約剩 {h} 小時 {m} 分": "Còn {h} giờ {m} phút",
+  "排隊中（從 {p}% 接著做）": "Đang xếp hàng (tiếp theo từ {p}%)",
+  "接著做": "Tiếp tục",
+  "把會議邀請、議程或簡報拖進來（.pptx、.docx、.xlsx、.ics、.eml、.txt），或貼上文字。勾選要加入專有名詞的詞：語音辨識與翻譯就會照著用。英文簡報、文件（.pptx、.docx）還可以整份翻成中英對照的 Word，會前先讀。": "Nhấn vào lời mời họp, chương trình hoặc bài thuyết trình (.pptx, .docx, .xlsx, .ics, .eml, .txt), hoặc dán văn bản. Đánh điểm các thuật ngữ để thêm vào bảng thuật ngữ: công nghệ nhận diện lời nói và dịch sẽ sử dụng chúng sau đó. Bài thuyết trình và tài liệu tiếng Anh (.pptx, .docx) cũng có thể được dịch toàn bộ thành tệp Word song ngữ để đọc trước cuộc họp.",
+  "📖 做中英對照 Word": "📖 Tạo tệp Word hai ngôn ngữ",
+  "把讀進來的 .pptx／.docx 整份翻好，存成原檔旁邊的「檔名_雙語.docx」：每張投影片一個表格，左邊原文、右邊譯文，備忘稿也翻。用你目前的翻譯設定；會送到網路的翻譯先問你。": "Dịch toàn bộ các tệp .pptx/.docx đã tải về và lưu \"name_bilingual.docx\" bên cạnh từng tệp: một bảng cho mỗi slide, văn bản gốc ở bên trái và bản dịch ở bên phải, cả ghi chú của người nói nữa. Sử dụng thiết lập dịch của bạn hiện tại; trước tiên sẽ hỏi khi nào văn bản sẽ được truyền qua internet.",
+  "打開": "Mở",
+  "送到網路翻譯？": "Gửi để dịch trực tuyến?",
+  "中英對照做好了": "Bản đa ngôn sẵn sàng",
+  "免費線上翻譯": "Dịch Trực tuyến miễn phí",
+  "LM Studio／Ollama（另一台電腦）": "LM Studio/Ollama trên một máy tính khác",
+  "雲端 API": "API Cloud",
+  "中英對照只支援 .pptx、.docx。": "Các bản tiếng song ngữ chỉ hoạt động với .pptx và .docx.",
+  "簡報太長（段落超過上限），請分成幾個檔再做。": "Bài trình bày quá dài (có quá nhiều đoạn); chia nó thành vài tệp.",
+  "文件太長（段落超過上限），請分成幾個檔再做。": "Tài liệu quá dài (có quá nhiều đoạn); chia nó thành nhiều tệp.",
+  "這個檔裡沒有文字可以翻。": "Không có văn bản trong tệp này để dịch.",
+  "高對比白": "Tương phản cao (trắng)",
+  "高對比白 (High Contrast Light)": "Tương phản cao (trắng)",
+  "高對比黑": "Tương phản cao (đen)",
+  "高對比黑 (High Contrast Dark)": "Tương phản cao (đen)",
+  "🎨 高對比白": "🎨 Tương phản cao (trắng)",
+  "🎨 高對比黑": "🎨 Tương phản cao (đen)",
+  "💬 問": "💬 Hỏi",
+  "⏹ 停止": "⏹ Dừng",
+  "💬 問這場會議：例如「交期最後說哪天？」「誰負責報價？」": "💬 Hỏi về cuộc họp này, ví dụ: \"Chúng ta đã thống nhất ngày giao hàng là khi nào?\" \"Ai đang lập báo giá?\"",
+  "用你已經設定的大型語言模型回答，每個答案附出處，點出處跳到那一句；沒有模型就用關鍵字找": "Được trả lời bởi mô hình ngôn ngữ mà bạn đã thiết lập, kèm theo các dòng nguồn; nhấp vào một nguồn để chuyển đến đó. Không có mô hình thì sẽ sử dụng tìm kiếm từ khóa.",
+  "已停止。": "Dừng lại.",
+  "這場會議裡沒找到答案。": "Không tìm thấy câu trả lời trong cuộc họp này.",
+  "可能相關的句子（點一下跳過去）：": "Các dòng có thể liên quan (nhấn để nhảy):",
+  "模型沒有標出處，請自己對照逐字稿確認。": "Mô hình không cung cấp các dòng nguồn nào; hãy tự kiểm tra bản ghi.",
+  "出處（點一下跳到那句）：": "Nguồn tin (nhấn để chuyển đến dòng):",
+  "關鍵字也找不到。換個說法，或改用上面的「搜尋」。": "Các từ khóa cũng không tìm thấy gì cả. Hãy thử những từ khác, hoặc dùng Tìm kiếm ở trên.",
+  "沒有找到可以用的大型語言模型（開啟 LM Studio 或 Ollama 並載入模型，或在「設定 → 翻譯」選雲端服務並填金鑰），先用關鍵字找：": "Không tìm thấy mô hình ngôn ngữ nào (mở LM Studio hoặc Ollama và tải một mô hình, hoặc chọn dịch vụ đám mây và nhập khóa của nó trong Cài đặt → Dịch). Hiện tại tìm kiếm từ khóa:",
+  "沒有同意送到雲端，什麼都沒送出；先用關鍵字找：": "Bạn không đồng ý gửi nó lên đám mây, nên không có gì được gửi đi. Hiện đang tìm từ khóa:",
+  "勾選要分享的詞存成檔案（.tltterms 或 .csv），傳給同部門的同事匯入。": "Lưu các điều khoản đã đánh dấu thành tệp (.tltterms hoặc .csv) để các đồng nghiệp trong nhóm của bạn có thể nhập.",
+  "匯入同事給的詞彙檔：一個一個勾；你已經有的詞保留你的寫法，新的詞加在最後面。": "Nhập tệp điều khoản của đồng nghiệp: đánh dấu những điều khoản bạn muốn; các điều khoản mà bạn đã có giữ nguyên cách diễn đạt, các điều khoản mới sẽ được đặt ở cuối.",
+  "📤 分享給同事…": "📤 Chia sẻ với đồng nghiệp…",
+  "📥 匯入同事的詞彙…": "📥 Nhập thuật ngữ của đồng nghiệp…",
+  "🚚 搬到新電腦（設定、詞彙、糾正記憶、生詞本）": "🚚 Di chuyển sang máy tính mới (cài đặt, bảng thuật ngữ, sửa lỗi đã học, sách từ vựng)",
+  "分享詞彙給同事": "Chia sẻ điều khoản với đồng nghiệp",
+  "勾選要分享的詞，存成檔案傳給同事（LINE、Email、共用資料夾都可以）。同事在設定 → 專業詞彙表按「📥 匯入同事的詞彙…」，勾一勾就加進去。內建的工程詞同事也有，預設不勾。": "Đánh dấu các thuật ngữ để chia sẻ và lưu chúng thành tệp để gửi cho đồng nghiệp (trò chuyện, email hoặc thư mục chia sẻ). Họ nhấn “📥 Nhập thuật ngữ của đồng nghiệp…” trong Cài đặt → Bảng thuật ngữ và đánh dấu những gì họ muốn. Các thuật ngữ kỹ thuật tích hợp không được đánh dấu: đồng nghiệp đã có chúng rồi.",
+  "匯入同事的詞彙": "Nhập điều khoản của đồng nghiệp",
+  "選擇同事給的檔案（.tltterms 或 .csv），或直接拖進這個視窗。你已經有的詞一律保留你的寫法；新的詞加在詞彙表後面（你排在前面的詞照樣優先給語音辨識用）。": "Chọn tệp từ đồng nghiệp của bạn (.tltterms hoặc .csv), hoặc dán nó vào cửa sổ này. Các thuật ngữ mà bạn đã có vẫn luôn giữ nguyên cách diễn đạt; các thuật ngữ mới sẽ được đặt ở cuối bảng thuật ngữ (các thuật ngữ của bạn ở đầu vẫn luôn được ưu tiên cho nhận dạng lời nói).",
+  "📂 選擇同事給的檔案…": "📂 Chọn tệp của đồng nghiệp…",
+  "譯法": "Xuất hình",
+  "同事的譯法": "Đồ hoạ của đồng nghiệp",
+  "💾 存成檔案…": "💾 Lưu như tệp…",
+  "加入勾選的詞": "Thêm các điều khoản đã đánh dấu",
+  "新的": "Mới",
+  "已經有了（一樣）": "Đã có ở đó (cùng)",
+  "存成團隊詞彙包": "Lưu tệp định nghĩa đội",
+  "選擇同事給的詞彙檔": "Chọn tệp thời gian của một đồng nghiệp",
+  "EI 團隊詞彙包 (*.tltterms);;CSV (*.csv)": "Thông số đội EI (*.tltterms);;CSV (*.csv)",
+  "團隊詞彙包 (*.tltterms *.csv *.json);;所有檔案 (*.*)": "Các điều khoản đội (*.tltterms *.csv *.json);;Tất cả tệp (*.*)",
+  "EI 搬家包 (*.tltmove)": "Gói chuyển EI (*.tltmove)",
+  "搬到新電腦": "Di chuyển đến máy tính mới",
+  "【這台】把設定（含專業詞彙表）、糾正記憶、生詞本存成一個搬家包，用隨身碟或雲端硬碟帶到新電腦。\n不包含：API 金鑰（加密過，只有這台解得開，到新電腦要重填）、逐字稿與會議紀錄（要搬請自己複製資料夾）。": "[Đây là PC] Lưu thiết lập của bạn (bao gồm bảng thuật ngữ), các sửa lỗi đã học và sách từ vựng thành một tập gói, rồi đưa nó đến PC mới qua ổ USB hoặc ổ đám mây.\nKhông bao gồm: chìa khóa API (được mã hóa nên chỉ máy tính này mới có thể đọc chúng; nhập lại chúng trên máy tính mới), bản ghi và ghi chú cuộc họp (hãy tự sao lưu thư mục của chúng).",
+  "📦 匯出搬家包…": "📦 Xuất bộ động tác…",
+  "【新電腦】選擇搬家包匯入。音訊裝置、視窗位置、顯示卡這些這台才有意義的設定保留新電腦的；糾正記憶與生詞本是合併，新電腦已經有的不改。匯入前會先把新電腦原本的檔案備份起來。": "[PC mới] Chọn bộ động tác để nhập. Các thiết lập chỉ hợp lý trên một chiếc PC (thiết bị âm thanh, vị trí cửa sổ, card đồ họa) vẫn giữ nguyên như cũ trên chiếc PC mới; các sửa lỗi đã học và cuốn từ điển ngữ pháp được hợp nhất, không có gì trong chiếc PC mới hiện có bị thay đổi. Tệp của chiếc PC mới được sao lưu trước tiên.",
+  "📥 匯入搬家包…": "📥 Nhập bộ di chuyển…",
+  "存成搬家包": "Lưu gói động tác",
+  "選擇搬家包": "Chọn gói động tác",
+  "匯入搬家包？": "Nhập gói di chuyển?",
+  "監聽中不能匯入：先按「停止」再匯入。": "Không thể nhập khi đang nghe: hãy ấn Dừng trước tiên.",
+  "設定視窗開著時不能匯入：先關掉設定再匯入。": "Không thể nhập khi Cài đặt đang mở: hãy đóng Cài đặt trước.",
+  "看不懂這個檔案的文字編碼（請存成 UTF-8）。": "Không thể đọc mã hóa văn bản của tệp này (hãy lưu dưới dạng UTF-8).",
+  "檔案太大（詞彙包最多 2 MB）。": "Tệp quá lớn (tệp term tối đa chỉ 2 MB).",
+  "檔案是空的。": "Tệp trống.",
+  "這不是 EI 的詞彙包（JSON 讀不出來）。": "Đây không phải tệp định nghĩa EI (JSON không thể đọc được).",
+  "這不是 EI 的詞彙包。": "Đây không phải là tệp định nghĩa EI.",
+  "檔案裡沒有詞。": "Không có điều khoản trong tệp.",
+  "打不開這個檔案。": "Không thể mở tệp này.",
+  "這台還沒有任何設定可以搬。": "Máy tính này chưa có thiết lập nào để di chuyển.",
+  "檔案太大，不是 EI 的搬家包。": "Tệp quá lớn để có thể là gói chuyển đổi EI.",
+  "打不開這個檔案，或它不是 EI 的搬家包。": "Không thể mở tệp này, hoặc nó không phải là gói EI move.",
+  "這不是 EI 的搬家包（裡面有不認得的檔案）。": "Đây không phải gói thao tác EI (nó chứa các tệp không xác định).",
+  "搬家包裡的檔案太大。": "Tệp trong gói chuyển động quá lớn.",
+  "搬家包壞掉了（有檔案讀不出來）。": "Gói di chuyển bị hư hại (không thể đọc tệp).",
+  "搬家包壞掉了。": "Bộ động tác bị hư hại.",
+  "這不是 EI 的搬家包。": "Đây không phải là gói di chuyển EI.",
+  "雙擊原文或譯文就能改。改好按「💾 存檔」，會換掉這部影片的字幕檔，逐字稿中心那一場也一起改。": "Nhấn chuột trái vào văn bản gốc hoặc bản dịch để chỉnh sửa. Khi hoàn tất, nhấn \"💾 Lưu\": nó sẽ thay thế tệp phụ đề của video này và cập nhật cùng phiên trong trung tâm bản ghi.",
+  "🔍 找字（只顯示有這個字的句子）": "🔍 Tìm (chỉ hiển thị các dòng có văn bản này)",
+  "存檔格式：": "Lưu như:",
+  "字幕檔格式：": "Định dạng tệp phụ đề:",
+  "時間": "Thời gian",
+  "講者": "người nói",
+  "譯文": "Dịch",
+  "全部一起改": "Đổi tất cả",
+  "改過的字記進糾正記憶（下次辨識和翻譯自動照你的寫法）": "Hãy nhớ những từ mà tôi đã thay đổi (thừa nhận và dịch dùng cách diễn đạt của tôi lần sau)",
+  "💾 存檔": "💾 Lưu",
+  "雙語（譯文在上）": "Nhiều ngôn ngữ (bản dịch Luôn ở trên)",
+  "雙語（原文在上）": "Đa ngôn ngữ (văn bản gốc Luôn ở trên)",
+  "✏ 校對字幕…": "✏ Xem phụ đề…",
+  "校對字幕": "Phụ đề",
+  "要聽發音，需要「念給對方聽（英文語音）」語音包（只念給你自己聽，不會傳到會議裡）。在 📦 離線包清單，按了才下載。": "Để nghe cách phát âm, bạn cần gói âm thanh \"Đọc cho đối phương (giọng tiếng Anh)\" (nó chỉ phát cho bạn, không bao giờ phát vào cuộc họp). Nó nằm trong danh sách gói ngoại tuyến 📦 và chỉ tải xuống khi bạn nhấp.",
+  "💾 匯出 Anki／CSV…": "💾 Xuất Anki / CSV…",
+  "📦 下載英文語音…": "📦 Tải giọng Anh…",
+  "🔊 例句": "🔊 Câu ví dụ",
+  "🔊 單字": "🔊 Từ",
+  "🔊 念例句": "🔊 Ví dụ:",
+  "🔊 念單字": "🔊 Nói một từ",
+  "🔁 多練一輪": "🔁 Luyện lại",
+  "今天的字都複習完了": "Tất cả các từ trong ngày hôm nay đều được xem xét",
+  "已匯出：Anki 用「檔案 → 匯入」選這個檔": "Đã xuất: trong Anki chọn Tệp → Nhập và chọn tệp này",
+  "從這台電腦的紀錄檔數出來：哪幾天有用、啟動幾次、沒有正常結束幾次、閃退幾次、自動恢復幾次（logs 資料夾，不含會議內容）。": "Được tính từ các tệp nhật ký của máy tính này: những ngày nó được sử dụng, tần suất khởi động, không kết thúc bình thường, bị gián đoạn hoặc tự khôi phục (thư mục nhật ký; không có nội dung cuộc họp).",
+  "這台電腦還沒有使用紀錄": "Chưa có ghi nhận sử dụng trên máy tính này",
+  "📈 這台電腦的穩定紀錄": "📈 Thành tích ổn định của máy tính này",
+  "已存到桌面：": "Lưu vào màn hình chủ:",
+  "翻譯中不讓電腦睡眠、螢幕不關閉": "Giữ PC tỉnh và màn hình sáng trong khi dịch",
+  "不讓電腦睡眠：": "Hãy tỉnh táo:",
+  "開始監聽後，電腦不會自動睡眠、螢幕不會自動關掉（例如看影片或長時間開會沒動滑鼠時）。": "Trong khi nghe, máy tính không ngủ và màn hình không tự tắt (ví dụ khi xem video hoặc trong một cuộc họp dài mà không cần chạm vào chuột).",
+  "• 只在監聽中有效：按停止、強制中斷或關掉 EI，就恢復 Windows 原本的電源設定。": "• Chỉ khi đang nghe: Dừng, dừng bằng cường độ hoặc đóng EI sẽ trả lại các thiết lập năng lượng riêng của Windows.",
+  "• 不會改 Windows 的電源設定；自己按睡眠、闔上筆電或按電源鍵照樣會睡。": "• Cài đặt năng lượng của Windows không được thay đổi; việc chọn Chế độ ngủ, đóng nắp máy tính xách tay hoặc nhấn nút nguồn vẫn khiến máy vào chế độ ngủ.",
+  "• 預設關。用電池時會比較耗電。": "• Tắt mặc định. Dùng nhiều pin hơn.",
+  "上次 EI 閃退了。按「回報問題」會附上紀錄（不含會議內容），幫我們找原因": "EI đã gặp sự cố lần trước. \"Báo cáo vấn đề\" sẽ lưu các log (không có nội dung cuộc họp), để chúng tôi có thể tìm ra nguyên nhân.",
+  "上次 EI 沒有正常結束（沒有閃退紀錄：可能是被強制關閉、斷電或當住）。按「回報問題」會附上紀錄（不含會議內容），幫我們找原因": "Lần trước EI không đóng bình thường (không ghi nhận lỗi vỡ: có thể đã đóng bằng cố ý, mất nguồn điện hoặc treo). \"Báo lỗi\" gắn các bản ghi log (không có nội dung cuộc họp) để chúng tôi có thể tìm ra nguyên nhân.",
+  "改成「中」": "Đổi sang Trung bình",
+  "語者靈敏度設成「高」：開會時同一個人常被分成好幾位語者，名字也比較對不上。改成「中」比較不會分錯（設定的「音訊、辨識與語者」可以改回）": "Độ nhạy người nói đang ở mức Cao: trong cuộc họp một người thường bị tách thành nhiều người nói và tên cũng khó khớp hơn. Trung bình ít tách sai hơn (có thể đổi lại trong Cài đặt, mục Âm thanh, nhận dạng và người nói)",
+  "語者靈敏度已改成「中」（設定裡可以改回）": "Đã đổi độ nhạy người nói sang Trung bình (có thể đổi lại trong Cài đặt)",
+  "設定檔正被其他程式使用，這次先用預設值，改的設定不會存檔；你原本的設定沒有被更動。請關閉程式再開一次": "Chương trình khác đang dùng tệp cài đặt. Lần này ứng dụng dùng cài đặt mặc định và các thay đổi sẽ không được lưu; cài đặt cũ của bạn vẫn còn nguyên. Hãy đóng ứng dụng rồi mở lại",
+  "這台的資料檔正被其他程式使用，請稍後再試。": "Chương trình khác đang dùng tệp dữ liệu trên máy này. Vui lòng thử lại sau.",
+  "翻譯服務回的內容讀不出譯文": "không đọc được bản dịch trong phản hồi của dịch vụ dịch",
+  "更新到新版本": "Cập nhật lên phiên bản mới",
+  "有新版本 v{new}，目前是 v{cur}。要下載 {mb} MB，裝好後程式會自動重新開啟。你的設定和紀錄都會保留。": "Đã có phiên bản v{new} (hiện tại là v{cur}). Cần tải {mb} MB, cài xong ứng dụng sẽ tự mở lại. Cài đặt và bản ghi của bạn được giữ nguyên.",
+  "下載並更新": "Tải và cập nhật",
+  "開啟下載頁面": "Mở trang tải xuống",
+  "以後再說": "Để sau",
+  "取消下載": "Hủy tải xuống",
+  "繼續下載": "Tải tiếp",
+  "再試一次": "Thử lại",
+  "立即安裝": "Cài đặt ngay",
+  "點此更新": "Bấm vào đây để cập nhật",
+  "正在下載… {done} / {total} MB": "Đang tải… {done} / {total} MB",
+  "下載已取消。": "Đã hủy tải xuống.",
+  "下載中斷了。按「繼續下載」會從剛才的地方接著下載。": "Quá trình tải bị gián đoạn. Bấm \"Tải tiếp\" để tiếp tục từ chỗ đã dừng.",
+  "這個檔案沒有通過安全檢查，已經刪除，沒有安裝。": "Tệp này không qua được kiểm tra an toàn nên đã bị xóa và chưa cài đặt gì.",
+  "下載好了。請先停止監聽和影片字幕製作，並關閉其他視窗（例如設定），再按「立即安裝」。": "Đã tải xong. Hãy dừng nghe và dừng tạo phụ đề video, đóng các cửa sổ khác của ứng dụng (như Cài đặt), rồi bấm \"Cài đặt ngay\".",
+  "安裝檔正被其他程式使用，可能是防毒軟體在掃描。請等一下再按「再試一次」，不用重新下載。": "Một chương trình khác đang dùng tệp cài đặt, có thể là phần mềm diệt virus đang quét. Hãy chờ một lát rồi bấm \"Thử lại\", không cần tải lại.",
+  "安裝檔不見了，可能被防毒軟體移走。按「再試一次」會重新下載。": "Tệp cài đặt không còn nữa, có thể phần mềm diệt virus đã xóa. Bấm \"Thử lại\" để tải lại.",
+  "正在安裝，程式會先關閉，裝好後自動重新開啟…": "Đang cài đặt. Ứng dụng sẽ đóng và tự mở lại khi xong…",
+  "安裝沒有完成，目前的版本可以繼續使用。": "Cài đặt chưa hoàn tất. Bạn vẫn có thể dùng phiên bản hiện tại.",
+  "磁碟空間不夠，需要約 {gb} GB。請清出空間後再試一次。": "Không đủ dung lượng đĩa, cần khoảng {gb} GB. Hãy giải phóng dung lượng rồi thử lại.",
+  "有新版本 v{new}。關閉設定視窗後，就會開啟更新視窗。": "Đã có phiên bản v{new}. Cửa sổ cập nhật sẽ mở sau khi bạn đóng phần Cài đặt.",
+  "新版的說明檔沒有通過安全檢查，這次不更新。請稍後再試，或向開發者確認。": "Thông tin phiên bản mới không qua được kiểm tra an toàn nên lần này không cập nhật. Hãy thử lại sau hoặc hỏi nhà phát triển.",
+  "這次只用這台電腦上的翻譯，文字不會送到網路上。": "Lần này chỉ dùng bản dịch trên máy tính này; văn bản không được gửi lên mạng.",
+  "NVIDIA 顯示卡加速包還沒下載，先用 CPU 辨識…": "Chưa tải gói tăng tốc NVIDIA, tạm dùng CPU để nhận dạng…",
+  "NVIDIA 顯示卡加速包還沒下載": "chưa tải gói tăng tốc NVIDIA",
+  "⚡ NVIDIA 顯示卡加速": "⚡ Tăng tốc bằng GPU NVIDIA",
+  "有 NVIDIA 顯示卡的電腦：語音辨識和 AI 離線翻譯改用顯示卡跑，又快又準；沒下載時用 CPU。裝好約佔 824 MB": "Dành cho máy có card NVIDIA: nhận dạng giọng nói và dịch AI ngoại tuyến chạy bằng GPU, nhanh và chính xác hơn; nếu chưa tải thì dùng CPU. Chiếm khoảng 824 MB",
+  "看看怎麼贊助：街口、支付寶掃碼，或 PayPal、Ko-fi。不贊助功能也完全一樣。": "Xem cách ủng hộ: mã QR JKoPay, Alipay, hoặc PayPal, Ko-fi. Không ủng hộ thì mọi tính năng vẫn như nhau.",
+  "只在這裡下載：github.com/Ghost3995/evointerpreter/releases　｜　授權：GPL-3.0（開源）": "Chỉ tải chính thức tại đây: github.com/Ghost3995/evointerpreter/releases  |  Giấy phép: GPL-3.0 (mã nguồn mở)",
+  "正在下載 NVIDIA 顯示卡加速包…（📦 離線包可以看進度）": "Đang tải gói tăng tốc NVIDIA… (xem tiến độ ở 📦 Gói ngoại tuyến)",
+  "顯示卡加速包下載失敗": "Tải gói tăng tốc GPU thất bại",
+  "顯示卡加速已就緒": "Tăng tốc GPU đã sẵn sàng",
+  "下次按「▶ 開始翻譯」就會改用顯示卡（正在翻譯的話，先停止再開始）": "Lần tới nhấn ▶ Bắt đầu sẽ dùng GPU (nếu đang dịch, hãy dừng rồi bắt đầu lại)",
+  "下載伺服器不支援分段下載，請稍後再試": "Máy chủ không hỗ trợ tải từng phần, vui lòng thử lại sau",
+  "支持開發": "Ủng hộ phát triển",
+  "譯活完全免費，贊助與否功能都一樣。如果它幫上了你的忙，歡迎請作者喝杯咖啡，謝謝！": "EvoInterpreter hoàn toàn miễn phí, ủng hộ hay không thì tính năng vẫn như nhau. Nếu ứng dụng giúp ích cho bạn, bạn có thể mời tác giả một ly cà phê. Cảm ơn bạn!",
+  "街口支付（台灣，各銀行與電子支付的 TWQR 都能掃）": "JKoPay (Đài Loan; quét bằng ứng dụng ngân hàng hoặc ví hỗ trợ TWQR)",
+  "支付寶 Alipay": "Alipay",
+  "PayPal（海外）": "PayPal (ngoài Đài Loan)",
+  "Ko-fi（可以刷卡）": "Ko-fi (thanh toán bằng thẻ)",
+  "旁白": "Người dẫn",
+  "要回報問題：到 GitHub 的 Issues 頁面新增一則，把這個 .zip 拖進去（公開的，任何人都看得到）。裡面有版本、處理器和顯示卡型號、使用次數、速度和遮蔽過的紀錄，沒有會議內容。": "Để báo lỗi: tạo Issue mới trên GitHub và kéo tệp .zip này vào (công khai, ai cũng xem được). Bên trong có phiên bản, kiểu CPU và GPU, số lần dùng, tốc độ và nhật ký đã che, không có nội dung cuộc họp.",
+  "回報包裡的檔案：": "Các tệp trong gói báo cáo:",
+  "（只有數字和型號；install_id 是隨機代號，只用來分辨是不是同一台電腦）": "(Chỉ có số và tên kiểu máy; install_id là mã ngẫu nhiên, chỉ để biết có cùng một PC hay không)",
+  "回報包": "Gói báo cáo",
+  "存不了回報包：": "Không lưu được gói báo cáo: ",
+  "📤 存回報包（給開發者找問題用）": "📤 Lưu gói báo cáo (giúp nhà phát triển tìm lỗi)",
+  "選填：GitHub 帳號或 Email（送到 GitHub 的話，任何人都看得到）": "Tùy chọn: tài khoản GitHub hoặc email (ai cũng thấy nếu gửi lên GitHub)",
+  "GitHub 上的回報是公開的，任何人都看得到。": "Báo cáo trên GitHub là công khai, ai cũng xem được.",
+  "把回報內容、遮蔽後的 log 與截圖存成一個 .zip，可以拖進 GitHub 的回報頁面。": "Lưu báo cáo, nhật ký đã che và ảnh chụp thành một tệp .zip để kéo vào trang GitHub.",
+  "💡 「在 GitHub 送出」會打開回報頁面（需要 GitHub 帳號），內容任何人都看得到，送出前請先按「預覽內容」看過。要附紀錄或截圖，把回報包 .zip 拖進那個頁面。": "💡 \"Gửi lên GitHub\" mở trang báo lỗi (cần tài khoản GitHub). Ai cũng xem được nội dung, nên hãy nhấn Xem trước. Để đính kèm nhật ký hay ảnh, kéo tệp .zip báo cáo vào trang đó.",
+  "新版的說明檔沒有通過安全檢查，這次不更新。請稍後再試，或到 GitHub 的下載頁面看看。": "Tệp cập nhật của bản mới không qua kiểm tra an toàn nên chưa cập nhật gì. Hãy thử lại sau hoặc xem trang tải xuống trên GitHub.",
+  "點此開啟下載頁面（下載安裝檔執行即可更新）": "Nhấp để mở trang tải xuống (chạy trình cài đặt để cập nhật)",
+  "沒有找到可以用的內顯或 AMD／Intel 顯示卡（Vulkan）": "Không tìm thấy card đồ họa tích hợp, AMD hay Intel dùng được (Vulkan)",
+  "前幾次用內顯辨識時程式不正常結束，已停用；到設定重新選一次「內顯」可以再試": "Ứng dụng đã đóng bất thường vài lần khi dùng đồ họa tích hợp nên đã tắt; chọn lại trong Cài đặt để thử lại",
+  "顯示卡清單跟試跑時不一樣，這次先不用內顯": "Danh sách card đồ họa khác lúc chạy thử nên lần này không dùng đồ họa tích hợp",
+  "內顯試跑失敗": "Chạy thử đồ họa tích hợp thất bại",
+  "沒有開始": "chưa bắt đầu",
+  "舊的推論程式正在使用中，請重新啟動 App 之後再下載一次": "Chương trình nhận dạng cũ đang được dùng. Khởi động lại ứng dụng rồi tải lại",
+  "記憶體不足": "Không đủ bộ nhớ",
+  "✅ 正常": "✅ Bình thường",
+  "⚠ 偏慢": "⚠ Hơi chậm",
+  "⛔ 很慢": "⛔ Rất chậm",
+  "句子太少，還不能判斷": "Còn quá ít câu để đánh giá",
+  "還沒有紀錄（開始監聽、講幾句話之後再看）": "Chưa có dữ liệu (bắt đầu nghe, nói vài câu rồi xem lại)",
+  "• 語音辨識在 CPU 上跑：沒有 NVIDIA 顯示卡的電腦可以下載「內顯加速包」，或在設定把辨識模型換小一點": "• Nhận dạng chạy trên CPU: nếu không có card NVIDIA, hãy tải gói đồ họa tích hợp hoặc chọn mô hình nhỏ hơn trong Cài đặt",
+  "• 語音辨識比較慢：可以在設定把辨識模型換小一點，或關掉其他用顯示卡的程式": "• Nhận dạng chậm: chọn mô hình nhỏ hơn hoặc đóng chương trình khác đang dùng card đồ họa",
+  "• 翻譯比較慢：可以在設定改用「智慧自動」或其他翻譯方式": "• Dịch chậm: chuyển sang Tự động thông minh hoặc trình dịch khác trong Cài đặt",
+  "• 這個程式用了很多 CPU：可以把效能設定改成「省電」": "• Ứng dụng dùng nhiều CPU: đổi cấu hình hiệu năng sang Tiết kiệm điện",
+  "• 電腦跟不上即時辨識，常常跳過預覽：設定裡把「原文更新」間隔調長一點": "• Máy không theo kịp nhận dạng trực tiếp và hay bỏ qua bản xem trước: tăng khoảng thời gian cập nhật nguyên văn",
+  "英文簡報、文件（.pptx、.docx）還可以整份翻成中英對照的 Word，會前先讀。": "Slide và tài liệu tiếng Anh (.pptx, .docx) cũng có thể dịch thành tệp Word song ngữ để đọc trước cuộc họp.",
+  "這部影片還沒存過字幕": "Video này chưa có phụ đề nào được lưu",
+  "正在解壓縮語音資料…": "Đang giải nén dữ liệu giọng nói…",
+  "espeak-ng 初始化失敗": "Không khởi động được espeak-ng",
+  "加入製造業詞彙": "Thêm thuật ngữ sản xuất",
+  "辨識結果裡差一個字的四字成語（蕩然無效 → 蕩然無存、雷利風行 → 雷厲風行），\n或聽錯一個詞的英文片語（nip it in the butt → nip it in the bud）自動改回正確寫法。\n全部在本機查表，不會變慢；你用「修正這句」教過的改法永遠優先。": "Thành ngữ Trung Quốc bốn chữ sai một chữ (蕩然無效 → 蕩然無存)\nvà cụm từ tiếng Anh nghe nhầm một từ (nip it in the butt → nip it in the bud) được sửa tự động.\nTất cả tra trên máy này nên không chậm đi; cách sửa bạn đã dạy luôn được ưu tiên.",
+  "恢復全域預設": "Khôi phục mọi mặc định",
+  "確定要將所有設定（音訊來源、語音模型、雙語設定、線上翻譯服務、字體外觀與詞彙表）還原為出廠預設值嗎？\n\n（會保留視窗目前位置與大小，按下「套用」或「確定」後生效）": "Đặt lại mọi cài đặt (nguồn âm thanh, mô hình giọng nói, ngôn ngữ, dịch trực tuyến, phông chữ và bảng thuật ngữ) về mặc định?\n\n(Giữ nguyên vị trí và kích thước cửa sổ. Có hiệu lực sau khi nhấn Áp dụng hoặc Đồng ý)",
+  "已載入出廠全域預設設定；請按「套用」或「確定」保存生效。": "Đã nạp mặc định; nhấn Áp dụng hoặc Đồng ý để lưu.",
+  "正在背景偵測可用模型…": "Đang dò mô hình khả dụng trong nền…",
+  "未能讀到本機模型；使用「智慧自動」或免費線上翻譯仍可直接運作。": "Không đọc được mô hình cục bộ; Tự động thông minh và dịch trực tuyến miễn phí vẫn dùng được.",
+  "尚未抓到對象姓名（可開啟對方視訊／名單或手動輸入）": "Chưa có tên (mở video hoặc danh sách người tham dự, hoặc tự nhập)",
+  "通訊軟體": "Ứng dụng họp",
+  "無": "Không có",
+  "尚未偵測到 Teams／Zoom／LINE／Meet 會議視窗名單，仍會自動以聲紋區分「語者 1、語者 2…」，並可於下方手動命名。": "Không tìm thấy danh sách người dự của Teams, Zoom, LINE hay Meet. Người nói vẫn được phân biệt bằng giọng (Người nói 1, 2…) và bạn có thể đặt tên bên dưới.",
+  "媒體／頻道主持識別": "Phương tiện / người dẫn kênh",
+  "會議／聊天人名識別": "Tên trong cuộc họp / trò chuyện",
+  "未知程式": "Chương trình không rõ",
+  "放開滑鼠左鍵立即鎖定此視窗與隔離聲音": "Thả chuột để khóa cửa sổ này và chỉ thu âm thanh của nó",
+  "🎯 拖曳準心至任一螢幕視窗後放開左鍵\n即可鎖定聲音來源與自動解析頻道主／講者\n（在本程式上放開或按 Esc 取消）": "🎯 Kéo tâm ngắm vào một cửa sổ rồi thả\nđể khóa nguồn âm thanh và nhận ra người dẫn hoặc người nói\n(thả trên ứng dụng này hoặc nhấn Esc để hủy)",
+  "刪除離線語言包": "Xóa gói ngôn ngữ ngoại tuyến",
+  "已佔 計算中…": "Đã dùng: đang tính…",
+  "✅ 已安裝": "✅ Đã cài",
+  "⏸ 暫停翻譯": "⏸ Tạm dừng dịch",
+  "⏳ 模型準備中…": "⏳ Đang chuẩn bị mô hình…",
+  "📚 先在字幕裡用滑鼠反白要查的字或片語（在字上按住拖曳，或雙擊一個詞），再按 📚": "📚 Trước tiên chọn từ hoặc cụm từ trong phụ đề (kéo hoặc nhấp đúp), rồi nhấn 📚",
+  "已改用智慧自動翻譯（設定裡可以改回）": "Đã chuyển sang Tự động thông minh (có thể đổi lại trong Cài đặt)",
+  "拖曳框框換位置；滑到框框右上角按 × 可以拿掉。按這裡鎖定並記住": "Kéo khung để di chuyển; nhấn × ở góc trên phải để bỏ. Nhấp vào đây để khóa và ghi nhớ",
+  "圖片": "Hình ảnh",
+  "逐字稿": "Bản ghi",
+  "自訂端點": "Điểm cuối tùy chỉnh",
+  "請先下載「🧠 AI 高品質離線翻譯（Hy-MT3）」（要有 NVIDIA 顯示卡）": "Hãy tải 🧠 dịch ngoại tuyến bằng AI (Hy-MT3) trước (cần card NVIDIA)",
+  "義文": "Tiếng Ý",
+  "這個語言方向沒有小型離線包。要在斷網時翻譯，請勾選下面的 AI 高品質離線翻譯。": "Không có gói ngoại tuyến nhỏ cho chiều dịch này. Để dịch khi không có mạng, hãy chọn dịch ngoại tuyến AI chất lượng cao bên dưới.",
+  "這個語言方向沒有小型離線包；斷網時會用已安裝的 AI 高品質離線翻譯。": "Không có gói ngoại tuyến nhỏ cho chiều dịch này; khi không có mạng sẽ dùng bản dịch ngoại tuyến AI đã cài.",
+  "設定檔壞掉了，已換成預設值。翻譯先只用這台電腦上的，文字不會送到網路上；要用線上翻譯，請到 ⚙ 設定改": "Tệp cài đặt bị hỏng nên đã dùng cài đặt mặc định. Hiện chỉ dùng bản dịch trên máy tính này và văn bản không được gửi lên mạng; muốn dùng dịch trực tuyến, hãy đổi trong ⚙ Cài đặt"
+ },
+ "templates": [
+  [
+   "「(.+)」下載失敗，可在 📦 離線包重試（照舊用 CPU）",
+   "Tải \"{0}\" thất bại. Thử lại ở 📦 Gói ngoại tuyến (vẫn dùng CPU)"
+  ],
+  [
+   "這台有 NVIDIA 顯示卡，但語音辨識現在用 CPU 跑。下載加速包（約 (\\d+) MB）就能改用顯示卡，比較快也比較準",
+   "Máy này có card NVIDIA nhưng nhận dạng giọng nói đang chạy bằng CPU. Tải gói tăng tốc (khoảng {0} MB) để dùng GPU: nhanh và chính xác hơn"
+  ],
+  [
+   "磁碟空間不足（還需要約 (.+) GB）",
+   "Không đủ dung lượng đĩa (cần thêm khoảng {0} GB)"
+  ],
+  [
+   "語音辨識模型 (.+) → (.+)",
+   "mô hình phát biểu {0} → {1}"
+  ],
+  [
+   "「建議回答」會把這個問題和最近 5 分鐘的逐字稿（(\\d+) 句）傳送到雲端服務，請它寫幾句回答：\n(.+)\n\n會議內容會離開這台電腦，並依該服務的條款處理。這場會議要使用嗎？\n（每場會議都會再問一次）",
+   "\"Đáp lại đề xuất\" sẽ gửi câu hỏi này và 5 phút cuối của bản ghi ({0} dòng) đến một dịch vụ đám mây để viết vài đáp lại:\n{1}\n\nNội dung cuộc họp sẽ rời khỏi máy tính này và được xử lý theo điều khoản của dịch vụ đó. Dùng nó cho cuộc họp này?\n(Bạn sẽ lại được hỏi trong mỗi cuộc họp)"
+  ],
+  [
+   "建議失敗：(.+)。先用常用回話片語。",
+   "Đề xuất thất bại: {0}. Đây là những cụm từ phổ biến."
+  ],
+  [
+   "建議（(.+)）：挑一句複製或念給對方；內容請自己確認",
+   "Gợi ý ({0}): chọn một để sao chép hoặc nói; tự kiểm tra nội dung"
+  ],
+  [
+   "照會議內容想回答中…（(.+)）",
+   "Viết phản hồi từ cuộc họp… ({0})"
+  ],
+  [
+   "⚠ (.+) 已被其他程式占用（(.+)不會生效，可以改成 (.+)）",
+   "⚠ {0} đã được một ứng dụng khác sử dụng ({1} sẽ không hoạt động; {2} miễn phí)"
+  ],
+  [
+   "🔊 念給對方聽失敗（(.+)），詳見記錄檔",
+   "🔊 Đọc cho đối phương thất bại ({0}); xem nhật ký"
+  ],
+  [
+   "念給對方聽：播放裝置打不開（(.+)）",
+   "Đọc cho đối phương: thiết bị phát lại không thể mở ({0})"
+  ],
+  [
+   "語音包：未下載（約 ([\\d.]+) MB）",
+   "Gói giọng nói: chưa tải xuống (~{0} MB)"
+  ],
+  [
+   "未下載（約 ([\\d.]+) MB）",
+   "Chưa tải xuống (~{0} MB)"
+  ],
+  [
+   "約 ([\\d.]+) MB",
+   "~{0} MB"
+  ],
+  [
+   "可用 (\\d+) 緒：Whisper CPU (\\d+)／離線翻譯 (\\d+)／聲紋 (\\d+)",
+   "{0} luồng có sẵn: Whisper CPU {1} / dịch offline {2} / dấu vân giọng {3}"
+  ],
+  [
+   "版本 v(.+)",
+   "Phiên bản v{0}"
+  ],
+  [
+   "譯活 EvoInterpreter v(.+)",
+   "EvoInterpreter v{0}"
+  ],
+  [
+   "目前語者標籤：「(.*)」",
+   "Nhãn người nói hiện tại: \"{0}\""
+  ],
+  [
+   "⏳ 準備中 (\\d+)%",
+   "⏳ Chuẩn bị {0}%"
+  ],
+  [
+   "⏳ 模型準備中 \\((\\d+)%\\)",
+   "⏳ Chuẩn bị mô hình ({0}%)"
+  ],
+  [
+   "底 (\\d+)%",
+   "BG {0}%"
+  ],
+  [
+   "👥 語者 \\((\\d+)\\)",
+   "👥 Người nói ({0})"
+  ],
+  [
+   "📦 離線包 \\((\\d+)·(\\d+)MB\\)",
+   "📦 gói ngoại tuyến ({0}·{1} MB)"
+  ],
+  [
+   "偵測結果：記憶體 (\\d+) GB・CPU (\\d+) 核 (\\d+) 緒・(.*)",
+   "Phát hiện: {0} GB RAM · CPU {1} nhân / {2} luồng · {3}"
+  ],
+  [
+   "記憶體 (\\d+) GB・CPU (\\d+) 核 (\\d+) 緒・(.*)",
+   "{0} GB RAM · CPU {1} nhân / {2} luồng · {3}"
+  ],
+  [
+   "已套用「(.+?)」：(.+?)（調整了 (\\d+) 項，按「確定」後生效）",
+   "Áp dụng \"{0}\": {1} ({2} cài đặt đã thay đổi; có hiệu lực sau \"Đồng ý\")"
+  ],
+  [
+   "已套用「(.+?)」：(.+?)（目前設定已相同）",
+   "Áp dụng \"{0}\": {1} (cài đặt đã khớp)"
+  ],
+  [
+   "已依偵測到的硬體套用「(.+)」，可在 ⚙ 設定切換或微調",
+   "Áp dụng \"{0}\" dựa trên phần cứng được phát hiện — thay đổi hoặc điều chỉnh chi tiết trong ⚙ Cài đặt"
+  ],
+  [
+   "步驟 (\\d)/4：(.*)",
+   "Bước {0}/4: {1}"
+  ],
+  [
+   "正在切換語音辨識模型（(.+)）…",
+   "Thay đổi mô hình ngôn ngữ ({0})…"
+  ],
+  [
+   "正在載入語音模型 (.+)…",
+   "Đang tải mô hình ngôn ngữ {0}…"
+  ],
+  [
+   "語音模型 (.+) 已就緒 \\((.+)\\)",
+   "Mô hình phát biểu {0} sẵn sàng ({1})"
+  ],
+  [
+   "CUDA 無法使用，自動切換 CPU int8 \\((.*)\\)",
+   "CUDA không khả dụng, chuyển sang CPU int8 ({0})"
+  ],
+  [
+   "CUDA 偵測失敗，(.+) 秒後重試（(\\d+)/(\\d+)）：(.*)",
+   "Kiểm tra CUDA thất bại, đang thử lại trong {0}s ({1}/{2}): {3}"
+  ],
+  [
+   "CUDA OK（第 (\\d+) 次嘗試成功；首次失敗：(.*)）",
+   "CUDA OK (thành công khi thử {0}; lần thất bại đầu tiên: {1})"
+  ],
+  [
+   "🎯 已自動鎖回上次來源（(.+?)）：(.*)",
+   "🎯 Đã khóa lại nguồn trước ({0}): {1}"
+  ],
+  [
+   "⏳ 等待上次的來源「(.+)」開啟…（可用 🎯 重新選取）",
+   "⏳ Đang chờ nguồn cuối \"{0}\" mở… (hoặc chọn lại bằng 🎯)"
+  ],
+  [
+   "已匯出 (\\d+) 句字幕：",
+   "Đã xuất {0} phụ đề:"
+  ],
+  [
+   "已建立 (.+)，但逐字稿中沒有可用的句子。",
+   "Đã tạo {0}, nhưng bản ghi không có câu có thể sử dụng được."
+  ],
+  [
+   "儲存 (\\.\\w+) 字幕",
+   "Lưu {0} phụ đề"
+  ],
+  [
+   "已鎖定「(.+)」音訊 \\(PID (\\d+)\\)",
+   "Âm thanh bị khóa của \"{0}\" (PID {1})"
+  ],
+  [
+   "已鎖定「(.+)」：改收播放裝置「(.+)」的聲音（Windows 不讓別的程式單獨擷取它）",
+   "Đã khóa vào “{0}”: đang thu âm từ thiết bị phát “{1}” (Windows không cho ứng dụng khác thu riêng âm thanh của ứng dụng này)"
+  ],
+  [
+   "正在連接「(.+)」專屬音訊 \\(PID (\\d+)\\)…",
+   "Kết nối đến âm thanh \"{0}\" (PID {1})…"
+  ],
+  [
+   "(已偵測 .+|管理說話者與人名)（名單 (\\d+) 人）；點擊指派或修改語者名稱",
+   "{0} ({1} người được liệt kê); nhấn để gán hoặc đổi tên người nói"
+  ],
+  [
+   "已偵測 (.+)",
+   "Phát hiện {0}"
+  ],
+  [
+   "(.+)；點擊查看目前區分的說話者與人名對應",
+   "{0}; nhấn để xem bản đồ liên kết người nói - tên hiện tại"
+  ],
+  [
+   "\\[回報\\] v(.+)",
+   "[Báo cáo] v{0}"
+  ],
+  [
+   "(.+) \\(預設\\)",
+   "{0} (mặc định)"
+  ],
+  [
+   "(.+) 超過 15 MB，已略過。",
+   "{0} lớn hơn 15 MB và đã được bỏ qua."
+  ],
+  [
+   "已儲存：",
+   "Đã lưu:"
+  ],
+  [
+   "已在詞彙表：(.+?) → (.*)（加入會更新譯法）",
+   "Đã có trong bảng thuật ngữ: {0} → {1} (thêm cập nhật sẽ làm thay đổi bản dịch)"
+  ],
+  [
+   "目前：(.*)（留空＝保留原文）",
+   "Hiện tại: {0} (bỏ trống để giữ nguyên văn bản gốc)"
+  ],
+  [
+   "譯文：(.*)",
+   "Dịch: {0}"
+  ],
+  [
+   "📘 已加入專有名詞：(.*)",
+   "📘 Từ trong bảng thuật ngữ đã được thêm: {0}"
+  ],
+  [
+   "有新版本 v([\\d.]+)",
+   "Phiên bản mới v{0} đã có sẵn"
+  ],
+  [
+   "有新版本 v([\\d.]+)（目前 v([\\d.]+)）。",
+   "Phiên bản mới v{0} đã có sẵn (phiên bản hiện tại v{1})."
+  ],
+  [
+   "要開啟下載頁面嗎？（下載 QuickUpdate 執行即可更新）",
+   "Mở trang tải xuống? (Tải xuống và chạy QuickUpdate để cập nhật)"
+  ],
+  [
+   "目前已是最新版本（v([\\d.]+)）。?",
+   "Bạn đang sử dụng phiên bản mới nhất (v{0})."
+  ],
+  [
+   "無法檢查更新：(.*)",
+   "Không thể kiểm tra cập nhật: {0}"
+  ],
+  [
+   "無法連線到 GitHub（(.*)）",
+   "Không thể kết nối đến GitHub ({0})"
+  ],
+  [
+   "GitHub 回應錯誤（(.*)）",
+   "GitHub trả về lỗi ({0})"
+  ],
+  [
+   "🔔 有新版本 v([\\d.]+)（目前 v([\\d.]+)），可從系統匣通知或設定「關於與支持」下載",
+   "🔔 Phiên bản mới v{0} có sẵn (phiên bản hiện tại v{1}) — tải xuống từ thông báo trên thanh tác vụ hoặc Cài đặt › Về"
+  ],
+  [
+   "已選擇「雲端 OpenAI 相容 STT」，但尚未填入 API Key，開始翻譯時會無法辨識。",
+   "\"STT tương thích Cloud OpenAI\" đã được chọn nhưng không có khóa API được thiết lập, vì vậy việc nhận diện sẽ thất bại."
+  ],
+  [
+   "要改回「本機 Whisper」並儲存嗎？",
+   "Quay lại \"Local Whisper\" và lưu?"
+  ],
+  [
+   "（選「否」留在設定頁填入金鑰）",
+   "(Chọn \"Không\" để ở lại và nhập mật khẩu)"
+  ],
+  [
+   "(.+)（過去 (\\d+) 秒內又發生 (\\d+) 次）",
+   "{0} (lặp lại {2} lần nữa trong {1} giây qua)"
+  ],
+  [
+   "步驟 (\\d+) / (\\d+)",
+   "Bước {0} trong {1}"
+  ],
+  [
+   "下載離線翻譯包：(.+)（約 ([\\d.]+) MB）",
+   "Tải gói ngoại tuyến: {0} (~{1} MB)"
+  ],
+  [
+   "⚠ 無法開啟音訊裝置：(.*)",
+   "⚠ Không thể mở thiết bị âm thanh: {0}"
+  ],
+  [
+   "⚠ 離線包下載失敗：(.+)，可稍後在 📦 離線包重試（不影響線上翻譯）",
+   "⚠ Tải gói ngoại tuyến thất bại: {0}. Hãy thử lại sau, tại 📦 Gói ngoại tuyến (dịch trực tuyến vẫn hoạt động)"
+  ],
+  [
+   "📦 背景下載離線包：(.+)（(\\d+)%）— 關閉精靈後會繼續下載",
+   "📦 Đang tải gói ngoại tuyến ngầm: {0} ({1}%) — tiếp tục sau khi công cụ thủ thuật đóng lại"
+  ],
+  [
+   "「(.+)」下載完成，斷網時也能翻譯",
+   "\"{0}\" đã tải xuống. Dịch hiện cũng hoạt động ngoại tuyến được rồi"
+  ],
+  [
+   "「(.+)」下載失敗，可在 📦 離線包重試（不影響線上翻譯）",
+   "\"{0}\" không thể tải xuống. Hãy thử lại trong 📦 gói ngoại tuyến (dịch trực tuyến vẫn hoạt động)"
+  ],
+  [
+   "🔁 我說的話：(.+) → (.+)",
+   "🔁 Điều tôi nói: {0} → {1}"
+  ],
+  [
+   "🔁 雙向對話：系統音訊＝(.+)、麥克風＝(.+)（建議戴耳機，避免回音）",
+   "🔁 Hai chiều: âm thanh hệ thống = {0}, micrô = {1} (đeo tai nghe để tránh tiếng vang)"
+  ],
+  [
+   "⚠ (.+) 已被其他程式占用（(.+)不會生效，請換一組）",
+   "⚠ {0} đã được một ứng dụng khác sử dụng ({1} sẽ không hoạt động — chọn một cách khác)"
+  ],
+  [
+   "(.+) 已被其他程式占用（(.+)不會生效，請換一組）",
+   "{0} đã được một ứng dụng khác sử dụng ({1} sẽ không hoạt động — chọn một cách khác)"
+  ],
+  [
+   "⚠ (.+)：(.*) (需搭配 Ctrl、Alt 或 Win 鍵|無法辨識的按鍵)（不會生效）",
+   "⚠ {0}: {1} {2} (sẽ không hoạt động)"
+  ],
+  [
+   "⚠ (.+) 同時指定給「(.+)」與「(.+)」，只有前者會生效",
+   "⚠ {0} được gán cho cả \"{1}\" và \"{2}\"; chỉ có thứ nhất hoạt động"
+  ],
+  [
+   "「(.+)」的全域快捷鍵。點一下後按下新的組合鍵。",
+   "Phím tắt toàn cầu cho \"{0}\". Nhấp, sau đó nhấn tổ hợp phím mới."
+  ],
+  [
+   "恢復預設：(.+)",
+   "Đặt lại mặc định: {0}"
+  ],
+  [
+   "(.+) 已被其他程式占用，可到 ⚙ 設定 →「快捷鍵」更換",
+   "{0} đã được một ứng dụng khác sử dụng; thay đổi nó trong ⚙ Cài đặt → Phím tắt"
+  ],
+  [
+   "(.+) \\(((?:Ctrl|Alt|Shift|Win)\\+[^()]+|F\\d+)\\)",
+   "{0} ({1})"
+  ],
+  [
+   "預設音訊裝置已切換為「(.+)」，正在重新連接…",
+   "Đơn vị âm thanh mặc định đã được đổi sang \"{0}\", đang kết nối lại…"
+  ],
+  [
+   "偵測到音訊裝置：(.+)，正在連接…",
+   "Thiết bị âm thanh được phát hiện: {0}, đang kết nối…"
+  ],
+  [
+   "音訊裝置「(.+)」已中斷，正在切換…",
+   "Thiết bị âm thanh \"{0}\" đã ngắt kết nối, đang chuyển đổi…"
+  ],
+  [
+   "指定的音訊裝置「(.+)」已接回，正在重新連接…",
+   "Thiết bị âm thanh đã chọn \"{0}\" đã trở lại, đang kết nối lại…"
+  ],
+  [
+   "系統音訊：音訊裝置「(.+)」中斷，正在重新連接…",
+   "Âm thanh hệ thống: thiết bị \"{0}\" đã ngắt kết nối, đang kết nối lại…"
+  ],
+  [
+   "麥克風：音訊裝置「(.+)」中斷，正在重新連接…",
+   "Microphone: thiết bị \"{0}\" đã ngắt kết nối, đang kết nối lại…"
+  ],
+  [
+   "系統音訊：(.+)（即時收音中）",
+   "Âm thanh hệ thống: {0} (nghe)"
+  ],
+  [
+   "麥克風：(.+)（即時收音中）",
+   "Micro: {0} (nghe)"
+  ],
+  [
+   "自動恢復紀錄：累計 (\\d+) 次",
+   "Nhật ký khôi phục tự động: tổng cộng {0}"
+  ],
+  [
+   "最近一次：(.+)　(.+)（(\\d+) 秒）",
+   "Cuối: {0} {1} ({2} giây)"
+  ],
+  [
+   "✅ 已恢復（(\\d+) 秒）｜(.+)",
+   "✅ Hồi lại ({0} giây) | {1}"
+  ],
+  [
+   "⚠ 有聲音但 (\\d+) 秒沒有辨識結果，正在重新連接音訊…",
+   "⚠ Âm thanh trong {0} giây nhưng không có kết quả nhận diện, đang kết nối lại âm thanh…"
+  ],
+  [
+   "下載 AI 高品質離線翻譯（Hy-MT3，約 ([\\d.]+) GB）",
+   "Tải xuống Dịch ngoại tuyến bằng AI chất lượng cao (Hy-MT3, ~{0} GB)"
+  ],
+  [
+   "✅ AI 離線翻譯已就緒（顯卡）",
+   "✅ Dịch ngoại tuyến bằng AI đã sẵn sàng (GPU)"
+  ],
+  [
+   "✅ AI 離線翻譯已就緒（CPU）",
+   "✅ Dịch ngoại tuyến bằng AI đã sẵn sàng (CPU)"
+  ],
+  [
+   "(⚠ )?AI 離線翻譯在這台電腦太慢（試翻每句超過 ([\\d.]+) 秒）：有線上翻譯或離線語言包時用它們，都沒有時才用它",
+   "{0}Dịch ngoại tuyến bằng AI trên máy tính này quá chậm (quá {1} giây mỗi câu kiểm tra): khi có thể sẽ sử dụng Dịch ngoại tuyến hoặc gói ngôn ngữ Dịch ngoại tuyến, và chỉ được sử dụng khi cả hai đều không..."
+  ],
+  [
+   "⚠ 這台電腦跑 AI 離線翻譯太慢（每句約 ([\\d.]+) 秒），改用其他翻譯引擎",
+   "⚠ Dịch ngoại tuyến bằng AI trên chiếc PC này quá chậm (~{0} giây mỗi câu); đang sử dụng một bộ máy dịch khác"
+  ],
+  [
+   "下載中 (\\d+)%（(\\d+) / (\\d+) MB）",
+   "Đang tải xuống {0}% ({1} / {2} MB)"
+  ],
+  [
+   "驗證檔案 (.+)…",
+   "Xác minh tệp {0}…"
+  ],
+  [
+   "失敗：(.+)",
+   "Thất bại: {0}"
+  ],
+  [
+   "下載不完整（(\\d+) ≠ (\\d+) bytes）",
+   "Tải xuống không hoàn tất ({0} ≠ {1} byte)"
+  ],
+  [
+   "下載不完整：(.+)",
+   "Tải xuống không hoàn tất: {0}"
+  ],
+  [
+   "語言包損毀（(.+)）",
+   "Gói ngôn ngữ bị hỏng ({0})"
+  ],
+  [
+   "語言包不是有效的 ZIP（(.+)）",
+   "Gói ngôn ngữ không hợp lệ ({0})"
+  ],
+  [
+   "語言包內容不符（(.+)）",
+   "Nội dung gói ngôn ngữ không trùng khớp ({0})"
+  ],
+  [
+   "(.+) 大小不符（(\\d+) ≠ (\\d+)）",
+   "Không khớp kích thước {0} ({1} ≠ {2})"
+  ],
+  [
+   "(.+) 檢查碼不符",
+   "{0} checksum không khớp"
+  ],
+  [
+   "檔案驗證失敗（SHA256 不符）：(.+)",
+   "Xác thực tệp thất bại (không khớp SHA256): {0}"
+  ],
+  [
+   "(.+)（(\\d+) 句）",
+   "{0} ({1} câu)"
+  ],
+  [
+   "🔗 「(.+)」與…合併",
+   "🔗 Hợp nhất “{0}” với…"
+  ],
+  [
+   "（「(.+)」已併入「(.+)」）",
+   "(\"{0}\" đã được hợp nhất vào \"{1}\")"
+  ],
+  [
+   "這次摘要會把逐字稿內容（約 ([\\d,]+) 字）傳送到雲端服務：",
+   "Bản tóm tắt này sẽ gửi bản ghi (khoảng {0} ký tự) đến dịch vụ đám mây:"
+  ],
+  [
+   "正在用 (.+) 產生摘要…",
+   "Tạo báo cáo tóm tắt với {0}…"
+  ],
+  [
+   "摘要 API 錯誤 \\((\\d+)\\)：(.*)",
+   "Lỗi API tổng hợp ({0}): {1}"
+  ],
+  [
+   "本機 LLM 未開啟：(.+)",
+   "LLM nội bộ không đang chạy: {0}"
+  ],
+  [
+   "(.+)（語音辨識的 API 金鑰）：(.+)",
+   "{0} (khóa API nhận giọng nói): {1}"
+  ],
+  [
+   "自訂端點：(.+)",
+   "Điểm cuối tùy chỉnh: {0}"
+  ],
+  [
+   "(⚠ |)AI 離線翻譯啟動失敗（(.+)），請停止後重新開始翻譯再試",
+   "{0}Dịch ngoại tuyến bằng AI thất bại trong việc khởi động ({1}); dừng lại và bắt đầu dịch lại để thử lại"
+  ],
+  [
+   "(⚠ |)尚未下載「(.+?)」＋「(.+?)」離線語言包，請點工具列「📦 離線包」下載",
+   "{0}\"{1}\" + \"{2}\" gói ngoại tuyến không được tải xuống — nhấn \"📦 Gói ngoại tuyến\" trên thanh công cụ"
+  ],
+  [
+   "(⚠ |)尚未下載「(.+?)」離線語言包，請點工具列「📦 離線包」下載",
+   "{0}Gói ngoại tuyến “{1}” chưa được tải xuống — nhấn vào “📦 Gói ngoại tuyến” trên thanh công cụ"
+  ],
+  [
+   "逐字稿：最新一份（(.+)）",
+   "Bản ghi: mới nhất ({0})"
+  ],
+  [
+   "逐字稿：(.+)",
+   "Bản ghi: {0}"
+  ],
+  [
+   "🧠 已記住 (\\d+) 項修正，之後會自動套用",
+   "🧠 Đã ghi nhớ {0} chỉnh sửa; chúng sẽ được áp dụng tự động"
+  ],
+  [
+   "以後辨識成「(.+?)」都改成「(.+?)」",
+   "Từ nay, nhận diện “{0}” là “{1}”"
+  ],
+  [
+   "以後譯文裡的「(.+?)」都改成「(.+?)」",
+   "Từ nay, thay “{0}” bằng “{1}” trong dịch thuật"
+  ],
+  [
+   "這句以後都翻成「(.+?)」",
+   "Luôn dịch câu này thành “{0}”"
+  ],
+  [
+   "💡 名單上的 (\\d+) 個名字（(.+)）還不在專有名詞，加入後名字辨識更準",
+   "💡 {0} tên danh sách ({1}) chưa có trong bảng thuật ngữ; thêm chúng sẽ giúp nhận diện tên tốt hơn"
+  ],
+  [
+   "💡 常聽到「(.+?)」，加入專有名詞讓辨識與翻譯更準？",
+   "💡 \"{0}\" xuất hiện khá thường xuyên. Thêm nó vào bảng thuật ngữ để dễ nhận diện và dịch hơn?"
+  ],
+  [
+   "📘 已加入 (\\d+) 個名字到專有名詞",
+   "📘 Thêm {0} tên vào bảng thuật ngữ"
+  ],
+  [
+   "校對：檢查我會議中標 👎 的 (\\d+) 句",
+   "Hiệu đính: kiểm tra câu {0} mà tôi đã đánh dấu 👎"
+  ],
+  [
+   "其他句子也一起檢查（共 (\\d+) 句，比較久）",
+   "Cũng hãy kiểm tra các câu còn lại ({0} tổng cộng, chậm hơn)"
+  ],
+  [
+   "已記住 (\\d+) 項修正，之後會自動套用。",
+   "Đã ghi nhớ {0} chỉnh sửa; chúng sẽ được áp dụng tự động."
+  ],
+  [
+   "🧠 已記住 (\\d+) 個常誤聽的寫法 → (.+)",
+   "🧠 Đã nhớ {0} cách viết nghe nhầm → {1}"
+  ],
+  [
+   "常誤聽為不收：(.+)",
+   "Không được chấp nhận là nghe nhầm: {0}"
+  ],
+  [
+   "CPU int8（顯示卡不能用，暫用 (.+)）",
+   "CPU int8 (thẻ đồ họa không có sẵn, hiện đang sử dụng {0})"
+  ],
+  [
+   "會議中整理中（(.+)）",
+   "Tóm tắt trong cuộc họp ({0})"
+  ],
+  [
+   "(\\d+:\\d+) 更新（(.+)）",
+   "Cập nhật {0} ({1})"
+  ],
+  [
+   "這次整理失敗（(.+)），下次會再試",
+   "Cập nhật này thất bại ({0}); nó sẽ thử lại lần sau"
+  ],
+  [
+   "（(\\d+) 句等待整理）",
+   " ({0} câu đang chờ)"
+  ],
+  [
+   "會議助理會在這場會議中，每隔一陣子把新的逐字稿傳送到雲端服務整理重點：\n(.+)\n\n會議內容會離開這台電腦，並依該服務的條款處理。這場會議要開啟嗎？\n（每場會議都會再問一次）",
+   "Trong cuộc họp này, Trợ lý cuộc họp sẽ thỉnh thoảng gửi các dòng bản ghi mới đến một dịch vụ đám mây:\n{0}\n\nNội dung cuộc họp sẽ rời khỏi máy tính này và được xử lý theo điều khoản của dịch vụ đó. Bật nó cho cuộc họp này?\n(Bạn sẽ lại được yêu cầu cho mỗi cuộc họp)"
+  ],
+  [
+   "主視窗 (\\d+) 個、電影模式 (\\d+) 個按鈕",
+   "{0} nút cửa sổ chính và {1} nút rạp chiếu phim"
+  ],
+  [
+   "偵測到的語言（(.+)）跟設定的來源（(.+)）不同",
+   "Phát hiện {0}, nhưng ngôn ngữ nguồn được đặt thành {1}"
+  ],
+  [
+   "來源改成(.+)",
+   "Thay đổi nguồn sang {0}"
+  ],
+  [
+   "找不到 (.+)，請重新安裝。",
+   "{0} không tìm thấy; vui lòng cài lại."
+  ],
+  [
+   "隱藏期間 (\\d+) 句・查看",
+   "{0} dòng khi ẩn · Xem"
+  ],
+  [
+   "⏲ (.+) 秒消失：開",
+   "⏲ Làm sạch sau {0} giây: Bật"
+  ],
+  [
+   "⏲ (.+) 秒消失：關",
+   "⏲ Rõ sau {0} giây: Tắt"
+  ],
+  [
+   "UI: (.+) \\| ASR: (.+) \\| 譯: (.+) \\| 聲紋: 關閉",
+   "Giao diện người dùng: {0} | Phát hiện giọng nói: {1} | Phân tích ngôn ngữ: {2} | Dấu vân giọng: tắt"
+  ],
+  [
+   "已切換來源：(.+)（(.+)）",
+   "Nguồn đã chuyển: {0} ({1})"
+  ],
+  [
+   "正在即時切換音訊來源：(.+)…",
+   "Đổi nguồn âm thanh: {0}…"
+  ],
+  [
+   "🎯 已鎖定視窗：(.*)",
+   "🎯 Cửa sổ khóa: {0}"
+  ],
+  [
+   "📦 已無縫切換至離線翻譯（(.+)）",
+   "📦 Đã chuyển sang dịch offline ({0})"
+  ],
+  [
+   "⚠ (.+)，正在重新連接音訊…",
+   "⚠ {0}, đang kết nối lại âm thanh…"
+  ],
+  [
+   "有聲音但 (\\d+) 秒沒有辨識結果",
+   "Âm thanh trong {0} giây nhưng không có kết quả nhận dạng"
+  ],
+  [
+   "UI: (.+) \\| ASR: (.+) \\| 譯: (.+) \\| 聲紋: (.+)",
+   "Giao diện người dùng: {0} | Phát hiện giọng nói: {1} | Định tín: {2} | Dấu vân giọng: {3}"
+  ],
+  [
+   "極省記憶體 CPU INT8 \\((.+)\\)",
+   "CPU bộ nhớ cực thấp INT8 ({0})"
+  ],
+  [
+   "線上自動\\((.*)\\)",
+   "Tự động trực tuyến ({0})"
+  ],
+  [
+   "離線 NMT \\((.+)\\)",
+   "NMT ngoại tuyến ({0})"
+  ],
+  [
+   "已佔 ([\\d.]+) MB",
+   "{0} MB đã sử dụng"
+  ],
+  [
+   "✅ 已安裝 \\(([\\d.]+) MB\\)",
+   "✅ Đã cài đặt ({0} MB)"
+  ],
+  [
+   "準備下載 \\(([\\d.]+) MB\\)…",
+   "Đang chuẩn bị tải xuống ({0} MB)..."
+  ],
+  [
+   "已就緒（佔用 ([\\d.]+) MB）",
+   "Sẵn sàng ({0} MB đã dùng)"
+  ],
+  [
+   "失敗：(.*)",
+   "Thất bại: {0}"
+  ],
+  [
+   "已安裝 <b>(\\d+)</b> 個離線包 ｜ 總計佔用磁碟：<b>([\\d.]+) MB</b>",
+   "<b>{0}</b> gói ngoại tuyến đã cài đặt | Dung lượng đĩa sử dụng: <b>{1} MB</b>"
+  ],
+  [
+   "（約 (\\d+) 秒後可以再試）",
+   " (thử lại trong khoảng {0} giây)"
+  ],
+  [
+   "找到 (\\d+) 個候選，點一個填入「譯法」（可以再改）：",
+   "{0} ứng viên đã tìm thấy. Nhấn một người để điền bản dịch (bạn vẫn có thể chỉnh sửa nó):"
+  ],
+  [
+   "本機辭典找到 (\\d+) 個候選，點一個填入「譯法」（可以再改）：",
+   "{0} ứng viên đã tìm thấy trong các từ điển địa phương. Nhấp vào một ứng viên để điền bản dịch (bạn vẫn có thể chỉnh sửa nó):"
+  ],
+  [
+   "下載辭典 (\\d+)/(\\d+)…",
+   "Đang tải từ điển {0}/{1}…"
+  ],
+  [
+   "下載中斷（(.*)）",
+   "Tải xuống bị gián đoạn ({0})"
+  ],
+  [
+   "伺服器回應 (\\d+)",
+   "Máy chủ đã trả lời {0}"
+  ],
+  [
+   "「(.+)」下載完成，加專有名詞時可以不連網查譯名",
+   "\"{0}\" đã tải xuống. Tìm kiếm thuật ngữ giờ cũng hoạt động mà không cần mạng"
+  ],
+  [
+   "「(.+)」下載失敗，可在 📦 離線包重試（仍可線上查譯名）",
+   "\"{0}\" không thể tải xuống. Hãy thử lại trong 📦 gói ngoại tuyến (thủ thuật tìm kiếm trực tuyến vẫn hoạt động)"
+  ],
+  [
+   "(.+) 等 (\\d+) 個領域",
+   "{0} và những người khác ({1} trường)"
+  ],
+  [
+   "⚠ 本機 LLM（(.+)）超過 ([\\d.]+) 秒沒回應，這一場改用其他翻譯引擎，不再等它；重新開始監聽或改翻譯設定時會再試",
+   "⚠ LLM tại chỗ ({0}) không trả lời trong vòng {1} giây. Các bộ máy dịch khác sẽ được sử dụng cho phần còn lại của phiên này; điều này sẽ được thử lại khi bạn khởi động lại việc nghe hoặc thay đổi cài đặt dịch."
+  ],
+  [
+   "⚠ 本機 LLM（(.+)）超過 ([\\d.]+) 秒沒回應，這句改用其他翻譯引擎；這是你指定的模型，(\\d+) 秒後會再用它",
+   "⚠ LLM địa phương ({0}) không trả lời trong vòng {1} giây; câu này đã sử dụng một mô hình khác. Đây là mô hình bạn đã chọn, nên nó sẽ được sử dụng lại trong {2} giây"
+  ],
+  [
+   "(.+)（本機 LLM 太慢，這場先不用）",
+   "{0} (mô hình LLM địa phương quá chậm, không được sử dụng trong phiên này)"
+  ],
+  [
+   "內顯 Vulkan（(.+)，(.+)）",
+   "GPU tích hợp Vulkan ({0}, {1})"
+  ],
+  [
+   "CPU int8（(.+)，暫用 (.+)）",
+   "CPU int8 ({0}, hiện đang sử dụng {1})"
+  ],
+  [
+   "CPU int8（(.+)）",
+   "CPU int8 ({0})"
+  ],
+  [
+   "正在把語音模型載入內顯（(.+)）…",
+   "Đang nạp mô hình ngôn ngữ lên GPU tích hợp ({0})…"
+  ],
+  [
+   "語音模型已就緒（(.+)）",
+   "Mô hình phát biểu đã sẵn sàng ({0})"
+  ],
+  [
+   "語音辨識現在用 CPU 跑。下載加速包（約 (\\d+) MB）可以改用內顯，CPU 空出來做別的事；不能用時會自動改回 CPU",
+   "Nhận dạng giọng nói đang chạy trên CPU. Tải gói (khoảng {0} MB) để chạy trên GPU tích hợp và giải phóng CPU; khi không thể sử dụng được, nó sẽ tự động chuyển sang CPU."
+  ],
+  [
+   "推理裝置選了「內顯」，但加速包還沒下載（約 (\\d+) MB），現在先用 CPU",
+   "Thiết bị suy luận được đặt thành GPU tích hợp, nhưng gói chưa được tải xuống (khoảng {0} MB); hiện tại đang sử dụng CPU"
+  ],
+  [
+   "「(.+)」下載失敗，可在 📦 離線包重試（語音辨識照舊用 CPU）",
+   "\"{0}\" không thể tải xuống. Hãy thử lại trong 📦 gói ngoại tuyến (hệ thống nhận giọng nói vẫn đang sử dụng CPU)"
+  ],
+  [
+   "「(.+)」下載完成；到設定把「推理裝置」選「內顯」就會使用",
+   "\"{0}\" đã tải xuống. Chọn \"GPU tích hợp\" trong thiết bị suy luận ở Cài đặt để sử dụng nó"
+  ],
+  [
+   "「(.+)」下載完成；到設定把語音模型選 small 就會使用",
+   "\"{0}\" đã tải xuống. Đặt mô hình giọng nói thành nhỏ trong Cài đặt để sử dụng nó"
+  ],
+  [
+   "「(.+)」下載完成，下一句開始使用",
+   "\"{0}\" đã tải xuống. Nó được sử dụng ở câu tiếp theo"
+  ],
+  [
+   "請先下載「(.+)」",
+   "Tải xuống \"{0}\" trước"
+  ],
+  [
+   "⚠ 雲端語音辨識(.+)，已自動改用本機辨識，恢復後會自動切回",
+   "⚠ Nhận dạng giọng nói đám mây: {0}. Đã chuyển sang nhận dạng tại chỗ tự động; sẽ quay lại khi đám mây phục hồi"
+  ],
+  [
+   "⚠ 雲端語音辨識(.+)，本機辨識載入中",
+   "⚠ Nhận dạng giọng nói đám mây: {0}. Đang tải nhận dạng địa phương"
+  ],
+  [
+   "⚠ 雲端語音辨識(.+)；這台還沒有下載過本機語音模型，沒辦法接手（到 ⚙ 設定改用「本機 Whisper」就會下載）",
+   "⚠ Nhận dạng lời nói qua đám mây: {0}. Không có mô hình lời nói địa phương nào được tải xuống trên máy tính này, nên nó không thể thay thế (chọn \"Local Whisper\" trong ⚙ Cài đặt để tải một mô hình)"
+  ],
+  [
+   "⚠ 雲端語音辨識(.+)；翻譯選「智慧自動」時才會自動改用本機辨識",
+   "⚠ Nhận dạng lời nói trên đám mây: {0}. Chuyển tự động sang nhận dạng tại chỗ chỉ xảy ra với bản dịch \"Tự động thông minh\""
+  ],
+  [
+   "⚠ 雲端語音辨識([^，；。]+)",
+   "⚠ Nhận dạng giọng nói Cloud: {0}"
+  ],
+  [
+   "雲端 STT API（(.+)，先用本機辨識）",
+   "API Cloud STT ({0}); hiện đang sử dụng nhận dạng tích hợp"
+  ],
+  [
+   "雲端 STT API（([^，＋]+)）",
+   "API Cloud STT ({0})"
+  ],
+  [
+   "雲端 STT 逾時（(.+) 秒沒有回應）",
+   "Cloud STT hết thời gian (không có phản hồi trong {0} giây)"
+  ],
+  [
+   "雲端 STT 連不上（(.+)）",
+   "Không thể liên lạc được Cloud STT ({0})"
+  ],
+  [
+   "雲端語音辨識暫時不能用（(.+)），本機辨識也還不能接手",
+   "Khả năng nhận dạng lời nói dựa trên đám mây hiện chưa có sẵn ({0}), và việc nhận dạng tại chỗ vẫn chưa thể thay thế được."
+  ],
+  [
+   "(LM Studio|Ollama) (.+)。這個模式不會自動改用別的翻譯；要自動切換請改選「智慧自動」",
+   "{0} {1}. Chế độ này không bao giờ tự chuyển sang một phiên dịch viên khác; chọn \"Tự động thông minh\" để chuyển đổi tự động"
+  ],
+  [
+   "📘 已加入 (\\d+) 個專有名詞（會前備詞）",
+   "📘 Thêm {0} thuật ngữ vào bảng thuật ngữ (chuẩn bị cuộc họp)"
+  ],
+  [
+   "整理最近 5 分鐘（(\\d+) 句）中…（(.+)）",
+   "Tóm tắt 5 phút vừa qua ({0} câu)… ({1})"
+  ],
+  [
+   "最近 5 分鐘（(\\d+) 句）的重點（(.+)）",
+   "Điểm chính trong 5 phút qua ({0} câu) ({1})"
+  ],
+  [
+   "整理失敗：(.+)。請確認模型還開著，再按「重新整理」。",
+   "Tóm tắt thất bại: {0}. Kiểm tra xem mô hình vẫn đang chạy, sau đó nhấn Refresh."
+  ],
+  [
+   "翻成：(.+)",
+   "Dịch sang: {0}"
+  ],
+  [
+   "翻譯失敗：(.+)",
+   "Dịch thất bại: {0}"
+  ],
+  [
+   "「剛剛講了什麼」會把最近 5 分鐘的逐字稿（(\\d+) 句）傳送到雲端服務整理重點：\n(.+)\n\n會議內容會離開這台電腦，並依該服務的條款處理。這場會議要使用嗎？\n（每場會議都會再問一次）",
+   "\"Bản nào tôi bỏ lỡ\" sẽ gửi bản ghi 5 phút cuối ({0} câu) đến dịch vụ đám mây để tóm tắt:\n{1}\n\nNội dung cuộc họp sẽ rời khỏi máy tính này và được xử lý theo điều khoản của dịch vụ đó. Dùng nó cho cuộc họp này?\n(Bạn lại được yêu cầu cho mỗi cuộc họp)"
+  ],
+  [
+   "🎬 已加入 (\\d+) 部影片，翻好會存成同名 \\.srt",
+   "🎬 Đã thêm {0} video; mỗi video được lưu dưới dạng .srt cùng tên khi hoàn tất"
+  ],
+  [
+   "🎬 影片字幕完成：(.+)（逐字稿中心也有這一場）",
+   "🎬 Phụ đề video hoàn tất: {0} (cũng được lưu trong trung tâm bản ghi)"
+  ],
+  [
+   "🎬 影片字幕完成：(.+)",
+   "🎬 Phụ đề video đã hoàn thành: {0}"
+  ],
+  [
+   "🎬 影片字幕沒做成：(.+)",
+   "🎬 Phụ đề video thất bại: {0}"
+  ],
+  [
+   "翻譯中 (\\d+)%",
+   "Dịch {0}%"
+  ],
+  [
+   "暫停（正在即時監聽） (\\d+)%",
+   "Dừng (nghe trực tiếp) {0}%"
+  ],
+  [
+   "上次 EI (\\S+) 沒有正常結束（可能閃退了）。按「回報問題」會附上紀錄（不含會議內容），幫我們找原因",
+   "EI {0} lần trước không đóng bình thường (có thể đã bị sập). \"Báo lỗi\" gắn các bản ghi nhật ký (không có nội dung cuộc họp) để chúng tôi có thể tìm ra nguyên nhân."
+  ],
+  [
+   "這台電腦負擔偏重（開會時平均 ([\\d.]+) 顆核心、記憶體最多 ([\\d.]+) GB）：可以改成省資源設定（語音辨識換小一點的模型、關掉翻譯預覽）",
+   "Máy tính này đang chịu tải nặng (trung bình {0} nhân và tối đa {1} GB bộ nhớ trong thời gian họp): bạn có thể chuyển sang thiết lập nhẹ hơn (mô hình phát âm nhỏ hơn, xem trước dịch vụ tắt)"
+  ],
+  [
+   "(LM Studio|Ollama) 沒有開：翻譯會失敗。請打開 (?:LM Studio|Ollama) 並載入模型，或改用智慧自動",
+   "{0} không đang chạy: quá trình dịch sẽ thất bại. Mở {0} và tải một mô hình, hoặc chuyển sang Tự động thông minh"
+  ],
+  [
+   "記憶體最多 ([\\d.]+) MB",
+   "Đỉnh bộ nhớ {0} MB"
+  ],
+  [
+   "電腦：(.*)",
+   "Máy tính: {0}"
+  ],
+  [
+   "共 (\\d+) 個生詞",
+   "{0} từ"
+  ],
+  [
+   "還有 (\\d+) 個",
+   "{0} còn lại"
+  ],
+  [
+   "詞太多（一個詞彙包最多 (\\d+) 個）。",
+   "Quá nhiều thuật ngữ (tệp thuật ngữ chứa tối đa {0})."
+  ],
+  [
+   "這個搬家包是比較新的 EI（(.+)）做的，請先把這台更新到同一版或更新的版本。",
+   "Bộ thao tác này được tạo bởi một EI mới hơn ({0}); trước tiên hãy cập nhật PC này lên phiên bản đó hoặc cao hơn."
+  ],
+  [
+   "📝 校對字幕 — (.+)",
+   "📝 Xem phụ đề — {0}"
+  ],
+  [
+   "🔁 今天的複習（(\\d+) 個）",
+   "🔁 Đánh giá hôm nay ({0})"
+  ],
+  [
+   "今天該複習 (\\d+) 個、新字 (\\d+) 個",
+   "Đang được công bố hôm nay: {0} để xem xét, {1} mới"
+  ],
+  [
+   "下次複習：(\\S+)",
+   "Đánh giá tiếp theo: {0}"
+  ],
+  [
+   "從 (\\S+) 起用了 (\\d+) 天（最長連續 (\\d+) 天），啟動 (\\d+) 次",
+   "Đã được sử dụng {1} ngày kể từ {0} (tổng thời gian dài nhất {2} ngày), bắt đầu {3} lần"
+  ],
+  [
+   "沒有正常結束 (\\d+) 次、閃退 (\\d+) 次、自動恢復 (\\d+) 次",
+   "Không kết thúc bình thường {0} lần, bị sập {1} lần, tự động khôi phục {2} lần"
+  ],
+  [
+   "最後一次閃退：(\\S+)",
+   "Vụ nổ cuối cùng: {0}"
+  ],
+  [
+   "語者 (\\d+)",
+   "Người nói {0}"
+  ],
+  [
+   "旁白 (\\d+)",
+   "Người dẫn {0}"
+  ],
+  [
+   "● (.+) \\((\\d+)句\\)",
+   "● {0} ({1} câu)"
+  ],
+  [
+   "這台 Windows 的版本較舊（組建 (.+)），沒辦法只抓一個程式的聲音。請把音訊來源改成「系統音訊」",
+   "Phiên bản Windows này quá cũ (bản dựng {0}) nên không thu được âm thanh của riêng một chương trình. Hãy đổi nguồn âm thanh sang Âm thanh hệ thống"
+  ],
+  [
+   "找不到音訊擷取元件：(.+)",
+   "Không tìm thấy thành phần thu âm thanh: {0}"
+  ],
+  [
+   "等待 (.+) 啟動中…",
+   "Đang chờ {0} khởi động…"
+  ],
+  [
+   "(.+)：(.+)（即時收音中）",
+   "{0}: {1} (đang nghe)"
+  ],
+  [
+   "啟動 Teams 音訊擷取失敗：(.+)",
+   "Không thể bắt đầu thu âm thanh Teams: {0}"
+  ],
+  [
+   "(.+) 目前無聲音（若改用系統全域音效可切「系統音訊」）",
+   "{0} hiện không có âm thanh (chuyển sang Âm thanh hệ thống để thu tất cả)"
+  ],
+  [
+   "(.+)：等待音訊裝置連線…（接上後會自動恢復）",
+   "{0}: đang chờ thiết bị âm thanh… (tự tiếp tục khi kết nối)"
+  ],
+  [
+   "Teams 音訊中斷：(.+)",
+   "Âm thanh Teams bị gián đoạn: {0}"
+  ],
+  [
+   "(.+)：音訊裝置「(.+)」中斷，正在重新連接…",
+   "{0}: thiết bị \"{1}\" bị ngắt, đang kết nối lại…"
+  ],
+  [
+   "音訊裝置「(.+)」中斷",
+   "Thiết bị âm thanh \"{0}\" bị ngắt kết nối"
+  ],
+  [
+   "音訊裝置開啟失敗：(.+)",
+   "Không mở được thiết bị âm thanh: {0}"
+  ],
+  [
+   "翻譯模型「(.+)」已停用或不存在。請到「設定 → 翻譯」按「偵測模型」重新選一個",
+   "Mô hình dịch \"{0}\" đã ngừng hoặc không tồn tại. Vào Cài đặt → Dịch và nhấn Phát hiện mô hình để chọn lại"
+  ],
+  [
+   "更新到 (.+) 沒有成功，目前還是 (.+)。你的設定和紀錄都沒有變動",
+   "Cập nhật lên {0} không thành công, hiện vẫn là {1}. Cài đặt và bản ghi của bạn không thay đổi"
+  ],
+  [
+   "雲端翻譯的模型 (.+) 已經停用（或即將停用），改用 (.+)；可以到 ⚙ 設定改選別的模型",
+   "Mô hình đám mây {0} đã (hoặc sắp) ngừng, nên chuyển sang {1}; có thể chọn mô hình khác trong ⚙ Cài đặt"
+  ],
+  [
+   "音訊已中斷超過 (.+) 秒仍未恢復，請檢查耳機或音訊裝置是否已連線。",
+   "Âm thanh đã gián đoạn hơn {0} giây. Hãy kiểm tra tai nghe hoặc thiết bị âm thanh đã kết nối chưa."
+  ],
+  [
+   "初始化失敗：(.+)",
+   "Khởi động thất bại: {0}"
+  ],
+  [
+   "✅ AI 離線翻譯已就緒（(.+)）",
+   "✅ Dịch ngoại tuyến bằng AI đã sẵn sàng ({0})"
+  ],
+  [
+   "語音辨識失敗：(.+)",
+   "Nhận dạng giọng nói thất bại: {0}"
+  ],
+  [
+   "模型切換失敗：(.+)",
+   "Không đổi được mô hình: {0}"
+  ],
+  [
+   "（翻譯失敗：(.+)）",
+   "(Dịch thất bại: {0})"
+  ],
+  [
+   "正在載入極省記憶體模型 (.+) \\(CPU INT8\\) …",
+   "Đang tải mô hình tiết kiệm bộ nhớ {0} (CPU INT8)…"
+  ],
+  [
+   "極省記憶體模式已就緒 \\((.+) CPU INT8\\)",
+   "Chế độ tiết kiệm bộ nhớ đã sẵn sàng ({0} CPU INT8)"
+  ],
+  [
+   "所有線上翻譯服務均暫時無法連線：(.+)",
+   "Hiện không kết nối được dịch vụ dịch trực tuyến nào: {0}"
+  ],
+  [
+   "翻譯 API 錯誤 \\((.+)\\)：(.+)",
+   "Lỗi API dịch ({0}): {1}"
+  ],
+  [
+   "(.+) 連不上或不能用",
+   "Không kết nối hoặc không dùng được {0}"
+  ],
+  [
+   "(.+)。這個模式不會自動改用別的翻譯；要自動切換請改選「智慧自動」",
+   "{0}. Chế độ này không tự chuyển sang trình dịch khác; hãy chọn Tự động thông minh nếu muốn tự chuyển"
+  ],
+  [
+   "本機翻譯服務未開啟：(.+)",
+   "Dịch vụ dịch cục bộ chưa chạy: {0}"
+  ],
+  [
+   "雲端 STT 錯誤 \\((.+)\\)：(.+)",
+   "Lỗi nhận dạng giọng nói đám mây ({0}): {1}"
+  ],
+  [
+   "第一次使用，正在下載語音模型 (.+)…",
+   "Lần đầu sử dụng: đang tải mô hình giọng nói {0}…"
+  ],
+  [
+   "第一次使用，正在下載語音模型 (.+)：(.+)／(.+)（(.+)%）",
+   "Lần đầu sử dụng: đang tải mô hình giọng nói {0}: {1} / {2} ({3}%)"
+  ],
+  [
+   "（約 (.+)）",
+   " (khoảng {0})"
+  ],
+  [
+   "語音模型 (.+) 還沒下載完(.*)：連不上下載網站 huggingface\\.co。確認網路後按「再試一次」",
+   "Mô hình giọng nói {0} chưa tải xong{1}: không kết nối được huggingface.co. Kiểm tra mạng rồi nhấn Thử lại"
+  ],
+  [
+   "語音模型 (.+) 下載失敗：磁碟空間不夠(.*)。清出空間後按「再試一次」",
+   "Không tải được mô hình giọng nói {0}: không đủ dung lượng đĩa{1}. Giải phóng dung lượng rồi nhấn Thử lại"
+  ],
+  [
+   "現在查不到下載頁面。請晚點再試，或直接打開 (.+)",
+   "Hiện không tìm thấy trang tải xuống. Hãy thử lại sau, hoặc mở {0}"
+  ],
+  [
+   "有新版本 v(.+)（目前 v(.+)）。\n要開啟下載頁面嗎？（下載安裝檔執行，設定和逐字稿都會保留）",
+   "Có bản mới v{0} (đang dùng v{1}).\nMở trang tải xuống? (Chạy trình cài đặt; cài đặt và bản ghi vẫn được giữ)"
+  ],
+  [
+   "內顯模型載入失敗：(.+)",
+   "Không tải được mô hình trên đồ họa tích hợp: {0}"
+  ],
+  [
+   "內顯試跑沒辦法啟動：(.+)",
+   "Không thể bắt đầu chạy thử đồ họa tích hợp: {0}"
+  ],
+  [
+   "內顯試跑超過 (.+) 秒沒有回應（停在 (.+)）",
+   "Chạy thử đồ họa tích hợp không phản hồi trong {0} giây (dừng ở {1})"
+  ],
+  [
+   "內顯試跑時程式結束（停在 (.+)，退出碼 (.+)）",
+   "Chạy thử đồ họa tích hợp kết thúc đột ngột (ở {0}, mã {1})"
+  ],
+  [
+   "推論程式大小不符：(.+)",
+   "Chương trình nhận dạng sai kích thước: {0}"
+  ],
+  [
+   "推論程式驗證失敗（SHA256 不符）：(.+)",
+   "Xác minh chương trình nhận dạng thất bại (SHA256 không khớp): {0}"
+  ],
+  [
+   "下載內容不符：(.+)",
+   "Tệp tải về không khớp: {0}"
+  ],
+  [
+   "尚未下載(.+)離線語言包，請點工具列「📦 離線包」下載",
+   "Chưa tải gói ngôn ngữ ngoại tuyến {0}. Nhấn 📦 Gói ngoại tuyến trên thanh công cụ"
+  ],
+  [
+   "效能自我檢查（(.+)，(.+) 分鐘，(.+) 句）：(.+)",
+   "Kiểm tra hiệu năng ({0}, {1} phút, {2} câu): {3}"
+  ],
+  [
+   "講完到譯文出現：中位數 (.+) 秒、九成在 (.+) 秒內、超過 3 秒 (.+) 句",
+   "Từ lúc nói xong đến khi có bản dịch: trung vị {0} giây, 90% trong {1} giây, {2} câu trên 3 giây"
+  ],
+  [
+   "語音辨識 (.+)／(.+) 秒、翻譯 (.+)／(.+) 秒、CPU 平均 (.+) 核",
+   "Nhận dạng {0} / {1} giây, dịch {2} / {3} giây, CPU trung bình {4} nhân"
+  ],
+  [
+   "不支援的逐字稿格式：(.+)（請選擇 \\.jsonl 或 \\.txt）",
+   "Định dạng bản ghi không hỗ trợ: {0} (chọn .jsonl hoặc .txt)"
+  ],
+  [
+   "不支援的輸出格式：(.+)",
+   "Định dạng xuất không hỗ trợ: {0}"
+  ],
+  [
+   "(.+)：讀取失敗",
+   "{0}: không đọc được"
+  ],
+  [
+   "影片或聲音檔 \\((.+)\\)",
+   "Tệp video hoặc âm thanh ({0})"
+  ],
+  [
+   "約剩 (.+) 小時 (.+) 分",
+   "còn khoảng {0} giờ {1} phút"
+  ],
+  [
+   "約剩 (.+) 分鐘",
+   "còn khoảng {0} phút"
+  ],
+  [
+   "排隊中（從 (.+)% 接著做）",
+   "Đang chờ (tiếp tục từ {0}%)"
+  ],
+  [
+   "完成（(.+) 句，已存進逐字稿中心）",
+   "Xong ({0} câu, đã lưu vào trung tâm bản ghi)"
+  ],
+  [
+   "完成（(.+) 句、(.+) 位講者，已存進逐字稿中心）",
+   "Xong ({0} câu, {1} người nói, đã lưu vào trung tâm bản ghi)"
+  ],
+  [
+   "語音資料缺少 (.+)",
+   "Dữ liệu giọng nói thiếu {0}"
+  ],
+  [
+   "espeak\\-ng 沒有語言 (.+)",
+   "espeak-ng không có ngôn ngữ {0}"
+  ],
+  [
+   "加入 (.+) 個電子製造業常用縮寫（BOM、EVT、DVT、PVT、MP…）。你已經有的詞不會被改。MP 會固定翻成「量產」，看一般影片時可能不適合。",
+   "Thêm {0} từ viết tắt thường dùng trong sản xuất điện tử (BOM, EVT, DVT, PVT, MP…). Các thuật ngữ bạn đã có không bị đổi. MP luôn được dịch là \"sản xuất hàng loạt\", có thể không hợp với video thông thường."
+  ],
+  [
+   "只在這裡下載：(.+)　｜　授權：GPL\\-3\\.0（開源）",
+   "Chỉ tải tại đây: {0}　|　Giấy phép: GPL-3.0 (mã nguồn mở)"
+  ],
+  [
+   "正在背景測試翻譯連線（→ (.+)）…",
+   "Đang kiểm tra kết nối dịch trong nền (→ {0})…"
+  ],
+  [
+   "成功（(.+) → (.+)）：(.+)",
+   "Thành công ({0} → {1}): {2}"
+  ],
+  [
+   "偵測結果：(.+)",
+   "Đã phát hiện: {0}"
+  ],
+  [
+   "偵測到已載入模型：(.+)（共 (.+) 個模型）",
+   "Mô hình đang nạp: {0} (tổng {1} mô hình)"
+  ],
+  [
+   "讀取成功，共找到 (.+) 個可用模型（即使未載入，翻譯時也會按選定名稱自動載入）。",
+   "Tìm thấy {0} mô hình (mô hình đã chọn sẽ tự nạp khi dịch)."
+  ],
+  [
+   "⚠ (.+)：(.+) (.+)（不會生效）",
+   "⚠ {0}: {1} {2} (sẽ không hoạt động)"
+  ],
+  [
+   "偵測程式：(.+) ｜ 目前發言：(.+)",
+   "Ứng dụng: {0} | Đang nói: {1}"
+  ],
+  [
+   "擷取與會者名單：(.+)",
+   "Người tham dự tìm thấy: {0}"
+  ],
+  [
+   "🎯 目標視窗：(.+) \\(PID (.+)\\)",
+   "🎯 Cửa sổ đích: {0} (PID {1})"
+  ],
+  [
+   "標題：(.+)",
+   "Tiêu đề: {0}"
+  ],
+  [
+   "模式：(.+)",
+   "Chế độ: {0}"
+  ],
+  [
+   "確定要移除「(.+)」（釋放 (.+) MB）嗎？",
+   "Gỡ \"{0}\" (giải phóng {1} MB)?"
+  ],
+  [
+   "確定要移除「(.+)」嗎？",
+   "Gỡ \"{0}\"?"
+  ],
+  [
+   "🔊 念給對方聽：(.+)",
+   "🔊 Đang đọc cho đối phương: {0}"
+  ],
+  [
+   "📚 已用瀏覽器查：(.+)",
+   "📚 Đã tra bằng trình duyệt: {0}"
+  ],
+  [
+   "(.+)（名單 (.+) 人）；點擊指派或修改語者名稱",
+   "{0} ({1} người trong danh sách); nhấp để gán hoặc đổi tên người nói"
+  ],
+  [
+   "上次 (.+) 閃退了。按「回報問題」會附上紀錄（不含會議內容），幫我們找原因",
+   "Lần trước {0} bị sập. \"Báo cáo sự cố\" sẽ đính kèm nhật ký (không có nội dung cuộc họp) để tìm nguyên nhân"
+  ],
+  [
+   "上次 (.+) 沒有正常結束（沒有閃退紀錄：可能是被強制關閉、斷電或當住）。按「回報問題」會附上紀錄（不含會議內容），幫我們找原因",
+   "Lần trước {0} không đóng bình thường (không ghi nhận sập: có thể bị buộc đóng, mất điện hoặc treo). \"Báo cáo sự cố\" sẽ đính kèm nhật ký (không có nội dung cuộc họp)"
+  ],
+  [
+   "(.+) 沒有開：翻譯會失敗。請打開 (.+) 並載入模型，或改用智慧自動",
+   "{0} chưa mở nên dịch sẽ thất bại. Mở {1} và nạp mô hình, hoặc chuyển sang Tự động thông minh"
+  ],
+  [
+   "有新版本 v(.+)。關閉設定視窗後，就會開啟更新視窗。",
+   "Có bản mới v{0}. Cửa sổ cập nhật mở sau khi đóng Cài đặt."
+  ],
+  [
+   "無法載入 GPU QML 介面：(.+)",
+   "Không tải được giao diện: {0}"
+  ],
+  [
+   "CUDA 載入 Whisper 失敗：(.+)",
+   "Không tải được Whisper bằng CUDA: {0}"
+  ],
+  [
+   "可用顯存不足 \\((.+) MB < (.+) MB\\)",
+   "Không đủ bộ nhớ đồ họa trống ({0} MB < {1} MB)"
+  ],
+  [
+   "儲存 (\\.\\w+) 字幕",
+   "Lưu phụ đề {0}"
+  ],
+  [
+   "預載入 Whisper 語音模型（(.+)）…",
+   "đang tải mô hình giọng nói Whisper ({0})…"
+  ],
+  [
+   "(.+)（過去 (\\d+) 秒內又發生 (\\d+) 次）",
+   "{0} (thêm {2} lần trong {1} giây qua)"
+  ],
+  [
+   "LLM 輸出異常冗長（(\\d+) 字，原文 (\\d+) 字）",
+   "Kết quả của mô hình quá dài ({0} ký tự cho {1})"
+  ],
+  [
+   "(Google GTX|Google Clients5|MyMemory) 錯誤 \\((.+)\\)",
+   "Lỗi {0} ({1})"
+  ],
+  [
+   "llama-server 啟動失敗（(.+?)(?:，結束碼 (\\S+))?）：(.*)",
+   "Không khởi động được llama-server ({0} {1}): {2}"
+  ],
+  [
+   "(.+)（已重試 (\\d+) 次）",
+   "{0} (đã thử lại {1} lần)"
+  ],
+  [
+   "CUDA 驅動存取例外 \\((.*)\\)",
+   "CUDA driver access error ({0})"
+  ],
+  [
+   "(cuInit|cuDeviceGet|cuDevicePrimaryCtxRetain) 失敗 \\((.*)\\)",
+   "{0} failed ({1})"
+  ],
+  [
+   "CUDA 初始化偵測失敗 \\((.*)\\)",
+   "CUDA start-up check failed ({0})"
+  ],
+  [
+   "ctranslate2 查詢失敗 \\((.*)\\)",
+   "ctranslate2 query failed ({0})"
+  ],
+  [
+   "CUDA Whisper 子行程測試退出碼 (.+)",
+   "CUDA Whisper test process exit code {0}"
+  ],
+  [
+   "CUDA 子行程偵測失敗 \\((.*)\\)",
+   "CUDA test process failed ({0})"
+  ],
+  [
+   "加速包缺少檔案：(.+)",
+   "Gói tăng tốc thiếu tệp: {0}"
+  ],
+  [
+   "語音模型載入失敗：(.+)",
+   "Không tải được mô hình giọng nói: {0}"
+  ],
+  [
+   "雲端模型「(.+)」已停用或不存在。請到「設定 → 翻譯」改選別的模型或翻譯服務",
+   "Mô hình đám mây “{0}” đã ngừng hoạt động hoặc không tồn tại. Vào Cài đặt → Dịch và chọn mô hình hoặc dịch vụ khác"
+  ]
+ ],
+ "badge": {
+  "繁中": "ZH-TW",
+  "簡中": "ZH-CN",
+  "日文": "JA",
+  "韓文": "KO",
+  "德文": "DE",
+  "法文": "FR",
+  "西文": "ES",
+  "越文": "VI",
+  "泰文": "TH",
+  "印尼文": "ID",
+  "葡文": "PT",
+  "義文": "IT",
+  "俄文": "RU"
+ }
+}

@@ -1,0 +1,15 @@
+# 靜態分析（開發用；ruff 不打包進 App）。執行：.\.venv\Scripts\ruff.exe check .
+target-version = "py311"
+line-length = 140
+extend-exclude = ["build", "dist", "release", ".stitch"]
+
+[lint]
+# F: pyflakes（未定義名稱、重複定義…）  E9: 語法錯誤  B023/B904: 迴圈閉包、例外鏈  PLE: pylint errors
+select = ["F", "E9", "B023", "B904", "PLE"]
+ignore = ["F401", "E402", "B904"]
+
+[lint.per-file-ignores]
+# 這兩支測試在函式結尾 del app，ruff 誤判巢狀使用為未定義；entry.py 的 _on_quit 同理（del bridge 在 app.exec() 之後）
+"tests/verify_v310.py" = ["F821"]
+"tests/verify_v311.py" = ["F821"]
+"app/entry.py" = ["F821"]

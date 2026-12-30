@@ -1,0 +1,9 @@
+Microsoft Visual C++ Runtime and Universal C Runtime (msvcp140*.dll, vcruntime140*.dll, ucrtbase.dll, api-ms-win-*.dll)
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+These files are Microsoft redistributables ("Distributable Code"), shipped unmodified as part of this program under the
+Microsoft Software License Terms for Visual Studio:
+  https://visualstudio.microsoft.com/license-terms/
+  https://learn.microsoft.com/visualstudio/releases/2022/redistribution
+They are not covered by this program's GPL license. The Python license file (python.txt) repeats Microsoft's conditions
+for the copies that come with Python.

@@ -1,0 +1,485 @@
+{
+ "about": "#106 regression material: structure of a real Teams caption panel read through UI Automation on 2026-12-23 (new Teams, Traditional Chinese captions). Masked: every CJK run is 字 or 字×N, every Latin run is a, every digit 9. Only depth, control type, automation-id shape and zone flags are real. No names, no meeting text.",
+ "title_shape": "a a a a a | a a a. | a.a@a.a | Microsoft Teams",
+ "zones": [
+  {
+   "caption": false,
+   "roster": true
+  },
+  {
+   "caption": true,
+   "roster": false
+  },
+  {
+   "caption": true,
+   "roster": false
+  }
+ ],
+ "nodes": [
+  {
+   "d": 0,
+   "ct": "Button",
+   "aid": "a-a",
+   "name": "字字",
+   "cap": false,
+   "ros": true
+  },
+  {
+   "d": 0,
+   "ct": "Button",
+   "aid": "a-a-a",
+   "name": "字×4",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 0,
+   "ct": "Group",
+   "aid": "",
+   "name": "字×6",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 1,
+   "ct": "Text",
+   "aid": "",
+   "name": "字×6",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 1,
+   "ct": "Button",
+   "aid": "a-a-a-a-a9",
+   "name": "字×13 字×4",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 1,
+   "ct": "Button",
+   "aid": "a-a-a-a-a9",
+   "name": "字×13 字×4",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 1,
+   "ct": "Button",
+   "aid": "a-a-a-a-a-a-a",
+   "name": "字×4、字×4",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 1,
+   "ct": "Button",
+   "aid": "a-a-a-a-a",
+   "name": "字×6",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 1,
+   "ct": "Button",
+   "aid": "",
+   "name": "字×5",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 1,
+   "ct": "Group",
+   "aid": "",
+   "name": "字×4",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字，字字字，字×12？",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字。",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字。",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字，字字。",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字，字字字99字字，字×10，字，字×5，字×7a a字字字，字a字×9，字×12，字×5？字×7a a字a a字×17",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字字a字字字？字×12？",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字×18，字×6。",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字，字×12？字字。",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字，字×9，字×9a，字×7a字×9，字×16？",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字×21。",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字字，字，字×6a字字字a字×12？",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字字，字字。",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字。",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字×7，字字字a字字字。",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字×9，a9字×6，字×16？",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字字字，字a字×6a，字字a字字，字×9，字字字，字字字。",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字。",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字×6a。",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字×5。",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字，字字。",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字字a字×4，字×5a9字×5？字×10a a。",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字，字字，字字。",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字×4，字×12a字×499字9字×13。",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "a a",
+   "cap": true,
+   "ros": false
+  },
+  {
+   "d": 4,
+   "ct": "Text",
+   "aid": "",
+   "name": "字×6a字×999字9字×8",
+   "cap": true,
+   "ros": false
+  }
+ ],
+ "live_caption_pairs": 20
+}
