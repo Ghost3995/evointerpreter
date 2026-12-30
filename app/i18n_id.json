@@ -1,6 +1,28 @@
 {
  "_note": "v3.40 machine translation (Hy-MT3-1.8B + glossary) with hand fixes; keys = Traditional Chinese UI text",
  "strings": {
+  "（翻譯失敗：沒有譯文）": "(Terjemahan gagal: tidak ada hasil)",
+  "這台電腦上的翻譯翻不出這段，沒有送到網路": "PC ini tidak dapat menerjemahkan bagian ini, dan teksnya tidak dikirim ke internet",
+  "需要先下載語音模型": "Model suara harus diunduh dulu",
+  "送到網路翻譯": "Kirim ke internet",
+  "這個語言方向沒有小型離線包；AI 高品質離線翻譯停用中，斷網時不能翻譯。": "Tidak ada paket offline kecil untuk arah bahasa ini dan terjemahan offline AI nonaktif, jadi tanpa internet tidak bisa menerjemahkan.",
+  "需要的離線翻譯包已安裝，但有停用的；要用時到「📦 離線包」按「啟用」。": "Paket offline yang diperlukan telah terpasang, tetapi ada yang nonaktif. Untuk memakainya, buka 📦 Paket offline lalu tekan Aktifkan.",
+  "AI 高品質離線翻譯已安裝，但停用中；要用時到「📦 離線包」按「啟用」。": "Terjemahan offline AI telah terpasang tetapi nonaktif. Untuk memakainya, buka 📦 Paket offline lalu tekan Aktifkan.",
+  "⏸ 暫停（需要的包停用中）": "⏸ Dijeda (paket yang dibutuhkan nonaktif)",
+  "停用": "Nonaktifkan",
+  "啟用": "Aktifkan",
+  "停用 / 啟用": "Nonaktif / aktif",
+  "⏸ 停用中（檔案還在）": "⏸ Nonaktif (file disimpan)",
+  "檔案留在電腦上，只是不使用；隨時可以再啟用，不必重新下載": "File tetap ada di PC ini, hanya tidak dipakai. Bisa diaktifkan lagi kapan saja tanpa mengunduh ulang",
+  "• 暫時不想用某一包：按「停用」，檔案會留著，要用時按「啟用」就好，不必重新下載。": "• Sementara tidak ingin memakai suatu paket: tekan Nonaktifkan, filenya tetap disimpan. Tekan Aktifkan untuk memakainya lagi tanpa mengunduh ulang.",
+  "離線包停用中": "paket offline nonaktif",
+  "NVIDIA 顯示卡加速包停用中": "paket akselerasi NVIDIA nonaktif",
+  "內顯加速包停用中": "paket akselerasi GPU terintegrasi nonaktif",
+  "NVIDIA 顯示卡加速包停用中，用 CPU 辨識…": "Paket akselerasi NVIDIA nonaktif, pengenalan memakai CPU…",
+  "加速包有停用或啟用，重新載入語音模型…": "Paket akselerasi diaktifkan atau dinonaktifkan, memuat ulang model suara…",
+  "語音包：停用中": "Paket suara: nonaktif",
+  "語音包停用中，請先啟用": "Paket suara nonaktif, aktifkan dulu",
+  "🔊 「念給對方聽（英文語音）」語音包停用中，請按「啟用」": "🔊 Paket suara untuk dibacakan ke lawan bicara (Inggris) nonaktif. Tekan Aktifkan",
   " 秒": " s",
   " 緒": " thread",
   "AI 離線翻譯這句沒有翻出來，下一句會繼續翻譯": "Terjemahan offline AI tidak dapat menerjemahkan kalimat ini; kalimat berikutnya akan diterjemahkan seperti biasa",
@@ -1722,6 +1744,42 @@
   "設定檔壞掉了，已換成預設值。翻譯先只用這台電腦上的，文字不會送到網路上；要用線上翻譯，請到 ⚙ 設定改": "File pengaturan rusak, jadi pengaturan bawaan dipakai. Untuk sementara hanya terjemahan di komputer ini yang dipakai dan teks tidak dikirim ke internet; untuk memakai terjemahan online, ubah di ⚙ Pengaturan"
  },
  "templates": [
+  [
+   "停用後語音辨識改用 CPU，要多下載語音模型 (.+)（約 (.+)），下次按「▶ 開始翻譯」時下載。要停用嗎？",
+   "Jika dinonaktifkan, pengenalan suara memakai CPU dan perlu satu model suara lagi, {0} (sekitar {1}). Model diunduh saat ▶ Mulai ditekan berikutnya. Nonaktifkan?"
+  ],
+  [
+   "「(.+)」已停用，檔案還在。智慧自動接下來改用本機 LLM 或線上翻譯（線上會把文字送到網路）",
+   "\"{0}\" dinonaktifkan. Filenya disimpan. Otomatis cerdas sekarang memakai LLM lokal atau terjemahan online (online mengirim teks ke internet)"
+  ],
+  [
+   "(⚠ |)AI 離線翻譯停用中，請點工具列「📦 離線包」按「啟用」",
+   "{0}Terjemahan offline AI nonaktif. Buka 📦 Paket offline di bilah alat lalu tekan Aktifkan"
+  ],
+  [
+   "(⚠ |)「(.+)」停用中，請點工具列「📦 離線包」按「啟用」",
+   "{0}\"{1}\" nonaktif. Buka 📦 Paket offline di bilah alat lalu tekan Aktifkan"
+  ],
+  [
+   "要先啟用「(.+)」才能用這一包",
+   "Aktifkan \"{0}\" dulu untuk memakai paket ini"
+  ],
+  [
+   "「(.+)」已停用，下次按「▶ 開始翻譯」時生效",
+   "\"{0}\" dinonaktifkan. Berlaku saat ▶ Mulai ditekan berikutnya"
+  ],
+  [
+   "「(.+)」已啟用，下次按「▶ 開始翻譯」時生效",
+   "\"{0}\" diaktifkan. Berlaku saat ▶ Mulai ditekan berikutnya"
+  ],
+  [
+   "「(.+)」已停用，檔案還在，隨時可以再啟用",
+   "\"{0}\" dinonaktifkan. Filenya disimpan, bisa diaktifkan lagi kapan saja"
+  ],
+  [
+   "「(.+)」已啟用",
+   "\"{0}\" diaktifkan"
+  ],
   [
    "「(.+)」下載失敗，可在 📦 離線包重試（照舊用 CPU）",
    "\"{0}\" gagal diunduh. Coba lagi di 📦 Paket offline (tetap memakai CPU)"

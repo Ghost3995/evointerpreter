@@ -7,7 +7,9 @@
   所以從 styles.xml 查名字）開新的一節。
 - 翻譯：使用者目前的翻譯設定（_FileEngine.translate，跟即時定稿同一條路：詞彙表、使用者教過的改法）；同一段文字只翻一次；
   只有數字符號、或已經是目標語言的段落不翻；很長的段落切成句子再翻。即時監聽時暫停（跟影片字幕一樣，共用翻譯）。
-- 會送到網路的翻譯（免費線上、雲端 API，或智慧自動但這台沒有 AI 離線翻譯）→ 每次按之前先問（U9）。
+- 會送到網路的翻譯（免費線上、雲端 API，或智慧自動但這台沒有 AI 離線翻譯）→ 每次按之前先問（U9）；
+  做到一半才變成要送（停用了 AI 離線翻譯、改了翻譯引擎）→ 停下來先問，沒回答就不送（v4.0.10）。
+  沒同意時由 `LiveTranslator.local_only()` 在翻譯層擋：AI 離線翻譯還在啟動、逾時、當掉、翻不合格都不會改送線上。
 - 輸出：原檔旁邊 `<檔名>_雙語.docx`（英文介面 `_bilingual.docx`），已經有就加 (2)，絕不覆蓋；每張投影片一節，兩欄表格
   左原文右譯文、一段對一段，備忘稿另一個表格。先寫 .part 再換名，取消或失敗不留半個檔。
 - log 只記數量（U15）。
@@ -310,7 +312,9 @@ def translate_sections(sections: List[Section], translate: Callable[[str, str], 
             outs = []
             for piece in pieces(u.text):
                 try:
-                    outs.append((translate(piece, lang) or "").strip())
+                    outs.append((translate(piece, lang) or "").strip() or "（翻譯失敗：沒有譯文）")  # 空白要看得出來是沒翻到
+                except Cancelled:  # 等使用者回答要不要送到網路時取消了
+                    raise
                 except Exception as exc:  # noqa: BLE001 一段失敗不影響別段
                     outs.append(f"{FAIL_MARK}：{str(exc)[:80]}）")
             u.translation = joiner.join(o for o in outs if o)
@@ -404,7 +408,9 @@ def write_new(src: Path, data: bytes) -> Path:
 @dataclass
 class DeckJob:
     path: Path
-    state: str = "queued"  # queued / running / paused / done / failed / cancelled
+    state: str = "queued"  # queued / running / paused / ask / done / failed / cancelled
+    cloud_ok: str = ""  # 使用者同意送去的地方（空字串＝沒有同意送到網路）
+    ask: str = ""  # state == "ask" 時：現在會送去哪裡（等使用者回答）
     done: int = 0
     total: int = 0
     out_path: Optional[Path] = None
@@ -459,6 +465,9 @@ def run_job(job: DeckJob, translate: Callable[[str, str], str], target: str,
     return job
 
 
+ASK_RECHECK_S = 1.0
+
+
 class DeckQueue:
     """一次做一份；即時監聽時、模型還沒好時暫停（跟影片字幕一樣用 Condition 等，不輪詢）。"""
 
@@ -497,15 +506,73 @@ class DeckQueue:
             job.state = "running"
             self._on_change(job)
 
-    def add(self, paths) -> List[DeckJob]:
+    def _cloud_gate(self, job: DeckJob, eng) -> None:
+        """v4.0.10（U9）：每一段送出前看現在會不會送到網路。開始時不會、做到一半變成會（停用了 AI 離線翻譯、改了翻譯引擎）
+        → 停下來等使用者回答；又變成不會送（按了「啟用」）就自己接著做。取消 → 丟 Cancelled，這一段不送。"""
+        where = getattr(eng, "cloud_target", None)
+        if where is None:
+            return
+        while True:
+            name = str(where() or "")
+            if job.cancel.is_set() or self._closed:
+                raise Cancelled()
+            if not name or name == job.cloud_ok:
+                break
+            if job.state != "ask" or job.ask != name:
+                job.state, job.ask = "ask", name
+                self._on_change(job)
+            with self._lock:
+                if not (job.cancel.is_set() or self._closed or name == job.cloud_ok):
+                    self._wake.wait(ASK_RECHECK_S)  # 只有等回答時才定時再看一次：設定改了、包啟用了不會通知這裡
+        if job.state == "ask":
+            job.state, job.ask = "running", ""
+            self._on_change(job)
+            self._gate(job)  # 等的時候可能開始監聽了
+            if job.cancel.is_set() or self._closed:
+                raise Cancelled()
+            self._cloud_gate(job, eng)
+
+    def _translate(self, job: DeckJob, eng, text: str, lang: str) -> str:
+        """翻一段。使用者沒有同意送到網路 → 只用這台電腦翻（translate_local 在翻譯層擋住，不是只看設定）。
+        翻不出來：是整個不能用了（停用、當掉重開也沒用）→ 停下來問；只是這一段不合格 → 標成失敗，接著翻下一段。"""
+        from .translator import NetworkNotAllowed
+
+        local = getattr(eng, "translate_local", None)
+        while True:
+            self._cloud_gate(job, eng)
+            if job.cloud_ok or local is None:
+                return eng.translate(text, lang)
+            try:
+                return local(text, lang, lambda: job.cancel.is_set() or self._closed)
+            except NetworkNotAllowed:
+                if job.cancel.is_set() or self._closed:
+                    raise Cancelled() from None
+                if not eng.cloud_target():
+                    raise
+
+    def answer_cloud(self, ok: bool) -> int:
+        """使用者回答「要不要送到網路」：同意 → 正在等的和後面排隊的都照這個答案；不要 → 都取消。回傳幾份。"""
+        with self._lock:
+            name = next((j.ask for j in self.jobs if j.state == "ask"), "")
+            hit = [j for j in self.jobs if j.state in ("queued", "ask")] if name else []
+            for j in hit:
+                if ok:
+                    j.cloud_ok = name
+                else:
+                    j.cancel.set()
+            self._wake.notify_all()
+        return len(hit)
+
+    def add(self, paths, cloud_ok: str = "") -> List[DeckJob]:
+        """cloud_ok：按下時已經問過、使用者同意送去的地方（cloud_name 的結果）。"""
         added = []
         with self._lock:
-            known = {str(j.path).lower() for j in self.jobs if j.state in ("queued", "running", "paused")}
+            known = {str(j.path).lower() for j in self.jobs if j.state in ("queued", "running", "paused", "ask")}
             for p in paths:
                 p = Path(p)
                 if not is_deck(p) or str(p).lower() in known:
                     continue
-                job = DeckJob(p)
+                job = DeckJob(p, cloud_ok=cloud_ok)
                 self.jobs.append(job)
                 known.add(str(p).lower())
                 added.append(job)
@@ -518,7 +585,7 @@ class DeckQueue:
         return added
 
     def busy(self) -> bool:
-        return any(j.state in ("queued", "running", "paused") for j in self.jobs)
+        return any(j.state in ("queued", "running", "paused", "ask") for j in self.jobs)
 
     def close(self) -> None:
         with self._lock:
@@ -560,7 +627,11 @@ class DeckQueue:
                 job.state, job.error = "failed", f"{type(exc).__name__}"
                 self._on_change(job)
                 continue
-            run_job(job, eng.translate, target, gate=self._gate, on_change=self._on_change)
+
+            def translate(text: str, lang: str, _job=job, _eng=eng) -> str:
+                return self._translate(_job, _eng, text, lang)
+
+            run_job(job, translate, target, gate=self._gate, on_change=self._on_change)
 
 
 # ---------------------------------------------------------------- 雲端

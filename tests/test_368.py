@@ -339,6 +339,8 @@ def section_d():
         def is_installed(self):
             return True
 
+        usable = is_installed  # v4.0.10：要不要念問的是 usable（沒有停用）
+
     saved_sp = voice_out.VoiceSpeaker
     voice_out.VoiceSpeaker = FakeSpeaker
     bridge._voice_pack = lambda: Pack()

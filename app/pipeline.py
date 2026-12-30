@@ -633,23 +633,36 @@ class TranslationPipeline(QObject):
                     break
                 continue
 
-            if cmd == "PREPARE":
-                self._do_prepare(force_reload=bool(payload))
-            elif cmd == "START":
-                self._do_start()
-            elif cmd == "STOP":
-                self._do_stop(aborted=False)
-            elif cmd == "ABORT":
-                self._do_stop(aborted=True)
-            elif cmd == "SET_LOCKED_WINDOW":
-                self._do_set_locked_window(payload)  # type: ignore[arg-type]
-            elif cmd == "UPDATE_CONFIG":
-                self._do_update_config(payload)  # type: ignore[arg-type]
-            elif cmd == "RESCUE":
-                self._do_rescue(*payload)  # type: ignore[misc]
-            elif cmd == "SHUTDOWN":
-                self._do_stop(aborted=False)
+            try:
+                self._run_command(cmd, payload)
+            except Exception as exc:  # noqa: BLE001 — v4.0.10：一個命令出錯不能讓這條執行緒結束（之後開始／停止都沒反應，只能重開程式）
+                _log.exception("Pipeline command %s failed", cmd)
+                if cmd == "START" and self._running:  # 開始到一半出錯：收拾乾淨，畫面回到「可以按開始」
+                    try:
+                        self._do_stop()
+                    except Exception:  # noqa: BLE001
+                        _log.exception("Cleaning up after a failed start failed")
+                self.error_occurred.emit(f"初始化失敗：{exc}" if cmd in ("START", "PREPARE") else str(exc))
+            if cmd == "SHUTDOWN":
                 break
+
+    def _run_command(self, cmd: str, payload: object) -> None:
+        if cmd == "PREPARE":
+            self._do_prepare(force_reload=bool(payload))
+        elif cmd == "START":
+            self._do_start()
+        elif cmd == "STOP":
+            self._do_stop(aborted=False)
+        elif cmd == "ABORT":
+            self._do_stop(aborted=True)
+        elif cmd == "SET_LOCKED_WINDOW":
+            self._do_set_locked_window(payload)  # type: ignore[arg-type]
+        elif cmd == "UPDATE_CONFIG":
+            self._do_update_config(payload)  # type: ignore[arg-type]
+        elif cmd == "RESCUE":
+            self._do_rescue(*payload)  # type: ignore[misc]
+        elif cmd == "SHUTDOWN":
+            self._do_stop(aborted=False)
 
     def _do_set_locked_window(self, target: Optional[dict]) -> None:
         self._locked_target = copy.deepcopy(target) if isinstance(target, dict) else None
@@ -878,6 +891,22 @@ class TranslationPipeline(QObject):
         else:
             self._emit_backend_info()
 
+    def _reload_asr_on_start(self, status: str) -> bool:
+        """按開始時重新載入語音模型。失敗（例如要改用的 CPU 模型還沒下載、又連不上網路）→ 跟準備失敗一樣說原因、
+        給「再試一次」，回 False（v4.0.10：以前例外一路往外丟，控制執行緒結束，之後開始／停止都沒反應）。"""
+        self.status_changed.emit(status)
+        try:
+            self._asr.warmup(status_cb=self.status_changed.emit)
+            return True
+        except Exception as exc:  # noqa: BLE001
+            _log.exception("ASR reload on start failed")
+            err = str(exc) if isinstance(exc, ModelDownloadError) else f"初始化失敗：{exc}"
+            self._set_ready(False)  # 模型已經丟掉：下一次「再試一次」或開始會重新準備
+            self.prepare_progress_changed.emit(0.0, f"⚠ {err}", 0)
+            self.error_occurred.emit(err)
+            self.prepare_failed.emit(err)
+            return False
+
     def _do_start(self) -> None:
         if self._running:
             return
@@ -895,10 +924,16 @@ class TranslationPipeline(QObject):
             if not self._ready:
                 if not self._do_prepare():
                     return
+            elif self._asr.drop_if_packs_switched() and self._cfg.asr_provider == "local_whisper":
+                # v4.0.10：停止期間在 📦 清單停用或啟用了顯示卡／內顯加速包 → 照現在的狀態重新載入（雲端辨識的備援在下面載）
+                if not self._reload_asr_on_start("加速包有停用或啟用，重新載入語音模型…"):
+                    return
+                _log.info("ASR reloaded after an acceleration pack was switched: %s", self._asr.backend_label)
+                self._emit_backend_info()
             elif self._cfg.asr_provider == "local_whisper" and self._asr.retry_gpu():
                 # v3.16：上次顯示卡不能用改跑 CPU（例如顯示卡記憶體被其他程式占滿）→ 每次按開始再試一次顯示卡
-                self.status_changed.emit("再試一次用顯示卡辨識…")
-                self._asr.warmup(status_cb=self.status_changed.emit)
+                if not self._reload_asr_on_start("再試一次用顯示卡辨識…"):
+                    return
                 _log.info("ASR GPU retry on start: %s", self._asr.backend_label)
                 self._emit_backend_info()
                 if self._asr.gpu_fallback:
@@ -956,6 +991,7 @@ class TranslationPipeline(QObject):
 
             self._start_audio_capture()
             self._uia_monitor.set_active(True)
+            self._offline_nmt.hymt.renew_if_accel_changed()  # v4.0.10：加速包停用／啟用過 → 照現在的狀態重新啟動
             if self._cfg.translator_provider in HYMT_PROVIDERS and self._offline_nmt.hymt_prewarm_for(
                     self._cfg.translator_provider, self._cfg.source_language, self._cfg.target_language):
                 # v3.10：背景啟動 AI 離線翻譯（第一次暖機可能要數十秒），就緒前由原本的引擎翻譯
@@ -2307,7 +2343,7 @@ class TranslationPipeline(QObject):
 
     def translate_text(self, text: str, lang: str) -> str:
         """v3.50 框選翻譯：畫面上的一段字 → 目標語言（使用者設定的翻譯，跟定稿同一套），不放進會議的前後文。在背景執行緒呼叫。"""
-        with self._translator.detached():
+        with _independent(self._translator), self._translator.detached():
             return self._translator.translate(text, detected_lang=lang, is_interim=False)
 
     def reply_language(self) -> str:
@@ -2318,7 +2354,8 @@ class TranslationPipeline(QObject):
         """v3.44 快速回話：我打的字（我的語言）→ 對方的語言。回傳 (譯文, 對方語言代碼)。在背景執行緒呼叫。"""
         tr = self._reverse()
         rev = two_way.reverse_translation_config(self._cfg, self._peer_lang_seen)
-        return tr.translate(text, rev.source_language), rev.target_language
+        with _independent(tr):
+            return tr.translate(text, rev.source_language), rev.target_language
 
     def _interim_translator_worker(self) -> None:
         while not self._stop_event.is_set():
@@ -2424,6 +2461,12 @@ class TranslationPipeline(QObject):
         self._emit_live(utt_id, ts, lang0, full, spk_id, spk_name, spk_color)
 
 
+def _independent(tr):
+    """「強制中斷」只中斷這場監聽的句子，不影響文件、影片、框選翻譯和快速回話（LiveTranslator.independent）。"""
+    fn = getattr(tr, "independent", None)
+    return fn() if fn is not None else contextlib.nullcontext()
+
+
 class _FileEngine:
     """v3.46：給 video_subs 用的辨識、翻譯（跟即時定稿同一條路：幻覺過濾、成語校正、使用者教過的改法、中文轉目標字形）。"""
 
@@ -2494,8 +2537,10 @@ class _FileEngine:
         return p._normalize_chinese(text, lang)
 
     def translate(self, text: str, lang: str) -> str:
+        tr = self._p._translator
         try:
-            return self._p._translator.translate(text, detected_lang=lang, is_interim=False) or ""
+            with _independent(tr):
+                return tr.translate(text, detected_lang=lang, is_interim=False) or "（翻譯失敗：沒有譯文）"
         except Exception as exc:
             return f"（翻譯失敗：{str(exc)[:110]}）"
 
@@ -2509,6 +2554,30 @@ class _FileEngine:
     def local_translation(self) -> bool:
         """v3.60：智慧自動這次會不會用這台的 AI 離線翻譯（不會 → 可能送到網路，先問使用者，U9）。"""
         try:
-            return bool(self._p._translator._offline_mgr.hymt_usable(self._cfg.target_language))
+            mgr = self._p._translator._offline_mgr
+            return bool(mgr.hymt_usable(self._cfg.target_language)) and not mgr.hymt.gave_up()
         except Exception:  # noqa: BLE001 看不出來就當作會送出去（先問）
             return False
+
+    def translate_local(self, text: str, lang: str, stop) -> str:
+        """v4.0.10（U9）：只用這台電腦翻。翻不出來 → NetworkNotAllowed，不會自己改送線上。"""
+        from .translator import NetworkNotAllowed
+
+        tr = self._p._translator
+        try:
+            with _independent(tr), tr.local_only(stop):
+                return tr.translate(text, detected_lang=lang, is_interim=False) or "（翻譯失敗：沒有譯文）"
+        except NetworkNotAllowed:
+            raise
+        except Exception as exc:
+            _log.info("Local-only translation failed: %s", type(exc).__name__)
+            # 使用者自己指定的來源（例如 LM Studio 沒開）：照原本的說明，才知道怎麼辦
+            raise NetworkNotAllowed("這台電腦上的翻譯翻不出這段，沒有送到網路" if self._p._cfg.translator_provider == "auto_best"
+                                    else str(exc)) from exc
+
+    def cloud_target(self) -> str:
+        """v4.0.10：照現在的設定和離線包，翻譯會不會送到網路（會 → 給使用者看的名稱）。做到一半停用 AI 離線翻譯、
+        或改了翻譯引擎就會變，所以 deck_preview 每一段送出前都問一次（U9）。"""
+        from .deck_preview import cloud_name
+
+        return cloud_name(self._p._cfg, self.local_translation())

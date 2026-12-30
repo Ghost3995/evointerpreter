@@ -32,6 +32,7 @@ from typing import Callable, List, Optional, Tuple
 
 from .config import OFFLINE_MODELS_DIR, USER_DATA_DIR
 from .diagnostics import get_logger
+from . import pack_switch
 from .local_mt import Artifact, sha256_file
 
 _log = get_logger("tlt.igpu_asr")
@@ -240,11 +241,11 @@ def wants_small(whisper_model: str) -> bool:
 def model_for(whisper_model: str, base_dir: Optional[Path] = None) -> Tuple[Optional[IgpuPack], str]:
     """照設定的語音模型選內顯要跑哪一個：(加速包, 'base'｜'small')；第一包沒裝回 (None, '')。"""
     base = IgpuPack(base_dir, PACK_ID)
-    if not base.is_installed():
+    if not base.is_installed() or pack_switch.is_off(PACK_ID, base.base_dir):
         return None, ""
     if wants_small(whisper_model):
         small = IgpuPack(base_dir, SMALL_PACK_ID)
-        if small.is_installed():
+        if small.is_installed() and not pack_switch.is_off(SMALL_PACK_ID, base.base_dir):
             return small, "small"
     return base, "base"
 
@@ -472,6 +473,8 @@ def load_model(whisper_model: str, threads: int, want_device: str = "", notify: 
     """照設定載入內顯語音模型。成功回 (模型, 說明文字)；不能用丟 IgpuUnavailable（呼叫端退回 CPU）。"""
     pack, size = model_for(whisper_model, base_dir)
     if pack is None:
+        if IgpuPack(base_dir, PACK_ID).is_installed():  # v4.0.10：檔案在，是使用者停用了
+            raise IgpuUnavailable("內顯加速包停用中", "off")
         raise IgpuUnavailable("內顯加速包還沒下載", "missing")
     if disabled_by_crash(marker):
         raise IgpuUnavailable("前幾次用內顯辨識時程式不正常結束，已停用；到設定重新選一次「內顯」可以再試", "crashed")

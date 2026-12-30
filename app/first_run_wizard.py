@@ -425,6 +425,11 @@ class FirstRunWizard(QDialog):
     def languages(self) -> tuple[str, str]:
         return str(self.cmb_src.currentData() or "en"), str(self.cmb_dst.currentData() or "zh-TW")
 
+    def _pack_off(self, pack_id: str) -> bool:
+        """v4.0.10：裝好了但使用者在 📦 清單停用了。"""
+        fn = getattr(self._mgr, "is_off", None)
+        return bool(fn(pack_id)) if fn is not None else False
+
     def selected_packs(self) -> List[str]:
         """勾選下載且尚未安裝的離線包（AI 離線翻譯排最後：檔案大，小包先完成）。"""
         packs: List[str] = []
@@ -527,11 +532,13 @@ class FirstRunWizard(QDialog):
             self.chk_pack.hide()
             # v4.0.3：以前叫人下載萬用包，那一包 3.38.2 就移除了；英文介面預設「自動偵測 → 英文」會走到這裡
             ai = self._mgr is not None and self._mgr.is_installed(HYMT_PACK_ID)
-            self._set_text(self.lbl_pack_hint, "這個語言方向沒有小型離線包；斷網時會用已安裝的 AI 高品質離線翻譯。" if ai
+            self._set_text(self.lbl_pack_hint, "這個語言方向沒有小型離線包；AI 高品質離線翻譯停用中，斷網時不能翻譯。" if ai and self._pack_off(HYMT_PACK_ID)
+                           else "這個語言方向沒有小型離線包；斷網時會用已安裝的 AI 高品質離線翻譯。" if ai
                            else "這個語言方向沒有小型離線包。要在斷網時翻譯，請勾選下面的 AI 高品質離線翻譯。")
         elif not missing:
             self.chk_pack.hide()
-            self._set_text(self.lbl_pack_hint, "✅ 需要的離線翻譯包已安裝。")
+            self._set_text(self.lbl_pack_hint, "需要的離線翻譯包已安裝，但有停用的；要用時到「📦 離線包」按「啟用」。"
+                           if any(self._pack_off(p) for p in packs) else "✅ 需要的離線翻譯包已安裝。")
         else:
             specs = [pack_spec(p) for p in missing]
             # 包名先依介面語言翻好（切換語言時 _refresh_texts 會重寫），以「 + 」連接以免樣板比對到中文標點
@@ -542,7 +549,8 @@ class FirstRunWizard(QDialog):
             self._set_text(self.lbl_pack_hint, "斷網或線上服務暫時失敗時仍可翻譯；在背景下載，不影響使用。")
         if self._mgr is not None and self._mgr.is_installed(HYMT_PACK_ID):
             self.chk_ai.hide()
-            self._set_text(self.lbl_ai_hint, "✅ AI 高品質離線翻譯已安裝。")
+            self._set_text(self.lbl_ai_hint, "AI 高品質離線翻譯已安裝，但停用中；要用時到「📦 離線包」按「啟用」。"
+                           if self._pack_off(HYMT_PACK_ID) else "✅ AI 高品質離線翻譯已安裝。")
         else:
             self.chk_ai.show()
             self._set_text(self.chk_ai, f"下載 AI 高品質離線翻譯（Hy-MT3，約 {hymt_download_mb() / 1024:.1f} GB）")

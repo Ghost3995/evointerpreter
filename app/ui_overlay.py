@@ -4558,6 +4558,8 @@ class OfflinePacksDialog(QDialog):
         self,
         offline_mgr,
         on_changed=None,
+        on_switched=None,
+        ask_before_off=None,
         ui_font_px: int = 13,
         skin_id: str = "obsidian_studio",
         parent: Optional[QWidget] = None,
@@ -4566,13 +4568,16 @@ class OfflinePacksDialog(QDialog):
         window_memory.track(self)  # v3.37 U35：使用者移動或拉大小過就記住
         self._mgr = offline_mgr
         self._on_changed = on_changed
+        self._on_switched = on_switched  # v4.0.10：停用／啟用了一包 → on_switched(代號, 是否啟用)
+        self._ask_before_off = ask_before_off  # 停用這一包要先問的話（空字串＝不用問）
+        self._switch_btns: Dict[str, QPushButton] = {}
         self._skin_id = skin_id
         self._ui_font_px = max(11, ui_font_px)
         self._row_widgets: Dict[str, tuple[QLabel, QLabel, QProgressBar, QPushButton]] = {}
         self.setWindowTitle("離線翻譯語言包管理（NMT 本機離線引擎）")
         self.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, True)
         self.setWindowIcon(create_app_icon())
-        self.resize(820, 520)
+        self.resize(1000, 540)
 
         root = QVBoxLayout(self)
         root.setContentsMargins(14, 14, 14, 14)
@@ -4584,22 +4589,25 @@ class OfflinePacksDialog(QDialog):
 
         self._lbl_tip = QLabel(
             "說明：離線翻譯包使用 CTranslate2 + SentencePiece 本機極速直譯，免網路、免開 LM Studio。\n"
-            "• 建議優先下載「英文 → 繁體中文 (67.5 MB)」；日／韓／德／法等語言可搭配「英→繁中」自動轉譯成繁體中文。"
+            "• 建議優先下載「英文 → 繁體中文 (67.5 MB)」；日／韓／德／法等語言可搭配「英→繁中」自動轉譯成繁體中文。\n"
+            "• 暫時不想用某一包：按「停用」，檔案會留著，要用時按「啟用」就好，不必重新下載。"
         )
         self._lbl_tip.setWordWrap(True)
         root.addWidget(self._lbl_tip)
         self.apply_theme(self._skin_id, self._ui_font_px)
 
-        self.tbl = QTableWidget(0, 5)
+        self.tbl = QTableWidget(0, 6)
         self.tbl.setProperty("i18n_cells", True)  # 表格內容是介面文字，英文介面要翻（i18n_qt）
-        self.tbl.setHorizontalHeaderLabels(["語言包名稱", "用途說明", "容量大小", "狀態 / 下載進度", "操作"])
+        self.tbl.setHorizontalHeaderLabels(["語言包名稱", "用途說明", "容量大小", "狀態 / 下載進度", "操作", "停用 / 啟用"])
         hdr = self.tbl.horizontalHeader()
-        hdr.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
+        hdr.setSectionResizeMode(0, QHeaderView.ResizeMode.Interactive)  # 名稱和狀態的寬度見 _fit_columns
         hdr.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
         hdr.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
         hdr.setSectionResizeMode(3, QHeaderView.ResizeMode.Interactive)
+        self._fit_key: Optional[tuple] = None
         self.tbl.setColumnWidth(3, 195)
         hdr.setSectionResizeMode(4, QHeaderView.ResizeMode.ResizeToContents)
+        hdr.setSectionResizeMode(5, QHeaderView.ResizeMode.ResizeToContents)
         self.tbl.verticalHeader().setVisible(False)
         self.tbl.setSelectionMode(QTableWidget.SelectionMode.NoSelection)
         root.addWidget(self.tbl, 1)
@@ -4624,12 +4632,36 @@ class OfflinePacksDialog(QDialog):
         _apply_win32_window_icon(int(self.winId()))
         self.refresh_rows()
 
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        QTimer.singleShot(0, self, self._fit_columns)  # 等版面排好才量得到表格的寬度
+
+    def _fit_columns(self) -> None:
+        """「操作」「停用／啟用」不能被擠到畫面外：先留給按鈕、容量和狀態，剩下的給名稱和說明（放不下就換行，整句在提示裡）。
+        名稱以前照最長的一句排，越、西、德、法、葡文一打開就要往右捲才看得到按鈕。使用者自己拉過的寬度，內容或視窗沒變就不動。"""
+        if not self._row_widgets:
+            return
+        tbl, view = self.tbl, self.tbl.viewport().width()
+        btns = sum(max(tbl.sizeHintForColumn(c), tbl.horizontalHeader().sectionSizeHint(c)) for c in (2, 4, 5))
+        status = max(195, max(w[1].sizeHint().width() for w in self._row_widgets.values()) + 10)
+        name = max(tbl.sizeHintForColumn(0), tbl.horizontalHeader().sectionSizeHint(0))
+        old = self._fit_key
+        if old is not None and old[:3] == (view, btns, name) and status <= old[3]:  # 下載中的文字一直變長變短，欄寬不跟著跳
+            return
+        self._fit_key = (view, btns, name, status)
+        left = view - btns - status
+        if name > left - 120:  # 放不下整句：名稱拿六成，說明拿四成
+            name = min(name, max(140, int(left * 0.6)))
+        tbl.setColumnWidth(3, status)
+        tbl.setColumnWidth(0, name)
+
     def _build_rows(self) -> None:
         if self._mgr is None:
             return
         packs = self._mgr.list_packs()
         self.tbl.setRowCount(len(packs))
         self._row_widgets.clear()
+        self._switch_btns.clear()
         for row, p in enumerate(packs):
             pid = p["pack_id"]
             self.tbl.setItem(row, 0, QTableWidgetItem(p["title"]))
@@ -4654,9 +4686,44 @@ class OfflinePacksDialog(QDialog):
 
             btn = QPushButton("下載")
             btn.clicked.connect(lambda _chk=False, k=pid: self._on_action_clicked(k))
+            btn_switch = QPushButton("停用")
+            btn_switch.clicked.connect(lambda _chk=False, k=pid: self._on_switch_clicked(k))
+            btn_switch.hide()
+            sw_wrap = QWidget()  # 沒安裝的列不顯示按鈕：表格會自己把格子裡的元件叫出來，所以包一層
+            sw_lay = QHBoxLayout(sw_wrap)
+            sw_lay.setContentsMargins(0, 0, 0, 0)
+            sw_lay.addWidget(btn_switch)
             self.tbl.setCellWidget(row, 4, btn)
+            self.tbl.setCellWidget(row, 5, sw_wrap)
+            self._switch_btns[pid] = btn_switch
             self.tbl.setRowHeight(row, 44)
             self._row_widgets[pid] = (lbl_size, lbl_st, bar, btn)
+
+    def _on_switch_clicked(self, pack_id: str) -> None:
+        """v4.0.10：停用／啟用。檔案不動、隨時按得回來，所以不用再問一次；
+        只有停用加速包之後要多下載一個語音模型時先問（U27），按「是」才停用。"""
+        if self._mgr is None:
+            return
+        cur = next((p for p in self._mgr.list_packs() if p["pack_id"] == pack_id), None)
+        if cur is None or not cur["installed"] or cur["downloading"] or cur.get("retired"):
+            return
+        enable = bool(cur.get("disabled"))
+        ask = "" if enable or self._ask_before_off is None else self._ask_before_off(pack_id)
+        if not ask:
+            self._switch_pack(pack_id, enable)
+            return
+        box = QMessageBox(QMessageBox.Icon.Question, i18n.t("需要先下載語音模型"), i18n.t(ask),
+                          QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, self)
+        box.setDefaultButton(QMessageBox.StandardButton.No)
+        box.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        box.finished.connect(lambda r, k=pack_id: self._switch_pack(k, False) if r == int(QMessageBox.StandardButton.Yes) else None)
+        box.open()  # 不用 exec（#70）
+
+    def _switch_pack(self, pack_id: str, enable: bool) -> None:
+        changed = self._mgr.set_pack_enabled(pack_id, enable)
+        self.refresh_rows()
+        if changed and self._on_switched:
+            self._on_switched(pack_id, enable)
 
     def _on_action_clicked(self, pack_id: str) -> None:
         if self._mgr is None:
@@ -4749,6 +4816,10 @@ class OfflinePacksDialog(QDialog):
             if widgets is None:
                 continue
             lbl_size, lbl_st, bar, btn = widgets
+            sw = self._switch_btns[pid]
+            sw.setVisible(bool(p["installed"]) and not p["downloading"] and not p.get("retired"))
+            sw.setText("啟用" if p.get("disabled") else "停用")
+            sw.setToolTip("" if p.get("disabled") else "檔案留在電腦上，只是不使用；隨時可以再啟用，不必重新下載")
             if p["downloading"]:
                 any_dl = True
                 lbl_size.setText(f"{p['size_mb']:.1f} MB")
@@ -4768,8 +4839,13 @@ class OfflinePacksDialog(QDialog):
             elif p["installed"]:
                 mb = p["installed_mb"]
                 lbl_size.setText(f"已佔 {mb:.1f} MB" if mb is not None else "已佔 計算中…")
-                lbl_st.setText(f"✅ 已安裝 ({mb:.1f} MB)" if mb is not None else "✅ 已安裝")
-                lbl_st.setStyleSheet(f"color: {p_theme['accent']}; font-weight: bold;")
+                if p.get("disabled") or p.get("blocked_by"):
+                    lbl_st.setText("⏸ 停用中（檔案還在）" if p.get("disabled") else "⏸ 暫停（需要的包停用中）")
+                    lbl_st.setStyleSheet(f"color: {p_theme['text_secondary']};")
+                else:
+                    lbl_st.setText(f"✅ 已安裝 ({mb:.1f} MB)" if mb is not None else "✅ 已安裝")
+                    lbl_st.setStyleSheet(f"color: {p_theme['accent']}; font-weight: bold;")
+                lbl_st.setToolTip(f"要先啟用「{p['blocked_by']}」才能用這一包" if p.get("blocked_by") else "")
                 bar.hide()
                 btn.setText("刪除")
                 btn.setObjectName("delBtn")
@@ -4790,6 +4866,12 @@ class OfflinePacksDialog(QDialog):
         if not any_dl and self._poll_timer.isActive():
             self._poll_timer.stop()
         translate_widget_tree(self)  # v3.24.1：每次更新都重填中文，英文介面要再翻一次（包名、說明、狀態、按鈕）
+        for r in range(self.tbl.rowCount()):
+            for c in (0, 1):
+                item = self.tbl.item(r, c)
+                if item is not None and item.toolTip() != item.text():
+                    item.setToolTip(item.text())
+        self._fit_columns()
         if self._on_changed:
             self._on_changed()
 
@@ -4803,7 +4885,7 @@ class _TermDictHost:
     def installed(self) -> bool:
         from . import term_dicts
 
-        return bool(term_dicts.installed())
+        return bool(term_dicts.usable())  # v4.0.10：停用中的辭典不查，按鈕要說「線上查」
 
     def lookup(self, term: str, target_lang: str) -> list:
         from . import term_dicts
@@ -4815,7 +4897,7 @@ class _TermDictHost:
         from . import term_dicts
 
         b = self._bridge
-        if b._cfg.term_dict_hint_off or self.installed():
+        if b._cfg.term_dict_hint_off or term_dicts.installed():  # 停用中的也算下載過，不再問
             return False
         mgr = b._ensure_offline_mgr()
         return not any(mgr.is_downloading(pid) for pid in term_dicts.PACK_IDS)
@@ -5266,7 +5348,7 @@ class OverlayBridge(QObject):
         if cloud and (confirm is None or not confirm(i18n.t(cloud), [Path(p).name for p in paths])):
             return i18n.pick("沒有送出：中英對照沒有做", "Nothing was sent; no bilingual copy was made")
         q = self._ensure_deck_queue()
-        jobs = q.add(paths) if q is not None else []
+        jobs = q.add(paths, cloud_ok=cloud) if q is not None else []
         if not jobs:
             return i18n.pick("這些檔已經在做了", "These files are already being translated")
         wait = "" if q.gate_open() else i18n.pick("（監聽中先暫停，停止後接著翻）" if self._is_running else "（翻譯準備好就開始）",
@@ -5280,7 +5362,20 @@ class OverlayBridge(QObject):
         if self._disposed:
             return
         name = job.path.name
-        if job.state == "running" and job.total:
+        asking = self._deck_queue is not None and any(j.state == "ask" for j in self._deck_queue.jobs)
+        if not asking:
+            self._drop_notice("deck_cloud")  # 回答了、取消了，或又能在這台電腦上翻
+        if job.state == "ask":
+            if not asking:
+                return  # 這個通知排隊的時候已經回答了
+            self._drop_notice("deck_cloud")
+            where = i18n.t(job.ask)
+            off = self._offline_mgr is not None and self._offline_mgr.is_off("hymt3")
+            self.show_notice("deck_cloud", i18n.pick(
+                f"📖「{name}」的中英對照先停下來：接下來要送到{where}才能翻。要送出嗎？" + ("也可以到「📦 離線包」把 AI 離線翻譯按「啟用」，會自己接著翻" if off else ""),
+                f"📖 The bilingual copy of \"{name}\" is on hold: the rest would be sent to {where}. Send it?"
+                + (" Or turn AI offline translation back on in 📦 Offline packs and it continues by itself" if off else "")))
+        elif job.state == "running" and job.total:
             pct = int(job.done * 100 / job.total)
             self._video_status(i18n.pick(f"📖 正在做中英對照：{name} {pct}%", f"📖 Making bilingual copy: {name} {pct}%"))
         elif job.state == "paused":
@@ -5289,8 +5384,10 @@ class OverlayBridge(QObject):
         elif job.state == "done" and job.out_path is not None:
             self._deck_last_out = job.out_path
             self._notice_shown.discard("deck_done")  # 每做好一份都說
-            self.show_notice("deck_done", i18n.pick(f"📖「{name}」的中英對照做好了：{job.out_path.name}",
-                                                    f"📖 Bilingual copy of \"{name}\" is ready: {job.out_path.name}"))
+            bad = int(job.stats.get("failed", 0))  # v4.0.10：有幾段沒翻出來要說（檔案裡那幾段寫著「翻譯失敗」）
+            self.show_notice("deck_done", i18n.pick(f"📖「{name}」的中英對照做好了：{job.out_path.name}" + (f"（{bad} 段沒翻出來，檔案裡有標）" if bad else ""),
+                                                    f"📖 Bilingual copy of \"{name}\" is ready: {job.out_path.name}"
+                                                    + (f" ({bad} paragraph(s) could not be translated; marked in the file)" if bad else "")))
             self.notify_tray(i18n.t("中英對照做好了"), job.out_path.name)
         elif job.state == "failed":
             self._video_status(i18n.pick(f"📖 中英對照沒做成（{name}）：{i18n.t(job.error)}",
@@ -5340,7 +5437,7 @@ class OverlayBridge(QObject):
             self._vocab_dlg = VocabDialog(self._vocab, lambda: self._cfg.target_language or "zh-TW",
                                           lambda: getattr(self._cfg, "vocab_collect", True), set_collect,
                                           self.openOfflinePacks, self._dialog_style(),
-                                          speak=self._vocab_say, voice_ready=lambda: self._voice_pack().is_installed())
+                                          speak=self._vocab_say, voice_ready=lambda: self._voice_pack().usable())
         dlg = self._vocab_dlg
         if not self._vocab.session and dlg.view() == "session" and self._vocab.entries("all"):
             dlg.set_view("all")  # 這場還沒有字：先給看全部
@@ -5350,7 +5447,7 @@ class OverlayBridge(QObject):
 
     def _vocab_say(self, text: str) -> bool:
         """v3.68 生詞本念單字／例句：本機英文語音，只從自己的喇叭（不經「念給對方聽」，不會傳進會議）。"""
-        if self._disposed or not self._voice_pack().is_installed():
+        if self._disposed or not self._voice_pack().usable():
             return False
         if self._vocab_voice is None:
             v = self._cfg.voice_out_voice or voice_out.DEFAULT_VOICE
@@ -5797,7 +5894,7 @@ class OverlayBridge(QObject):
         """設定開啟且語音包已裝 → 開聲音輸出（有 VB-CABLE 時同時轉送麥克風）；關閉或沒裝 → 全部停掉。"""
         if self._disposed:
             return
-        if not (self._cfg.voice_out_enabled and self._voice_pack().is_installed()):
+        if not (self._cfg.voice_out_enabled and self._voice_pack().usable()):
             self._stop_voice_out()
             self.state_changed.emit()
             return
@@ -5850,8 +5947,9 @@ class OverlayBridge(QObject):
             self._status_text = "🔊 念給對方聽還沒開：到 ⚙ 設定 →「音訊、辨識與語者」開啟"
             self.state_changed.emit()
             return False
-        if not self._voice_pack().is_installed():
-            self._status_text = "🔊 請先下載「念給對方聽（英文語音）」語音包"
+        if not self._voice_pack().usable():
+            self._status_text = ("🔊 「念給對方聽（英文語音）」語音包停用中，請按「啟用」" if self._voice_pack().is_installed()
+                                 else "🔊 請先下載「念給對方聽（英文語音）」語音包")
             self.state_changed.emit()
             self.openOfflinePacks()
             return False
@@ -5915,15 +6013,15 @@ class OverlayBridge(QObject):
         def status() -> str:
             pack_ok = self._voice_pack().is_installed()
             cable = ui_async.run_off_ui(voice_out.cable_installed)
-            parts = ["語音包：已安裝" if pack_ok else f"語音包：未下載（約 {voice_out.VoicePack.download_mb():.0f} MB）",
+            parts = ["語音包：停用中" if pack_ok and self._voice_pack().switched_off() else "語音包：已安裝" if pack_ok else f"語音包：未下載（約 {voice_out.VoicePack.download_mb():.0f} MB）",
                      "VB-CABLE：已安裝（Teams 麥克風選「CABLE Output」）" if cable
                      else "VB-CABLE：沒有偵測到（改從喇叭播放；Teams 分享畫面時勾選「包含電腦音效」）"]
             return i18n.t("；").join(i18n.t(x) for x in parts)
 
         def test(voice: str, speed: float) -> str:
-            if not self._voice_pack().is_installed():
+            if not self._voice_pack().usable():
                 self.openOfflinePacks()
-                return i18n.t("請先下載語音包")
+                return i18n.t("語音包停用中，請先啟用" if self._voice_pack().is_installed() else "請先下載語音包")
             if self._voice_speaker is None:
                 was = self._cfg.voice_out_enabled
                 self._cfg.voice_out_enabled = True
@@ -7718,6 +7816,8 @@ class OverlayBridge(QObject):
             self._offline_packs_dlg = OfflinePacksDialog(
                 self._offline_mgr,
                 on_changed=lambda: self.state_changed.emit(),
+                on_switched=self._on_pack_switched,
+                ask_before_off=self._ask_before_pack_off,
                 ui_font_px=ui_px,
                 skin_id=self._cfg.theme_skin,
             )
@@ -7727,6 +7827,42 @@ class OverlayBridge(QObject):
         self._offline_packs_dlg.refresh_rows()
         self._offline_packs_dlg.show()
         self._offline_packs_dlg.raise_()
+
+    def _ask_before_pack_off(self, pack_id: str) -> str:
+        """v4.0.10（U27）：停用加速包後語音辨識改用 CPU，而 CPU 要用的模型這台還沒有 → 停用前先問，不在按開始時默默下載。"""
+        from .offline_nmt import has_nvidia
+        from .vad_asr import cpu_model_to_download
+        from .whisper_download import MODEL_MB, size_text
+
+        name = cpu_model_to_download(self._cfg, pack_id, has_nvidia())
+        if not name:
+            return ""
+        return f"停用後語音辨識改用 CPU，要多下載語音模型 {name}（約 {size_text(MODEL_MB.get(name, 0))}），下次按「▶ 開始翻譯」時下載。要停用嗎？"
+
+    def _on_pack_switched(self, pack_id: str, enabled: bool) -> None:
+        """v4.0.10：使用者在 📦 清單停用／啟用了一包。狀態列說清楚現在會怎樣、什麼時候生效。"""
+        from .offline_nmt import pack_spec
+
+        spec = pack_spec(pack_id)
+        kind, title = (spec.kind, spec.title) if spec else ("", pack_id)
+        text = f"「{title}」已啟用" if enabled else f"「{title}」已停用，檔案還在，隨時可以再啟用"
+        if kind == "voice":
+            if not enabled and self._vocab_voice is not None:
+                self._vocab_voice.stop()  # 生詞本念單字用的那一份也放掉
+                self._vocab_voice = None
+            self._sync_voice_out()
+        elif self._is_running and (kind in ("cuda", "asr") or (kind == "hymt7b" and enabled)):
+            # 語音辨識和 7B 會議中不換（換引擎會停頓幾秒，U32）
+            text = f"「{title}」已啟用，下次按「▶ 開始翻譯」時生效" if enabled else f"「{title}」已停用，下次按「▶ 開始翻譯」時生效"
+        elif not enabled and self._cfg.translator_provider == "offline_nmt" and kind in ("hymt", "argos"):
+            src, dst = self._cfg.source_language, self._cfg.target_language
+            if not self._offline_mgr.can_translate(src, dst) and not self._offline_mgr.hymt_last_resort(dst):
+                text = "⚠ " + self._offline_mgr.missing_message(src, dst)  # 指定離線翻譯、又把唯一能用的停用了
+        elif not enabled and self._cfg.translator_provider == "auto_best" and kind == "hymt":
+            text = f"「{title}」已停用，檔案還在。智慧自動接下來改用本機 LLM 或線上翻譯（線上會把文字送到網路）"
+        self._status_text = text
+        self._igpu_hint_check()
+        self.state_changed.emit()
 
     @Slot()
     def startCrosshairPick(self) -> None:
@@ -8464,7 +8600,7 @@ class OverlayBridge(QObject):
 
     # ---- v3.47 通知列（資源及格線、本機 LLM 沒開）----
     NOTICE_ACTIONS = {"prepare_failed": "再試一次", "resource": "改成省資源設定", "llm_down": "改用智慧自動", "crashed": "回報問題", "hotkey": "換成沒被占用的組合",
-                      "battery": "改成省電設定", "video_resume": "接著做", "deck_done": "打開", "sensitivity": "改成「中」"}
+                      "battery": "改成省電設定", "video_resume": "接著做", "deck_done": "打開", "deck_cloud": "送到網路翻譯", "sensitivity": "改成「中」"}
     SENSITIVITY_HINT = ("語者靈敏度設成「高」：開會時同一個人常被分成好幾位語者，名字也比較對不上。"
                         "改成「中」比較不會分錯（設定的「音訊、辨識與語者」可以改回）")
 
@@ -8558,6 +8694,13 @@ class OverlayBridge(QObject):
             self._status_text = text
         self.state_changed.emit()
         return True
+
+    def _drop_notice(self, kind: str) -> None:
+        """v4.0.10：這種提示已經沒有意義了 → 收掉（顯示中、排隊中都收），下次還可以再提。"""
+        self._notice_shown.discard(kind)
+        self._notice_queue = [n for n in self._notice_queue if n[0] != kind]
+        if self._notice is not None and self._notice[0] == kind:
+            self._next_notice()
 
     def _next_notice(self) -> None:
         self._notice = self._notice_queue.pop(0) if self._notice_queue else None
@@ -8667,6 +8810,11 @@ class OverlayBridge(QObject):
             self._next_notice()
             self._resume_videos()
             return
+        if kind == "deck_cloud":
+            self._drop_notice(kind)
+            if self._deck_queue is not None:
+                self._deck_queue.answer_cloud(True)
+            return
         if kind == "deck_done":
             self._notice = None
             self._next_notice()
@@ -8709,6 +8857,12 @@ class OverlayBridge(QObject):
     @Slot()
     def dismissNotice(self) -> None:
         if not self._notice:
+            return
+        if self._notice[0] == "deck_cloud":  # 不送：正在等的和後面排隊的都取消，什麼都沒送出
+            self._drop_notice("deck_cloud")
+            if self._deck_queue is not None:
+                self._deck_queue.answer_cloud(False)
+            self._video_status(i18n.pick("📖 中英對照已取消，接下來的文字沒有送出", "📖 Bilingual copy cancelled; the rest of the text was not sent"))
             return
         if self._notice[0] == "resource":
             self._cfg.resource_hint_off = True  # 記住：不再提

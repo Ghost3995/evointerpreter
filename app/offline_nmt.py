@@ -13,7 +13,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 
 import httpx
 
-from . import cuda_pack, igpu_asr, local_mt, perf, term_dicts, voice_out
+from . import cuda_pack, igpu_asr, local_mt, pack_switch, perf, term_dicts, voice_out
 from .config import OFFLINE_MODELS_DIR
 from .diagnostics import get_logger
 from .zh_script import to_traditional_tw
@@ -218,6 +218,7 @@ def verify_argos_archive(arc_path: Path, expected_len: int, spec: "OfflinePackSp
         raise PackIntegrityError(f"語言包內容不符（{meta.get('from_code')}→{meta.get('to_code')}）")
 
 HYMT_LABEL = "AI 離線翻譯 (Hy-MT3)"
+HYMT_OFF_MESSAGE = "AI 離線翻譯停用中，請點工具列「📦 離線包」按「啟用」"
 _HAS_NVIDIA: Optional[bool] = None
 
 
@@ -494,6 +495,28 @@ class OfflineNmtManager:
     def _pack_dir(self, pack_id: str) -> Path:
         return self._base_dir / pack_id
 
+    # ---- v4.0.10 停用／啟用（檔案留著，只是不用；app/pack_switch.py）----
+    def is_off(self, pack_id: str) -> bool:
+        """這一包現在不能拿來用（使用者停用了，或它要靠的那一包停用了）。is_installed 只看檔案在不在。"""
+        return pack_switch.is_off(pack_id, getattr(self, "_base_dir", None))
+
+    def pack_usable(self, pack_id: str) -> bool:
+        return self.is_installed(pack_id) and not self.is_off(pack_id)
+
+    def set_pack_enabled(self, pack_id: str, enabled: bool) -> bool:
+        """使用者按「停用」／「啟用」。正在翻的那一句翻完才放掉記憶體；回傳有沒有改變。"""
+        if pack_id not in _PACK_BY_ID or not pack_switch.set_off(pack_id, not enabled, self._base_dir):
+            return False
+        if enabled:
+            if pack_id == cuda_pack.PACK_ID:
+                self.hymt.gpu_libs_ready()  # 停用期間用 CPU 試翻「太慢」的結論不算數
+        else:
+            if pack_id == local_mt.HYMT_PACK_ID:
+                self.hymt.release_when_idle()
+            if pack_id in (local_mt.HYMT_PACK_ID, local_mt.HYMT7B_PACK_ID):  # 停用加速包：這場照用，下次按開始才換
+                self.hymt_big.release_when_idle(self._big_off)
+        return True
+
     def is_installed(self, pack_id: str) -> bool:
         if pack_id == local_mt.HYMT_PACK_ID:
             return self.hymt.is_installed()
@@ -615,6 +638,8 @@ class OfflineNmtManager:
             disk_mb = self.installed_disk_mb_cached(spec.pack_id) if installed else 0.0  # v3.47：只讀快取
             dl = dl_snap.get(spec.pack_id, {})
             size_mb = hymt_download_mb() if spec.kind == "hymt" else spec.size_mb
+            off = installed and pack_switch.switched_off(spec.pack_id, self._base_dir)
+            blocker = pack_switch.blocked_by(spec.pack_id, self._base_dir) if installed and not off else ""
             out.append(
                 {
                     "pack_id": spec.pack_id,
@@ -629,6 +654,8 @@ class OfflineNmtManager:
                     "status_text": str(dl.get("status", "已安裝" if installed else f"未下載（約 {size_mb:.1f} MB）")),
                     "note": spec.note,
                     "retired": False,
+                    "disabled": off,  # v4.0.10：使用者停用了這一包
+                    "blocked_by": pack_title(blocker) if blocker else "",  # 沒停用，但它要靠的那一包停用了
                 }
             )
         for pid, title in RETIRED_PACKS.items():
@@ -638,7 +665,8 @@ class OfflineNmtManager:
             mb = self.installed_disk_mb_cached(pid)
             out.append({"pack_id": pid, "title": title, "src_code": "*", "dst_code": "*", "size_mb": mb or 0.0,
                         "installed": True, "installed_mb": mb, "downloading": False, "progress": 0.0,
-                        "status_text": RETIRED_STATUS, "note": RETIRED_NOTE, "retired": True})
+                        "status_text": RETIRED_STATUS, "note": RETIRED_NOTE, "retired": True,
+                        "disabled": False, "blocked_by": ""})
         return out
 
     def is_downloading(self, pack_id: str) -> bool:
@@ -653,6 +681,7 @@ class OfflineNmtManager:
 
     def delete_pack(self, pack_id: str) -> None:
         self.cancel_download(pack_id)
+        pack_switch.set_off(pack_id, False, self._base_dir)  # 刪掉再重新下載的包是啟用的
         with self._lock:
             self._loaded_argos.pop(pack_id, None)
             self._dl_states.pop(pack_id, None)
@@ -695,6 +724,7 @@ class OfflineNmtManager:
             on_update()
 
         self._base_dir.mkdir(parents=True, exist_ok=True)
+        pack_switch.set_off(pack_id, False, self._base_dir)  # 使用者按了下載＝要用（例如自己把停用的包從資料夾刪掉）
         if spec.kind == "hymt":
             return self._download_hymt(cancel_ev, on_update)
         if spec.kind == "hymt7b":
@@ -851,20 +881,28 @@ class OfflineNmtManager:
             self.hymt_big.stop()
         return size
 
+    def _big_off(self) -> bool:
+        """會議中要不要馬上不用 7B：停用了 7B 或 1.8B。停用 NVIDIA 加速包不算（跟語音辨識、1.8B 一樣下次按開始才換）。"""
+        return any(pack_switch.switched_off(p, getattr(self, "_base_dir", None)) for p in (local_mt.HYMT7B_PACK_ID, local_mt.HYMT_PACK_ID))
+
     def _big_for_sentence(self) -> Optional[local_mt.HymtEngine]:
         """這句要不要用 7B：這場選了、還沒退回 1.8B、已經就緒。啟動失敗或當掉 → 這場改用 1.8B 並說一次。"""
         if not self.big_chosen or self.big_fallen:
+            return None
+        if self._big_off():  # v4.0.10：會議中停用 7B → 下一句起用 1.8B（無縫，U32）
             return None
         big = self.hymt_big
         if big.ready():
             return big
         st, _ = big.state()
-        if st == local_mt.STATE_FAILED:
+        if st == local_mt.STATE_READY and big.ready():  # 剛好在這兩行之間啟動好
+            return big
+        if st in (local_mt.STATE_FAILED, local_mt.STATE_READY):  # READY 但伺服器不在：兩句之間當掉（v4.0.10，以前不會說）
             self._big_fall_back("failed")
         return None
 
     def _big_fall_back(self, why: str) -> None:
-        if self.big_fallen:
+        if self.big_fallen or self._big_off():  # 是使用者停用、伺服器正在關：不是壞掉，不要說「這場不能用」
             return
         self.big_fallen = True
         _log.warning("Hy-MT3 7B unavailable (%s): using 1.8B for the rest of this session", why)
@@ -907,6 +945,8 @@ class OfflineNmtManager:
         """AI 離線翻譯已安裝、這個目標語言也支援，卻不能用的原因（給使用者看）；未安裝或不支援回空字串。"""
         if not self.hymt.installed_runtime() or dst_lang not in local_mt.SUPPORTED_TARGETS:
             return ""
+        if self.is_off(local_mt.HYMT_PACK_ID):
+            return HYMT_OFF_MESSAGE
         st, detail = self.hymt.state()
         if not self.hymt.usable():
             if st == local_mt.STATE_READY:  # 最後手段：正在用
@@ -923,7 +963,7 @@ class OfflineNmtManager:
 
     def hymt_ready(self, dst_lang: str) -> bool:
         return (bool(self.hymt.installed_runtime()) and dst_lang in local_mt.SUPPORTED_TARGETS
-                and self.hymt.state()[0] == local_mt.STATE_READY)
+                and not self.is_off(local_mt.HYMT_PACK_ID) and self.hymt.state()[0] == local_mt.STATE_READY)
 
     def missing_message(self, src_lang: str, dst_lang: str, text_hint: str = "") -> str:
         """這句翻不出來時的提示：已裝 AI 離線翻譯 → 說明它為什麼不能用；都沒裝 → 提醒下載（用清單上的名稱）。"""
@@ -934,6 +974,9 @@ class OfflineNmtManager:
             return "AI 離線翻譯這句沒有翻出來，下一句會繼續翻譯"
         s = _to_argos_code(src_lang, text_hint)
         d = _to_argos_code(dst_lang, "")
+        off = self._route_off(s, d)
+        if off:
+            return f"「{pack_title(off)}」停用中，請點工具列「📦 離線包」按「啟用」"
         if s == "en" or d == "en":
             need = f"「{pack_title(f'{s}_{d}')}」"
         else:
@@ -954,10 +997,12 @@ class OfflineNmtManager:
             return HYMT_LABEL
         s = _to_argos_code(src_lang, text_hint)
         d = _to_argos_code(dst_lang, "")
-        if self.is_installed(f"{s}_{d}"):
+        if self.pack_usable(f"{s}_{d}"):
             return f"離線 NMT ({s}→{d})"
-        if s != "en" and d != "en" and self.is_installed(f"{s}_en") and self.is_installed(f"en_{d}"):
+        if s != "en" and d != "en" and self.pack_usable(f"{s}_en") and self.pack_usable(f"en_{d}"):
             return f"離線 NMT ({s}→en→{d})"
+        if self._route_off(s, d) or (self.hymt.installed_runtime() and self.is_off(local_mt.HYMT_PACK_ID)):
+            return "離線包停用中"
         return "離線包未下載"
 
     def translate(self, text: str, src_lang: str, dst_lang: str, *, use_hymt: bool = True, interim: bool = False) -> tuple[str, str]:
@@ -992,19 +1037,27 @@ class OfflineNmtManager:
         return out, lbl
 
     def _argos_route_exists(self, s: str, d: str) -> bool:
-        if self.is_installed(f"{s}_{d}"):
+        if self.pack_usable(f"{s}_{d}"):
             return True
-        return s != "en" and d != "en" and self.is_installed(f"{s}_en") and self.is_installed(f"en_{d}")
+        return s != "en" and d != "en" and self.pack_usable(f"{s}_en") and self.pack_usable(f"en_{d}")
+
+    def _route_off(self, s: str, d: str) -> str:
+        """這個方向的語言包都在電腦上、只是有停用的 → 那一包的代號（叫人啟用，不要叫人重新下載）；否則空字串。"""
+        for route in ([f"{s}_{d}"], [f"{s}_en", f"en_{d}"] if s != "en" and d != "en" else []):
+            off = next((p for p in route if self.is_off(p)), "")
+            if off and all(self.is_installed(p) for p in route) and not self._argos_route_exists(s, d):
+                return off
+        return ""
 
     def _translate_argos(self, clean: str, s: str, d: str, src_lang: str, dst_lang: str) -> tuple[str, str]:
 
         direct_id = f"{s}_{d}"
-        if self.is_installed(direct_id):
+        if self.pack_usable(direct_id):
             out = self._get_argos(direct_id).translate(clean)
             if out:
                 return out, f"離線 NMT ({s}→{d})"
 
-        if s != "en" and d != "en" and self.is_installed(f"{s}_en") and self.is_installed(f"en_{d}"):
+        if s != "en" and d != "en" and self.pack_usable(f"{s}_en") and self.pack_usable(f"en_{d}"):
             mid = self._get_argos(f"{s}_en").translate(clean)
             if mid:
                 out = self._get_argos(f"en_{d}").translate(mid)

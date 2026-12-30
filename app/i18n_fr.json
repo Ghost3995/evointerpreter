@@ -1,6 +1,28 @@
 {
  "_note": "v3.40 machine translation (Hy-MT3-1.8B + glossary) with hand fixes; keys = Traditional Chinese UI text",
  "strings": {
+  "（翻譯失敗：沒有譯文）": "(Échec de la traduction : aucune traduction reçue)",
+  "這台電腦上的翻譯翻不出這段，沒有送到網路": "Ce PC n’a pas pu traduire cette partie, et elle n’a pas été envoyée sur Internet",
+  "需要先下載語音模型": "Un modèle vocal doit d’abord être téléchargé",
+  "送到網路翻譯": "Envoyer sur Internet",
+  "這個語言方向沒有小型離線包；AI 高品質離線翻譯停用中，斷網時不能翻譯。": "Aucun petit pack hors ligne pour ce sens de traduction, et la traduction hors ligne par IA est désactivée : sans Internet, rien ne peut être traduit.",
+  "需要的離線翻譯包已安裝，但有停用的；要用時到「📦 離線包」按「啟用」。": "Les packs hors ligne requis sont installés, mais certains sont désactivés. Pour les utiliser, appuyez sur « Activer » dans « 📦 Packs hors ligne ».",
+  "AI 高品質離線翻譯已安裝，但停用中；要用時到「📦 離線包」按「啟用」。": "La traduction hors ligne par IA est installée mais désactivée. Pour l’utiliser, appuyez sur « Activer » dans « 📦 Packs hors ligne ».",
+  "⏸ 暫停（需要的包停用中）": "⏸ En pause (pack requis désactivé)",
+  "停用": "Désactiver",
+  "啟用": "Activer",
+  "停用 / 啟用": "Désactiver / activer",
+  "⏸ 停用中（檔案還在）": "⏸ Désactivé (fichiers conservés)",
+  "檔案留在電腦上，只是不使用；隨時可以再啟用，不必重新下載": "Les fichiers restent sur ce PC, ils ne sont simplement pas utilisés. Réactivable à tout moment, sans nouveau téléchargement",
+  "• 暫時不想用某一包：按「停用」，檔案會留著，要用時按「啟用」就好，不必重新下載。": "• Vous ne voulez pas utiliser un pack pour l’instant ? Appuyez sur « Désactiver » : les fichiers restent. « Activer » le remet en service sans nouveau téléchargement.",
+  "離線包停用中": "pack hors ligne désactivé",
+  "NVIDIA 顯示卡加速包停用中": "pack d’accélération NVIDIA désactivé",
+  "內顯加速包停用中": "pack d’accélération GPU intégré désactivé",
+  "NVIDIA 顯示卡加速包停用中，用 CPU 辨識…": "Pack d’accélération NVIDIA désactivé, reconnaissance sur le CPU…",
+  "加速包有停用或啟用，重新載入語音模型…": "Un pack d’accélération a été activé ou désactivé, rechargement du modèle vocal…",
+  "語音包：停用中": "Pack de voix : désactivé",
+  "語音包停用中，請先啟用": "Le pack de voix est désactivé, activez-le d’abord",
+  "🔊 「念給對方聽（英文語音）」語音包停用中，請按「啟用」": "🔊 Le pack de voix pour la lecture à voix haute (anglais) est désactivé. Appuyez sur « Activer »",
   " 秒": " s",
   " 緒": " filaments",
   "AI 離線翻譯這句沒有翻出來，下一句會繼續翻譯": "La Traduction hors ligne par IA n'a pas pu traduire cette phrase ; la suivante sera traduite comme d'habitude.",
@@ -1722,6 +1744,42 @@
   "設定檔壞掉了，已換成預設值。翻譯先只用這台電腦上的，文字不會送到網路上；要用線上翻譯，請到 ⚙ 設定改": "Le fichier de paramètres était endommagé ; les paramètres par défaut sont utilisés. Pour l'instant, seule la traduction sur cet ordinateur est utilisée et aucun texte n'est envoyé sur Internet ; pour utiliser la traduction en ligne, changez-le dans ⚙ Paramètres"
  },
  "templates": [
+  [
+   "停用後語音辨識改用 CPU，要多下載語音模型 (.+)（約 (.+)），下次按「▶ 開始翻譯」時下載。要停用嗎？",
+   "Une fois désactivé, la reconnaissance vocale utilise le CPU et a besoin d’un modèle vocal de plus, {0} (environ {1}). Il sera téléchargé au prochain appui sur ▶ Démarrer. Désactiver ?"
+  ],
+  [
+   "「(.+)」已停用，檔案還在。智慧自動接下來改用本機 LLM 或線上翻譯（線上會把文字送到網路）",
+   "« {0} » désactivé. Les fichiers sont conservés. L’auto intelligent utilise maintenant un LLM local ou la traduction en ligne (en ligne, le texte est envoyé sur Internet)"
+  ],
+  [
+   "(⚠ |)AI 離線翻譯停用中，請點工具列「📦 離線包」按「啟用」",
+   "{0}La traduction hors ligne par IA est désactivée. Ouvrez « 📦 Packs hors ligne » dans la barre d’outils et appuyez sur « Activer »"
+  ],
+  [
+   "(⚠ |)「(.+)」停用中，請點工具列「📦 離線包」按「啟用」",
+   "{0}« {1} » est désactivé. Ouvrez « 📦 Packs hors ligne » dans la barre d’outils et appuyez sur « Activer »"
+  ],
+  [
+   "要先啟用「(.+)」才能用這一包",
+   "Activez d’abord « {0} » pour utiliser ce pack"
+  ],
+  [
+   "「(.+)」已停用，下次按「▶ 開始翻譯」時生效",
+   "« {0} » désactivé. Prend effet au prochain appui sur ▶ Démarrer"
+  ],
+  [
+   "「(.+)」已啟用，下次按「▶ 開始翻譯」時生效",
+   "« {0} » activé. Prend effet au prochain appui sur ▶ Démarrer"
+  ],
+  [
+   "「(.+)」已停用，檔案還在，隨時可以再啟用",
+   "« {0} » désactivé. Les fichiers sont conservés, réactivable à tout moment"
+  ],
+  [
+   "「(.+)」已啟用",
+   "« {0} » activé"
+  ],
   [
    "「(.+)」下載失敗，可在 📦 離線包重試（照舊用 CPU）",
    "Échec du téléchargement de « {0} ». Réessayez dans 📦 Packs hors ligne (le CPU reste utilisé)"

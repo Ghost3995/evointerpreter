@@ -26,6 +26,7 @@ from .diagnostics import get_logger
 _log = get_logger("tlt.cuda_pack")
 
 PACK_ID = "cuda12"
+OFF = "NVIDIA 顯示卡加速包停用中"  # v4.0.10：使用者在 📦 清單停用了（檔案還在）
 MISSING = "NVIDIA 顯示卡加速包還沒下載"  # vad_asr.probe_cuda_whisper_safe 的原因；_ensure_model 用它分辨「沒裝」和「壞了」
 
 
@@ -62,6 +63,18 @@ def pack_dir(base_dir: Optional[Path] = None) -> Path:
     return (Path(base_dir) if base_dir is not None else OFFLINE_MODELS_DIR) / PACK_ID
 
 
+def switched_off() -> bool:
+    """v4.0.10：使用者停用了加速包 → 語音辨識和 AI 離線翻譯都不用 NVIDIA 顯示卡。"""
+    from . import pack_switch
+
+    return pack_switch.is_off(PACK_ID, pack_dir().parent)
+
+
+def why_not() -> str:
+    """不能用的原因：停用中（OFF）或還沒下載（MISSING）；可以用回空字串。"""
+    return OFF if switched_off() else ("" if available() else MISSING)
+
+
 def dll_dirs() -> List[Path]:
     """可能放著這些 DLL 的資料夾：加速包、程式資料夾（3.x 的包法）、開發環境的 NVIDIA 套件。"""
     out = [pack_dir(), BUNDLE_DIR, BUNDLE_DIR / "_internal"]
@@ -73,6 +86,8 @@ def dll_dirs() -> List[Path]:
 
 def available() -> bool:
     """四個 DLL 都找得到（不管是哪裡來的）。缺任何一個都不能用顯示卡：ctranslate2 少了 cudnn_ops 是整個程式直接消失，接不住。"""
+    if switched_off():
+        return False
     dirs = dll_dirs()
     return all(any((d / m.name).is_file() for d in dirs) for m in MEMBERS)
 

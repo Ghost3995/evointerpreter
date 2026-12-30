@@ -25,7 +25,7 @@ from contextlib import closing
 from pathlib import Path
 from typing import Callable, Iterable, Iterator, List, Optional, Tuple
 
-from . import i18n, zh_script
+from . import i18n, pack_switch, zh_script
 from .config import APP_VERSION, OFFLINE_MODELS_DIR
 from .term_lookup import Candidate, term_script
 
@@ -368,6 +368,11 @@ def installed(base_dir: Optional[Path] = None) -> List[str]:
     return [pid for pid in PACK_IDS if DictPack(base_dir, pid).is_installed()]
 
 
+def usable(base_dir: Optional[Path] = None) -> List[str]:
+    """v4.0.10：裝好而且沒有停用的辭典包（查詢只用這些）。"""
+    return [pid for pid in installed(base_dir) if not pack_switch.is_off(pid, Path(base_dir or OFFLINE_MODELS_DIR))]
+
+
 def _is_zh(lang: str) -> bool:
     return (lang or "").lower().startswith("zh")
 
@@ -473,7 +478,7 @@ def lookup(term: str, target_lang: str, base_dir: Optional[Path] = None) -> List
     order = (NAER_PACK_ID, CEDICT_PACK_ID) if to_zh else (CEDICT_PACK_ID, NAER_PACK_ID)  # 英→中：台灣學術名詞優先；中→英：一般辭典優先
     for pid in order:
         pack = DictPack(base_dir, pid)
-        if not pack.db_path.is_file():
+        if not pack.db_path.is_file() or pack_switch.is_off(pid, pack.base):
             continue
         try:
             with closing(_open_ro(pack.db_path)) as con:

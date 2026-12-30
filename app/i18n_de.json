@@ -1,6 +1,28 @@
 {
  "_note": "v3.40 machine translation (Hy-MT3-1.8B + glossary) with hand fixes; keys = Traditional Chinese UI text",
  "strings": {
+  "（翻譯失敗：沒有譯文）": "(Übersetzung fehlgeschlagen: keine Übersetzung erhalten)",
+  "這台電腦上的翻譯翻不出這段，沒有送到網路": "Dieser PC konnte diesen Teil nicht übersetzen; er wurde nicht ins Internet gesendet",
+  "需要先下載語音模型": "Zuerst muss ein Sprachmodell geladen werden",
+  "送到網路翻譯": "Ins Internet senden",
+  "這個語言方向沒有小型離線包；AI 高品質離線翻譯停用中，斷網時不能翻譯。": "Für diese Richtung gibt es kein kleines Offline-Paket, und die KI-Offline-Übersetzung ist ausgeschaltet. Ohne Internet ist keine Übersetzung möglich.",
+  "需要的離線翻譯包已安裝，但有停用的；要用時到「📦 離線包」按「啟用」。": "Die erforderlichen Offline-Pakete sind installiert, aber nicht alle sind eingeschaltet. Zum Benutzen unter „📦 Offline-Pakete“ auf „Einschalten“ drücken.",
+  "AI 高品質離線翻譯已安裝，但停用中；要用時到「📦 離線包」按「啟用」。": "Die KI-Offline-Übersetzung ist installiert, aber ausgeschaltet. Zum Benutzen unter „📦 Offline-Pakete“ auf „Einschalten“ drücken.",
+  "⏸ 暫停（需要的包停用中）": "⏸ Pausiert (benötigtes Paket ist aus)",
+  "停用": "Ausschalten",
+  "啟用": "Einschalten",
+  "停用 / 啟用": "Aus / ein",
+  "⏸ 停用中（檔案還在）": "⏸ Aus (Dateien bleiben erhalten)",
+  "檔案留在電腦上，只是不使用；隨時可以再啟用，不必重新下載": "Die Dateien bleiben auf diesem PC und werden nur nicht benutzt. Jederzeit wieder einschaltbar, ohne neuen Download",
+  "• 暫時不想用某一包：按「停用」，檔案會留著，要用時按「啟用」就好，不必重新下載。": "• Ein Paket vorerst nicht benutzen: „Ausschalten“ drücken, die Dateien bleiben erhalten. Mit „Einschalten“ ist es ohne neuen Download wieder da.",
+  "離線包停用中": "Offline-Paket ausgeschaltet",
+  "NVIDIA 顯示卡加速包停用中": "NVIDIA-Beschleunigungspaket ausgeschaltet",
+  "內顯加速包停用中": "Beschleunigungspaket für integrierte GPU ausgeschaltet",
+  "NVIDIA 顯示卡加速包停用中，用 CPU 辨識…": "NVIDIA-Beschleunigungspaket ist ausgeschaltet, Erkennung läuft auf der CPU…",
+  "加速包有停用或啟用，重新載入語音模型…": "Ein Beschleunigungspaket wurde ein- oder ausgeschaltet, das Sprachmodell wird neu geladen…",
+  "語音包：停用中": "Sprachpaket: ausgeschaltet",
+  "語音包停用中，請先啟用": "Das Sprachpaket ist ausgeschaltet, bitte zuerst einschalten",
+  "🔊 「念給對方聽（英文語音）」語音包停用中，請按「啟用」": "🔊 Das Sprachpaket zum Vorlesen für andere (Englisch) ist ausgeschaltet. „Einschalten“ drücken",
   " 秒": " s",
   " 緒": " Threads",
   "AI 離線翻譯這句沒有翻出來，下一句會繼續翻譯": "Die KI-Offline-Übersetzung konnte diesen Satz nicht übersetzen; der nächste wird wie gewohnt übersetzt werden.",
@@ -1722,6 +1744,42 @@
   "設定檔壞掉了，已換成預設值。翻譯先只用這台電腦上的，文字不會送到網路上；要用線上翻譯，請到 ⚙ 設定改": "Die Einstellungsdatei war beschädigt, daher gelten jetzt die Standardeinstellungen. Vorerst wird nur die Übersetzung auf diesem Computer verwendet und kein Text ins Internet gesendet; für Online-Übersetzung ändern Sie dies in den ⚙ Einstellungen"
  },
  "templates": [
+  [
+   "停用後語音辨識改用 CPU，要多下載語音模型 (.+)（約 (.+)），下次按「▶ 開始翻譯」時下載。要停用嗎？",
+   "Ohne dieses Paket läuft die Spracherkennung auf der CPU und braucht ein weiteres Sprachmodell, {0} (etwa {1}). Es wird beim nächsten Drücken von ▶ Start geladen. Ausschalten?"
+  ],
+  [
+   "「(.+)」已停用，檔案還在。智慧自動接下來改用本機 LLM 或線上翻譯（線上會把文字送到網路）",
+   "„{0}“ ausgeschaltet. Die Dateien bleiben erhalten. Die Smart-Automatik nutzt jetzt ein lokales LLM oder die Online-Übersetzung (online wird der Text ins Internet gesendet)"
+  ],
+  [
+   "(⚠ |)AI 離線翻譯停用中，請點工具列「📦 離線包」按「啟用」",
+   "{0}Die KI-Offline-Übersetzung ist ausgeschaltet. In der Symbolleiste „📦 Offline-Pakete“ öffnen und „Einschalten“ drücken"
+  ],
+  [
+   "(⚠ |)「(.+)」停用中，請點工具列「📦 離線包」按「啟用」",
+   "{0}„{1}“ ist ausgeschaltet. In der Symbolleiste „📦 Offline-Pakete“ öffnen und „Einschalten“ drücken"
+  ],
+  [
+   "要先啟用「(.+)」才能用這一包",
+   "Zuerst „{0}“ einschalten, um dieses Paket zu benutzen"
+  ],
+  [
+   "「(.+)」已停用，下次按「▶ 開始翻譯」時生效",
+   "„{0}“ ausgeschaltet. Gilt ab dem nächsten Drücken von ▶ Start"
+  ],
+  [
+   "「(.+)」已啟用，下次按「▶ 開始翻譯」時生效",
+   "„{0}“ eingeschaltet. Gilt ab dem nächsten Drücken von ▶ Start"
+  ],
+  [
+   "「(.+)」已停用，檔案還在，隨時可以再啟用",
+   "„{0}“ ausgeschaltet. Die Dateien bleiben erhalten, jederzeit wieder einschaltbar"
+  ],
+  [
+   "「(.+)」已啟用",
+   "„{0}“ eingeschaltet"
+  ],
   [
    "「(.+)」下載失敗，可在 📦 離線包重試（照舊用 CPU）",
    "„{0}“ konnte nicht heruntergeladen werden. Unter 📦 Offline-Pakete erneut versuchen (weiterhin CPU)"

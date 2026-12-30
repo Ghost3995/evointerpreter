@@ -37,7 +37,7 @@ from typing import Callable, Dict, List, Optional
 
 import httpx
 
-from . import cuda_pack
+from . import cuda_pack, pack_switch
 from .config import APP_DIR, IS_FROZEN
 from .diagnostics import get_logger
 
@@ -241,6 +241,8 @@ def output_problem(out: str, src_text: str, dst: str = "", detail: Optional[list
 
 def cublas_dirs() -> List[Path]:
     """找 cublas：NVIDIA 加速包（v4.0，app/cuda_pack.py）、3.x 內建的（_internal）、開發版 .venv 的 nvidia-cublas-cu12。"""
+    if cuda_pack.switched_off():  # v4.0.10：使用者停用了加速包 → 不用顯示卡，不管 DLL 是哪裡來的
+        return []
     cands: List[Path] = [cuda_pack.pack_dir()]
     if IS_FROZEN:
         cands += [APP_DIR / "_internal", APP_DIR]
@@ -499,11 +501,18 @@ class HymtEngine:
         # 避免壞掉的推論程式被「每一句都觸發一次啟動」變成無限重啟。
         self._auto_restarts_left = AUTO_RESTARTS
         self._too_slow = False  # 這次執行校正過、太慢（manifest 也會記；這個旗標讓沒有 manifest 的情況也記得）
+        self._inflight = 0  # 正在翻的句數（停用離線包時等它們翻完才關，release_when_idle）
+        self._started_on_cpu: Optional[bool] = None  # 現在這個伺服器啟動時是不是只能用 CPU；沒有啟動＝None（_cpu_now）
         self.cmd_override: Optional[List[str]] = None  # 測試用：以假伺服器取代 llama-server.exe
         self.on_state: Optional[Callable[[str, str], None]] = None
 
     GPU_ONLY = False
     LABEL = "Hy-MT3"
+    PACK_ID = HYMT_PACK_ID
+
+    def switched_off(self) -> bool:
+        """v4.0.10：使用者在 📦 清單停用了這一包（或它要靠的那一包）。檔案還在，只是不用。"""
+        return pack_switch.is_off(self.PACK_ID, self.dir.parent)
 
     # ---- 安裝 ----
     @property
@@ -543,6 +552,14 @@ class HymtEngine:
         """現在只能用 CPU 跑：裝的是 CPU 版，或裝了顯示卡版但 NVIDIA 加速包還沒下載（v4.0）。"""
         rt = self.installed_runtime()
         return rt == "cpu" or (rt == "cuda" and not cublas_dirs())
+
+    def _cpu_now(self) -> bool:
+        """v4.0.10：現在翻譯是不是用 CPU。伺服器開著（或正在啟動）就照它啟動時的樣子：會議中停用／啟用加速包不影響它，
+        下次按開始才換；不然會議中停用 NVIDIA 加速包，會馬上被以前「CPU 太慢」的紀錄擋掉、改送線上。"""
+        with self._lock:
+            if self._state in (STATE_STARTING, STATE_READY) and self._started_on_cpu is not None:
+                return self._started_on_cpu
+        return self._on_cpu()
 
     def gpu_libs_ready(self) -> None:
         """v4.0：NVIDIA 加速包剛下載好 → 之前用 CPU 試翻「太慢」的結論不算數。正在用的先用完，下次按開始就改用顯示卡。"""
@@ -682,9 +699,9 @@ class HymtEngine:
     def usable(self) -> bool:
         """已安裝且（CPU 版）速度校正通過；不代表伺服器已啟動。"""
         rt = self.installed_runtime()
-        if not rt:
+        if not rt or self.switched_off():
             return False
-        if self._on_cpu() and self._slow_on_record():
+        if self._cpu_now() and self._slow_on_record():
             return False
         with self._lock:
             return self._state != STATE_TOO_SLOW
@@ -696,12 +713,17 @@ class HymtEngine:
     def too_slow(self) -> bool:
         """v3.32：裝了、但 CPU 版試翻太慢。平常不用（usable() 為 False）；沒有別的翻譯可用時才當最後手段，
         用 start_async(force=True) 啟動。"""
-        if not self._on_cpu():
+        if not self._cpu_now() or self.switched_off():
             return False
         if self._slow_on_record():
             return True
         with self._lock:
             return self._state == STATE_TOO_SLOW
+
+    def gave_up(self) -> bool:
+        """v4.0.10：啟動失敗或當掉，自動重開的次數也用完了（按開始或停止才會再試）。"""
+        with self._lock:
+            return self._state == STATE_FAILED and self._auto_restarts_left <= 0
 
     def ready(self) -> bool:
         with self._lock:
@@ -724,6 +746,7 @@ class HymtEngine:
                     return False
                 self._auto_restarts_left -= 1
             gen = self._gen
+            self._started_on_cpu = self._on_cpu()
             self._state, self._detail = STATE_STARTING, ""
             t = threading.Thread(target=self._start_worker, args=(gen, max(1, threads), force), name="HymtStart", daemon=True)
             self._start_thread = t
@@ -738,13 +761,14 @@ class HymtEngine:
 
     def _start_worker(self, gen: int, threads: int, force: bool = False) -> None:
         rt = self.installed_runtime()
+        on_cpu = self._on_cpu()
         rt_dir = self.runtime_dir(rt)
         cmd = self.cmd_override or [str(rt_dir / "llama-server.exe")]
         env_path = [rt_dir] + (cublas_dirs() if rt == "cuda" else [])
         t0 = time.monotonic()
         srv: Optional[LlamaServer] = None
         # 顯存不足等 GPU 失敗 → 同一套程式改用 CPU（7B 只用顯示卡：CPU 上每句 8 秒）
-        attempts = [99] if self.GPU_ONLY else ([0] if self._on_cpu() else [99, 0])
+        attempts = [99] if self.GPU_ONLY else ([0] if on_cpu else [99, 0])
         last_exc: Optional[Exception] = None
         for ngl in attempts:
             try:
@@ -780,6 +804,7 @@ class HymtEngine:
                 srv.stop()
                 return
             self._server = srv
+            self._started_on_cpu = on_cpu
         _log.info("%s ready (%s, ngl=%d, %.1fs incl. warmup)", self.LABEL, rt, srv.ngl, time.monotonic() - t0)
         self._set_state(STATE_READY, rt if srv.ngl else ("cpu_slow" if force else "cpu"))
 
@@ -793,6 +818,15 @@ class HymtEngine:
         return statistics.median(secs)
 
     def translate(self, text: str, src: str, dst: str, *, interim: bool = False) -> str:
+        with self._lock:
+            self._inflight += 1
+        try:
+            return self._translate(text, src, dst, interim=interim)
+        finally:
+            with self._lock:
+                self._inflight -= 1
+
+    def _translate(self, text: str, src: str, dst: str, *, interim: bool = False) -> str:
         with self._lock:
             srv = self._server if self._state == STATE_READY else None
         if srv is None or not srv.alive():
@@ -850,6 +884,7 @@ class HymtEngine:
     def _stop_locked(self) -> None:
         self._gen += 1
         self._auto_restarts_left = AUTO_RESTARTS
+        self._started_on_cpu = None
         srv, self._server = self._server, None
         if self._state in (STATE_READY, STATE_STARTING, STATE_FAILED):
             self._state, self._detail = STATE_IDLE, ""
@@ -859,6 +894,38 @@ class HymtEngine:
     def stop(self) -> None:
         with self._lock:
             self._stop_locked()
+
+    def release_when_idle(self, still_off: Optional[Callable[[], bool]] = None, timeout_s: float = 2 * FINAL_TIMEOUT_S) -> threading.Thread:
+        """v4.0.10：這一包被停用 → 正在翻的那一句翻完才關掉伺服器、放掉記憶體（鐵則 U32：不能掉句）。
+        下一句起 usable() 已經是 False，不會再有新的句子進來。等的時候又被啟用（still_off() 變成 False）就不關。"""
+        still_off = still_off or self.switched_off
+
+        def work() -> None:
+            end = time.monotonic() + timeout_s
+            while time.monotonic() < end:
+                with self._lock:
+                    if not still_off():
+                        return
+                    if self._inflight <= 0:
+                        break
+                time.sleep(0.05)
+            with self._lock:
+                if still_off():
+                    self._stop_locked()
+
+        t = threading.Thread(target=work, name="HymtRelease", daemon=True)
+        t.start()
+        return t
+
+    def renew_if_accel_changed(self) -> bool:
+        """v4.0.10：NVIDIA 加速包在上次啟動之後被停用／啟用 → 關掉現在的伺服器，讓它照現在的狀態重新啟動。
+        只在按「開始翻譯」時呼叫，會議中不換。"""
+        with self._lock:
+            if self._state not in (STATE_STARTING, STATE_READY) or self._started_on_cpu in (None, self._on_cpu()):
+                return False
+            self._stop_locked()
+        _log.info("%s restarted: GPU pack switched on or off", self.LABEL)
+        return True
 
 
 _ENGINES: Dict[str, HymtEngine] = {}
@@ -871,6 +938,7 @@ class HymtBigEngine(HymtEngine):
 
     GPU_ONLY = True
     LABEL = "Hy-MT3-7B"
+    PACK_ID = HYMT7B_PACK_ID
 
     def __init__(self, base_dir: Path, base: HymtEngine) -> None:
         super().__init__(base_dir)
@@ -901,7 +969,7 @@ class HymtBigEngine(HymtEngine):
         return MODEL_7B.size / (1024 * 1024)
 
     def usable(self) -> bool:
-        return bool(self.installed_runtime())
+        return bool(self.installed_runtime()) and not self.switched_off()
 
     def too_slow(self) -> bool:
         return False

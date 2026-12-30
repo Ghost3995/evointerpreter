@@ -26,6 +26,7 @@ from typing import Callable, Optional
 
 import numpy as np
 
+from . import pack_switch
 from .diagnostics import get_logger
 from .local_mt import Artifact, sha256_file
 
@@ -123,6 +124,13 @@ class VoicePack:
             return json.loads(self.manifest_path.read_text(encoding="utf-8"))
         except Exception:
             return {}
+
+    def usable(self) -> bool:
+        """v4.0.10：裝好而且使用者沒有停用。要不要拿來念一律問這個；is_installed 只看檔案在不在。"""
+        return self.is_installed() and not self.switched_off()
+
+    def switched_off(self) -> bool:
+        return pack_switch.is_off(VOICE_PACK_ID, self.dir.parent)
 
     def is_installed(self) -> bool:
         m = self.manifest()

@@ -1,5 +1,27 @@
 {
  "strings": {
+  "（翻譯失敗：沒有譯文）": "(Translation failed: no translation came back)",
+  "這台電腦上的翻譯翻不出這段，沒有送到網路": "This PC could not translate this part, and it was not sent online",
+  "需要先下載語音模型": "A speech model must be downloaded first",
+  "送到網路翻譯": "Send online",
+  "這個語言方向沒有小型離線包；AI 高品質離線翻譯停用中，斷網時不能翻譯。": "No small offline pack exists for this direction, and AI offline translation is turned off, so nothing can be translated without internet.",
+  "需要的離線翻譯包已安裝，但有停用的；要用時到「📦 離線包」按「啟用」。": "The required offline packs are installed, but some are turned off. To use them, press Turn on in 📦 Offline packs.",
+  "AI 高品質離線翻譯已安裝，但停用中；要用時到「📦 離線包」按「啟用」。": "AI offline translation is installed but turned off. To use it, press Turn on in 📦 Offline packs.",
+  "⏸ 暫停（需要的包停用中）": "⏸ Paused (a pack it needs is off)",
+  "停用": "Turn off",
+  "啟用": "Turn on",
+  "停用 / 啟用": "Off / on",
+  "⏸ 停用中（檔案還在）": "⏸ Off (files kept)",
+  "檔案留在電腦上，只是不使用；隨時可以再啟用，不必重新下載": "The files stay on this PC, they are just not used. Turn it on again any time, no new download needed",
+  "• 暫時不想用某一包：按「停用」，檔案會留著，要用時按「啟用」就好，不必重新下載。": "• Not using a pack for now? Press Turn off: the files stay. Press Turn on to use it again, no new download needed.",
+  "離線包停用中": "Offline pack turned off",
+  "NVIDIA 顯示卡加速包停用中": "NVIDIA acceleration pack turned off",
+  "內顯加速包停用中": "Integrated GPU acceleration pack turned off",
+  "NVIDIA 顯示卡加速包停用中，用 CPU 辨識…": "NVIDIA acceleration pack is turned off, recognizing on the CPU…",
+  "加速包有停用或啟用，重新載入語音模型…": "An acceleration pack was turned on or off, reloading the speech model…",
+  "語音包：停用中": "Voice pack: turned off",
+  "語音包停用中，請先啟用": "The voice pack is turned off, turn it on first",
+  "🔊 「念給對方聽（英文語音）」語音包停用中，請按「啟用」": "🔊 The \"Speak to them (English voice)\" pack is turned off. Press Turn on",
   " 秒": " s",
   " 緒": " threads",
   "AI 離線翻譯這句沒有翻出來，下一句會繼續翻譯": "AI offline translation could not translate this sentence; the next one will be translated as usual",
@@ -1721,6 +1743,42 @@
   "設定檔壞掉了，已換成預設值。翻譯先只用這台電腦上的，文字不會送到網路上；要用線上翻譯，請到 ⚙ 設定改": "The settings file was damaged, so default settings are in use. For now only translation on this computer is used and no text is sent over the internet; to use online translation, change it in ⚙ Settings"
  },
  "templates": [
+  [
+   "停用後語音辨識改用 CPU，要多下載語音模型 (.+)（約 (.+)），下次按「▶ 開始翻譯」時下載。要停用嗎？",
+   "With this off, speech recognition runs on the CPU and needs one more speech model, {0} (about {1}). It is downloaded the next time you press ▶ Start. Turn it off?"
+  ],
+  [
+   "「(.+)」已停用，檔案還在。智慧自動接下來改用本機 LLM 或線上翻譯（線上會把文字送到網路）",
+   "\"{0}\" turned off. The files are kept. Smart auto now uses a local LLM or online translation (online sends the text to the internet)"
+  ],
+  [
+   "(⚠ |)AI 離線翻譯停用中，請點工具列「📦 離線包」按「啟用」",
+   "{0}AI offline translation is turned off. Open 📦 Offline packs on the toolbar and press Turn on"
+  ],
+  [
+   "(⚠ |)「(.+)」停用中，請點工具列「📦 離線包」按「啟用」",
+   "{0}\"{1}\" is turned off. Open 📦 Offline packs on the toolbar and press Turn on"
+  ],
+  [
+   "要先啟用「(.+)」才能用這一包",
+   "Turn on \"{0}\" first to use this pack"
+  ],
+  [
+   "「(.+)」已停用，下次按「▶ 開始翻譯」時生效",
+   "\"{0}\" turned off. Takes effect the next time you press ▶ Start"
+  ],
+  [
+   "「(.+)」已啟用，下次按「▶ 開始翻譯」時生效",
+   "\"{0}\" turned on. Takes effect the next time you press ▶ Start"
+  ],
+  [
+   "「(.+)」已停用，檔案還在，隨時可以再啟用",
+   "\"{0}\" turned off. The files are kept, turn it on again any time"
+  ],
+  [
+   "「(.+)」已啟用",
+   "\"{0}\" turned on"
+  ],
   [
    "「(.+)」下載失敗，可在 📦 離線包重試（照舊用 CPU）",
    "\"{0}\" failed to download. Retry under 📦 Offline packs (the CPU is used as before)"

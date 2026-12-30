@@ -329,7 +329,7 @@ def probe_cuda_whisper_safe(
     from . import cuda_pack
 
     if not cuda_pack.available():
-        return False, cuda_pack.MISSING
+        return False, cuda_pack.why_not()
 
     if deep_probe:
         try:
@@ -592,6 +592,21 @@ def whisper_model_on_disk(name: str) -> bool:
     return all((d / f).is_file() for f in ("model.bin", "config.json"))
 
 
+def cpu_model_to_download(cfg: AppConfig, pack_id: str, has_nvidia: bool) -> str:
+    """v4.0.10：停用這個加速包之後語音辨識會改用 CPU，而 CPU 要用的模型還沒下載 → 模型名稱；不用下載 → 空字串。
+    （用顯示卡時只下載過大模型，CPU 跟不上大模型、要用 base；內顯用的是另一種格式的檔。）停用前先問使用者（U27）。"""
+    from . import cuda_pack, igpu_asr
+
+    dev = cfg.whisper_device
+    if cfg.asr_provider != "local_whisper" or (cfg.whisper_compute_type or "") == "ultra_low_mem":
+        return ""
+    if not (pack_id == cuda_pack.PACK_ID and dev in ("auto", "cuda")
+            or pack_id == igpu_asr.PACK_ID and (dev == "igpu" or (dev == "auto" and not has_nvidia))):
+        return ""
+    name = cfg.whisper_model if cfg.whisper_model in CPU_OK_MODELS else CPU_FALLBACK_MODEL
+    return "" if whisper_model_on_disk(name) else name
+
+
 def local_only_for(name: str, offline: bool) -> bool:
     """WhisperModel(local_files_only=)：雲端模式的備援永遠只用本機（U27）；本機辨識時模型已經完整在電腦上也只用本機。"""
     return bool(offline or (LOCAL_FIRST_MODEL and whisper_model_on_disk(name)))
@@ -650,7 +665,9 @@ class WhisperASR:
         self._lock = threading.Lock()
         self._model = None
         self._gpu_fallback = ""
-        self.cuda_pack_missing = False  # v4.0：有 NVIDIA 顯示卡，但加速包還沒下載，先用 CPU
+        self.cuda_pack_missing = False  # v4.0：有 NVIDIA 顯示卡，但加速包還沒下載（或停用中），先用 CPU
+        self._cuda_why = ""  # 是哪一種：cuda_pack.MISSING／OFF
+        self._loaded_packs: tuple = ()  # v4.0.10：載入模型時哪些加速包是停用的（drop_if_packs_switched 用）
         # v3.29 內顯（Vulkan）辨識：這次為什麼沒用上（種類, 說明）；用上了或沒打算用是 None
         self.igpu_problem: Optional[Tuple[str, str]] = None
         self._igpu_retry = False  # 內顯這次試跑／載入失敗 → 下次按開始再試一次（跟顯示卡一樣，不輪詢）
@@ -870,6 +887,30 @@ class WhisperASR:
         """v3.16：設定是自動（顯示卡優先）卻因顯示卡不能用而改用 CPU 時的原因；正常時是空字串。"""
         return self._gpu_fallback
 
+    def _packs_off(self, cfg: AppConfig) -> tuple:
+        """會影響這組設定選哪個引擎的加速包，現在哪些是停用的。"""
+        from . import cuda_pack, igpu_asr, pack_switch
+
+        dev = cfg.whisper_device
+        ids = [cuda_pack.PACK_ID] if dev in ("auto", "cuda") else []
+        igpu_off = [p for p in (igpu_asr.PACK_ID, igpu_asr.SMALL_PACK_ID) if dev in ("auto", "igpu") and pack_switch.is_off(p)]
+        if igpu_off and dev == "auto" and cuda_device_count_safe() != 0:
+            igpu_off = []  # 自動：有 NVIDIA 的電腦不走內顯，切內顯包不用重新載入
+        return tuple(p for p in ids if pack_switch.is_off(p)) + tuple(igpu_off)
+
+    def drop_if_packs_switched(self) -> bool:
+        """v4.0.10：上次載入模型之後，使用者停用或啟用了加速包 → 丟掉模型，下次 warmup 照現在的狀態重新選引擎。
+        只在按「開始翻譯」時呼叫：正在翻譯時不重載模型（會停頓幾秒，鐵則 U32）。"""
+        with self._lock:
+            if self._model is None or self._packs_off(self._cfg) == self._loaded_packs:
+                return False
+            self._model = None
+            self._loaded_key = None
+            self._gpu_fallback = ""
+            self._igpu_retry = False
+        gc.collect()
+        return True
+
     def retry_gpu(self) -> bool:
         """v3.16：上次因顯示卡不能用改跑 CPU → 丟掉 CPU 模型，下次 warmup 重新試顯示卡（按開始時呼叫，不輪詢）。"""
         with self._lock:
@@ -894,6 +935,7 @@ class WhisperASR:
         with self._lock:
             if self._model is not None and self._loaded_key == key:
                 return self._model
+            packs_off = self._packs_off(cfg)  # 載入前先記：載到一半才被停用的，下次按開始會重選
             self._gpu_fallback = ""
             self.cuda_pack_missing = False
             self.igpu_problem = None
@@ -939,6 +981,7 @@ class WhisperASR:
                 )
                 self._model = model
                 self._loaded_key = key
+                self._loaded_packs = packs_off
                 self._backend_label = f"極省記憶體 CPU INT8 ({eff_model})"
                 tick("model")
                 trim_process_memory()
@@ -954,7 +997,7 @@ class WhisperASR:
                         cfg.whisper_model, pref_ctype, on_retry=notify
                     )
                     tick("cuda_probe")
-                    if cuda_reason == cuda_pack.MISSING:
+                    if cuda_reason in (cuda_pack.MISSING, cuda_pack.OFF):
                         raise _CudaPackMissing(cuda_reason)
                     if not cuda_ok:
                         raise RuntimeError(cuda_reason)
@@ -974,6 +1017,7 @@ class WhisperASR:
                             )
                             self._model = model
                             self._loaded_key = key
+                            self._loaded_packs = packs_off
                             self._backend_label = f"CUDA {ctype} (GPU)"
                             tick("model")
                             trim_process_memory()
@@ -988,8 +1032,10 @@ class WhisperASR:
                     self.cuda_pack_missing = True
                     if cfg.whisper_model not in CPU_OK_MODELS:
                         cpu_model = CPU_FALLBACK_MODEL
-                    _log.info("CUDA pack not installed, using CPU %s", cpu_model)
-                    notify("NVIDIA 顯示卡加速包還沒下載，先用 CPU 辨識…")
+                    self._cuda_why = cuda_reason
+                    _log.info("CUDA pack %s, using CPU %s", "disabled" if cuda_reason == cuda_pack.OFF else "not installed", cpu_model)
+                    notify("NVIDIA 顯示卡加速包停用中，用 CPU 辨識…" if cuda_reason == cuda_pack.OFF
+                           else "NVIDIA 顯示卡加速包還沒下載，先用 CPU 辨識…")
                 except whisper_download.ModelDownloadError:
                     raise  # 不是顯示卡的問題：說清楚是下載失敗，不要默默換成 CPU 模型
                 except Exception as exc:
@@ -1017,6 +1063,7 @@ class WhisperASR:
                 if model is not None:
                     self._model = model
                     self._loaded_key = key
+                    self._loaded_packs = packs_off
                     self._gpu_fallback = ""  # 內顯接手了：不是「顯示卡不能用、先用 CPU」
                     trim_process_memory()
                     notify(f"語音模型已就緒（{self._backend_label}）")
@@ -1031,12 +1078,13 @@ class WhisperASR:
                                  local_files_only=local_only_for(cpu_model, offline))
             self._model = model
             self._loaded_key = key
+            self._loaded_packs = packs_off
             self._backend_label = "CPU int8" if cpu_model == cfg.whisper_model else f"CPU int8（顯示卡不能用，暫用 {cpu_model}）"
             if self.cuda_pack_missing:
-                self._backend_label = (f"CPU int8（{cuda_pack.MISSING}）" if cpu_model == cfg.whisper_model
-                                       else f"CPU int8（{cuda_pack.MISSING}，暫用 {cpu_model}）")
-            if self.igpu_problem and (device_pref == "igpu" or self.igpu_problem[0] != "missing"):
-                why = {"missing": "內顯加速包還沒下載", "crashed": "內顯已停用", "no_device": "找不到可用的內顯"}.get(
+                self._backend_label = (f"CPU int8（{self._cuda_why}）" if cpu_model == cfg.whisper_model
+                                       else f"CPU int8（{self._cuda_why}，暫用 {cpu_model}）")
+            if self.igpu_problem and (device_pref == "igpu" or self.igpu_problem[0] not in ("missing", "off")):
+                why = {"missing": "內顯加速包還沒下載", "off": "內顯加速包停用中", "crashed": "內顯已停用", "no_device": "找不到可用的內顯"}.get(
                     self.igpu_problem[0], "內顯這次不能用")
                 self._backend_label = f"CPU int8（{why}）" if cpu_model == cfg.whisper_model else f"CPU int8（{why}，暫用 {cpu_model}）"
             tick("model")
@@ -1056,8 +1104,8 @@ class WhisperASR:
             kind = str(getattr(exc, "kind", "failed"))
             self.igpu_problem = (kind, str(exc)[:240])
             self._igpu_retry = kind == "failed"
-            if kind == "missing" and cfg.whisper_device != "igpu":
-                return None  # 自動模式、沒裝加速包：跟以前一樣跑 CPU，不用特別說
+            if kind in ("missing", "off") and cfg.whisper_device != "igpu":
+                return None  # 自動模式、沒裝加速包（或使用者停用了）：跟以前一樣跑 CPU，不用特別說
             _log.warning("iGPU ASR unavailable (%s): %s", kind, exc)
             notify("內顯辨識這次不能用，改用 CPU 辨識…")  # 詳細原因在紀錄檔與引擎說明裡（狀態列的字要翻得成英文）
             return None

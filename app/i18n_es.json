@@ -1,6 +1,28 @@
 {
  "_note": "v3.40 machine translation (Hy-MT3-1.8B + glossary) with hand fixes; keys = Traditional Chinese UI text",
  "strings": {
+  "（翻譯失敗：沒有譯文）": "(Error de traducción: no se obtuvo traducción)",
+  "這台電腦上的翻譯翻不出這段，沒有送到網路": "Este PC no pudo traducir esta parte y no se envió a internet",
+  "需要先下載語音模型": "Primero hay que descargar un modelo de voz",
+  "送到網路翻譯": "Enviar a internet",
+  "這個語言方向沒有小型離線包；AI 高品質離線翻譯停用中，斷網時不能翻譯。": "No hay un paquete sin conexión pequeño para esta dirección y la traducción sin conexión con IA está desactivada, así que sin internet no se puede traducir.",
+  "需要的離線翻譯包已安裝，但有停用的；要用時到「📦 離線包」按「啟用」。": "Los paquetes sin conexión necesarios están instalados, pero alguno está desactivado. Para usarlo, pulsa «Activar» en «📦 Paquetes sin conexión».",
+  "AI 高品質離線翻譯已安裝，但停用中；要用時到「📦 離線包」按「啟用」。": "La traducción sin conexión con IA está instalada, pero desactivada. Para usarla, pulsa «Activar» en «📦 Paquetes sin conexión».",
+  "⏸ 暫停（需要的包停用中）": "⏸ En pausa (falta activar otro paquete)",
+  "停用": "Desactivar",
+  "啟用": "Activar",
+  "停用 / 啟用": "Desactivar / activar",
+  "⏸ 停用中（檔案還在）": "⏸ Desactivado (archivos guardados)",
+  "檔案留在電腦上，只是不使用；隨時可以再啟用，不必重新下載": "Los archivos se quedan en este PC, solo no se usan. Puedes activarlo de nuevo cuando quieras, sin volver a descargar",
+  "• 暫時不想用某一包：按「停用」，檔案會留著，要用時按「啟用」就好，不必重新下載。": "• ¿No quieres usar un paquete por ahora? Pulsa «Desactivar»: los archivos se conservan. Pulsa «Activar» para volver a usarlo sin descargarlo otra vez.",
+  "離線包停用中": "paquete sin conexión desactivado",
+  "NVIDIA 顯示卡加速包停用中": "paquete de aceleración NVIDIA desactivado",
+  "內顯加速包停用中": "paquete de aceleración de GPU integrada desactivado",
+  "NVIDIA 顯示卡加速包停用中，用 CPU 辨識…": "Paquete de aceleración NVIDIA desactivado, se reconoce con la CPU…",
+  "加速包有停用或啟用，重新載入語音模型…": "Se activó o desactivó un paquete de aceleración, recargando el modelo de voz…",
+  "語音包：停用中": "Paquete de voz: desactivado",
+  "語音包停用中，請先啟用": "El paquete de voz está desactivado, actívalo primero",
+  "🔊 「念給對方聽（英文語音）」語音包停用中，請按「啟用」": "🔊 El paquete de voz para leer en voz alta (inglés) está desactivado. Pulsa «Activar»",
   " 秒": " s",
   " 緒": " hilos",
   "AI 離線翻譯這句沒有翻出來，下一句會繼續翻譯": "La Traducción sin conexión con IA no pudo traducir esta oración; la siguiente se traducirá como de costumbre.",
@@ -1722,6 +1744,42 @@
   "設定檔壞掉了，已換成預設值。翻譯先只用這台電腦上的，文字不會送到網路上；要用線上翻譯，請到 ⚙ 設定改": "El archivo de ajustes estaba dañado y se usan los ajustes predeterminados. Por ahora solo se usa la traducción de este equipo y no se envía texto por internet; para usar la traducción en línea, cámbielo en ⚙ Ajustes"
  },
  "templates": [
+  [
+   "停用後語音辨識改用 CPU，要多下載語音模型 (.+)（約 (.+)），下次按「▶ 開始翻譯」時下載。要停用嗎？",
+   "Al desactivarlo, el reconocimiento de voz usa la CPU y necesita otro modelo de voz, {0} (unos {1}). Se descargará la próxima vez que pulses ▶ Iniciar. ¿Desactivarlo?"
+  ],
+  [
+   "「(.+)」已停用，檔案還在。智慧自動接下來改用本機 LLM 或線上翻譯（線上會把文字送到網路）",
+   "«{0}» desactivado. Los archivos se conservan. El automático inteligente usará ahora un LLM local o la traducción en línea (en línea se envía el texto a internet)"
+  ],
+  [
+   "(⚠ |)AI 離線翻譯停用中，請點工具列「📦 離線包」按「啟用」",
+   "{0}La traducción sin conexión con IA está desactivada. Abre «📦 Paquetes sin conexión» en la barra y pulsa «Activar»"
+  ],
+  [
+   "(⚠ |)「(.+)」停用中，請點工具列「📦 離線包」按「啟用」",
+   "{0}«{1}» está desactivado. Abre «📦 Paquetes sin conexión» en la barra y pulsa «Activar»"
+  ],
+  [
+   "要先啟用「(.+)」才能用這一包",
+   "Activa primero «{0}» para usar este paquete"
+  ],
+  [
+   "「(.+)」已停用，下次按「▶ 開始翻譯」時生效",
+   "«{0}» desactivado. Se aplicará la próxima vez que pulses ▶ Iniciar"
+  ],
+  [
+   "「(.+)」已啟用，下次按「▶ 開始翻譯」時生效",
+   "«{0}» activado. Se aplicará la próxima vez que pulses ▶ Iniciar"
+  ],
+  [
+   "「(.+)」已停用，檔案還在，隨時可以再啟用",
+   "«{0}» desactivado. Los archivos se conservan, puedes activarlo cuando quieras"
+  ],
+  [
+   "「(.+)」已啟用",
+   "«{0}» activado"
+  ],
   [
    "「(.+)」下載失敗，可在 📦 離線包重試（照舊用 CPU）",
    "No se pudo descargar \"{0}\". Reinténtelo en 📦 Paquetes sin conexión (se sigue usando la CPU)"

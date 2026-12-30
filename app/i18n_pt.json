@@ -1,6 +1,28 @@
 {
  "_note": "v3.40 machine translation (Hy-MT3-1.8B + glossary) with hand fixes; keys = Traditional Chinese UI text",
  "strings": {
+  "（翻譯失敗：沒有譯文）": "(Falha na tradução: nenhuma tradução recebida)",
+  "這台電腦上的翻譯翻不出這段，沒有送到網路": "Este PC não conseguiu traduzir esta parte, e ela não foi enviada para a internet",
+  "需要先下載語音模型": "É preciso baixar um modelo de voz primeiro",
+  "送到網路翻譯": "Enviar para a internet",
+  "這個語言方向沒有小型離線包；AI 高品質離線翻譯停用中，斷網時不能翻譯。": "Não há pacote offline pequeno para esta direção e a tradução offline por IA está desativada; sem internet não dá para traduzir.",
+  "需要的離線翻譯包已安裝，但有停用的；要用時到「📦 離線包」按「啟用」。": "Os pacotes offline necessários estão instalados, mas há pacotes desativados. Para usar, pressione Ativar em 📦 Pacotes offline.",
+  "AI 高品質離線翻譯已安裝，但停用中；要用時到「📦 離線包」按「啟用」。": "A tradução offline por IA está instalada, mas desativada. Para usar, pressione Ativar em 📦 Pacotes offline.",
+  "⏸ 暫停（需要的包停用中）": "⏸ Em pausa (pacote necessário desativado)",
+  "停用": "Desativar",
+  "啟用": "Ativar",
+  "停用 / 啟用": "Desativar / ativar",
+  "⏸ 停用中（檔案還在）": "⏸ Desativado (arquivos mantidos)",
+  "檔案留在電腦上，只是不使用；隨時可以再啟用，不必重新下載": "Os arquivos ficam neste PC, só não são usados. Dá para ativar de novo quando quiser, sem baixar outra vez",
+  "• 暫時不想用某一包：按「停用」，檔案會留著，要用時按「啟用」就好，不必重新下載。": "• Não quer usar um pacote por enquanto? Pressione Desativar: os arquivos ficam. Pressione Ativar para usar de novo, sem baixar outra vez.",
+  "離線包停用中": "pacote offline desativado",
+  "NVIDIA 顯示卡加速包停用中": "pacote de aceleração NVIDIA desativado",
+  "內顯加速包停用中": "pacote de aceleração de GPU integrada desativado",
+  "NVIDIA 顯示卡加速包停用中，用 CPU 辨識…": "Pacote de aceleração NVIDIA desativado, reconhecendo na CPU…",
+  "加速包有停用或啟用，重新載入語音模型…": "Um pacote de aceleração foi ativado ou desativado, recarregando o modelo de voz…",
+  "語音包：停用中": "Pacote de voz: desativado",
+  "語音包停用中，請先啟用": "O pacote de voz está desativado, ative-o primeiro",
+  "🔊 「念給對方聽（英文語音）」語音包停用中，請按「啟用」": "🔊 O pacote de voz para ler em voz alta (inglês) está desativado. Pressione Ativar",
   " 秒": " s",
   " 緒": " fios",
   "AI 離線翻譯這句沒有翻出來，下一句會繼續翻譯": "A Tradução offline por IA não conseguiu traduzir esta frase; a próxima será traduzida como de costume.",
@@ -1722,6 +1744,42 @@
   "設定檔壞掉了，已換成預設值。翻譯先只用這台電腦上的，文字不會送到網路上；要用線上翻譯，請到 ⚙ 設定改": "O arquivo de configurações estava danificado, então as configurações padrão estão em uso. Por enquanto, só a tradução deste computador é usada e nenhum texto é enviado pela internet; para usar a tradução online, altere em ⚙ Configurações"
  },
  "templates": [
+  [
+   "停用後語音辨識改用 CPU，要多下載語音模型 (.+)（約 (.+)），下次按「▶ 開始翻譯」時下載。要停用嗎？",
+   "Com ele desativado, o reconhecimento de voz usa a CPU e precisa de mais um modelo de voz, {0} (cerca de {1}). O download é feito na próxima vez que pressionar ▶ Iniciar. Desativar?"
+  ],
+  [
+   "「(.+)」已停用，檔案還在。智慧自動接下來改用本機 LLM 或線上翻譯（線上會把文字送到網路）",
+   "“{0}” desativado. Os arquivos são mantidos. O automático inteligente agora usa um LLM local ou a tradução online (online envia o texto para a internet)"
+  ],
+  [
+   "(⚠ |)AI 離線翻譯停用中，請點工具列「📦 離線包」按「啟用」",
+   "{0}A tradução offline por IA está desativada. Abra 📦 Pacotes offline na barra e pressione Ativar"
+  ],
+  [
+   "(⚠ |)「(.+)」停用中，請點工具列「📦 離線包」按「啟用」",
+   "{0}“{1}” está desativado. Abra 📦 Pacotes offline na barra e pressione Ativar"
+  ],
+  [
+   "要先啟用「(.+)」才能用這一包",
+   "Ative “{0}” primeiro para usar este pacote"
+  ],
+  [
+   "「(.+)」已停用，下次按「▶ 開始翻譯」時生效",
+   "“{0}” desativado. Vale a partir da próxima vez que pressionar ▶ Iniciar"
+  ],
+  [
+   "「(.+)」已啟用，下次按「▶ 開始翻譯」時生效",
+   "“{0}” ativado. Vale a partir da próxima vez que pressionar ▶ Iniciar"
+  ],
+  [
+   "「(.+)」已停用，檔案還在，隨時可以再啟用",
+   "“{0}” desativado. Os arquivos são mantidos, ative de novo quando quiser"
+  ],
+  [
+   "「(.+)」已啟用",
+   "“{0}” ativado"
+  ],
   [
    "「(.+)」下載失敗，可在 📦 離線包重試（照舊用 CPU）",
    "Falha ao baixar \"{0}\". Tente de novo em 📦 Pacotes offline (a CPU continua em uso)"

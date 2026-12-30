@@ -16,7 +16,7 @@ import httpx
 from .config import ONLINE_SERVICES, PROVIDER_PRESETS, TARGET_LANGUAGES, AppConfig
 from . import cloud_models, learning
 from .diagnostics import get_logger
-from .local_mt import HymtUnavailable, PreviewCancelled, cancellable, current_stream, partial_view, streaming
+from .local_mt import STATE_IDLE, STATE_STARTING, HymtUnavailable, PreviewCancelled, cancellable, current_stream, partial_view, streaming
 from .offline_nmt import HYMT_LABEL, OfflineNmtManager, OfflinePackMissingError
 from .zh_script import has_english_clause, to_simplified, to_traditional_tw
 
@@ -59,6 +59,10 @@ LLM_MAX_LEN_FLOOR = 40
 LLM_MAX_LEN_RATIO = 6
 
 
+class NetworkNotAllowed(RuntimeError):
+    """v4.0.10（U9）：`LiveTranslator.local_only()` 裡，這台電腦上的翻譯翻不出這句，而使用者沒有同意送到網路。"""
+
+
 class LlmHttpError(RuntimeError):
     """LLM 伺服器回 HTTP 4xx／5xx（訊息不含語句內容）。"""
 
@@ -94,6 +98,7 @@ ONLINE_SKIP_AFTER_FAIL_S = 60
 # v3.36.1 智慧自動：線上翻譯這一句失敗（而且離線翻得出來）→ 接下來直接用離線，不再每一句都先等線上逾時；
 # 每隔這麼多秒、有句子要翻的時候在背景試一次線上（不拿使用者的句子去等），通了才切回來
 ONLINE_DOWN_RETRY_S = 5.0
+LOCAL_ONLY_TRIES = 4  # 不准上網時：AI 離線翻譯啟動中或當掉重開，同一句最多試幾次
 LOCAL_LLM_NAMES = {"lm_studio": "LM Studio", "ollama": "Ollama"}
 # 本機／雲端 LLM：定稿與即時預覽的讀取逾時（原共用 45 秒，LM Studio 卡住時整條翻譯停擺）
 LLM_INTERIM_TIMEOUT_S = 6.0
@@ -738,6 +743,8 @@ def chinese_original_tw(text: str, target_language: str, source_language: str = 
 class LiveTranslator:
     """多引擎即時翻譯器：支援離線語言包 NMT、免費線上翻譯、LM Studio/Ollama 本機與雲端 API 無縫切換及即時中斷。"""
 
+    _closing = False  # 程式要關了（close()）；放在類別上：測試的假翻譯器不跑 __init__
+
     def __init__(self, cfg: AppConfig, offline_mgr: Optional[OfflineNmtManager] = None) -> None:
         self._cfg = cfg
         self._lock = threading.Lock()
@@ -791,7 +798,7 @@ class LiveTranslator:
             return hit[1]
 
     def _memo_put(self, key: tuple, zh: str, now: Optional[float] = None) -> None:
-        if not zh or self._abort_flag.is_set():
+        if not zh or self._aborted():
             return
         now = time.monotonic() if now is None else now
         with self._lock:
@@ -814,10 +821,10 @@ class LiveTranslator:
         if not owner:
             deadline = time.monotonic() + MEMO_WAIT_S
             while not ev.wait(0.05):
-                if self._abort_flag.is_set() or time.monotonic() >= deadline:
+                if self._aborted() or time.monotonic() >= deadline:
                     break
             zh = self._memo_get(key)
-            if zh or self._abort_flag.is_set():
+            if zh or self._aborted():
                 return zh, bool(zh)
             return fn(), False  # 那一次失敗了或太久：自己送（跟以前一樣）
         try:
@@ -906,10 +913,26 @@ class LiveTranslator:
             except Exception:
                 pass
 
+    def _aborted(self) -> bool:
+        """這條執行緒的翻譯是不是被「強制中斷」了（或程式要關了）。"""
+        return self._closing or (self._abort_flag.is_set() and not getattr(self._tls, "independent", False))
+
+    @contextlib.contextmanager
+    def independent(self):
+        """v4.0.10：這條執行緒翻的不是這場監聽的句子（簡報中英對照、影片字幕、框選翻譯、快速回話）→「強制中斷」不影響它。
+        中斷的旗標到下次按開始才清（還沒收完的即時句子要靠它丟掉），以前停止之後做的文件因此整份空白。"""
+        prev = getattr(self._tls, "independent", False)
+        self._tls.independent = True
+        try:
+            yield
+        finally:
+            self._tls.independent = prev
+
     def reset_abort(self) -> None:
         self._abort_flag.clear()
 
     def close(self) -> None:
+        self._closing = True
         self._abort_flag.set()
         for c in (self._client, self._online_client):
             try:
@@ -1148,7 +1171,41 @@ class LiveTranslator:
         self._last_online_label = "MyMemory"
         return str(out).strip()
 
+    def _local_only(self) -> bool:
+        return getattr(self._tls, "local_only", None) is not None
+
+    @contextlib.contextmanager
+    def local_only(self, stop):
+        """v4.0.10（U9）：這條執行緒在這段期間翻的文字不准送到網路（使用者還沒同意的整份文件）。別的執行緒的即時翻譯不受影響。
+        AI 離線翻譯還在啟動、或剛當掉正在重開 → 等它（stop() 為真就不等）；翻不合格、逾時、不能用 → 只試本機 LLM 和離線語言包；
+        都不行 → 丟 NetworkNotAllowed，由呼叫端決定要標失敗還是問使用者。"""
+        prev, detached = getattr(self._tls, "local_only", None), self._detached()
+        self._tls.local_only = stop
+        self._tls.detached = True  # 文件的文字也不放進即時翻譯的前後文：之後的句子可能連前後文一起送給雲端 LLM
+        try:
+            yield
+        finally:
+            self._tls.local_only, self._tls.detached = prev, detached
+
+    def _wait_hymt_local(self, why: str) -> bool:
+        """local_only 時 AI 離線翻譯沒翻成：伺服器還在啟動或剛當掉就等它好。回傳要不要再試一次同一句。
+        why＝HymtUnavailable 的原因；看原因、不看「現在好了沒」：伺服器可能剛好在丟例外之後啟動好。"""
+        stop = getattr(self._tls, "local_only", None)
+        hymt = self._offline_mgr.hymt
+        if stop is None or why.startswith(("output", "timeout", "http", "unsupported")):  # 伺服器好好的，是這一句翻不出來
+            return False
+        while not hymt.ready():
+            if stop() or self._aborted():
+                return False
+            # 剛當掉的：重開（次數用完就不會再開）；IDLE 卻開不起來＝上一次啟動被取消、還沒收完，等它收完再開
+            if not self._offline_mgr.hymt_prewarm() and not (hymt.state()[0] in (STATE_STARTING, STATE_IDLE) and hymt.usable()):
+                return hymt.ready()
+            hymt.wait_ready(0.2)
+        return True
+
     def _translate_online(self, text: str, src_lang: str, dst_lang: str, service: str) -> str:
+        if self._local_only():
+            raise NetworkNotAllowed("這台電腦上的翻譯翻不出這段，沒有送到網路")
         fns = {
             "google_gtx": self._call_google_gtx,
             "google_clients5": self._call_google_clients5,
@@ -1187,7 +1244,7 @@ class LiveTranslator:
         try:
             res = fn(text, src_lang, dst_lang)
         except Exception as exc:
-            if not self._abort_flag.is_set():
+            if not self._aborted():
                 self._online_skip_until[name] = time.monotonic() + ONLINE_SKIP_AFTER_FAIL_S
                 _log.warning("Online translator %s failed after %.1fs (skip %ds): %s", name, time.monotonic() - t0, ONLINE_SKIP_AFTER_FAIL_S, exc)
             raise
@@ -1245,7 +1302,7 @@ class LiveTranslator:
 
     def translate(self, text: str, detected_lang: str = "auto", is_interim: bool = False) -> str:
         """v3.15：先查使用者改過的翻譯記憶（同一句直接用），翻出來的譯文再套用使用者的用詞修正。"""
-        if self._abort_flag.is_set():
+        if self._aborted():
             return ""
         if not text.strip():
             return ""
@@ -1358,7 +1415,7 @@ class LiveTranslator:
             for line in resp.iter_lines():
                 if time.monotonic() - t0 > read_s:
                     raise httpx.ReadTimeout(f"LLM stream exceeded {read_s:g}s")
-                if self._abort_flag.is_set():
+                if self._aborted():
                     break
                 line = line.strip()
                 if not line.startswith("data:"):
@@ -1425,7 +1482,7 @@ class LiveTranslator:
         return bool(getattr(self._tls, "cancelled", False))
 
     def _translate_engine(self, text: str, detected_lang: str = "auto", is_interim: bool = False) -> str:
-        if self._abort_flag.is_set():
+        if self._aborted():
             return ""
         clean_src = text.strip()
         if not clean_src:
@@ -1460,7 +1517,9 @@ class LiveTranslator:
         # v3.10：智慧自動優先用內建 AI 離線翻譯（盲評勝過 Google）；未就緒或失敗才走原本的 LLM → 線上 → 離線包
         hymt_tried = False
         hymt_starting = False
-        if cfg.translator_provider == "auto_best" and self._offline_mgr.hymt_usable(dst_lang):
+        for _try in range(LOCAL_ONLY_TRIES if self._local_only() else 1):
+            if not (cfg.translator_provider == "auto_best" and self._offline_mgr.hymt_usable(dst_lang)):
+                break
             hymt_tried = True
             memo_key = self._memo_key(cfg, MEMO_HYMT, clean_src, llm_src, dst_lang)
             try:
@@ -1471,7 +1530,7 @@ class LiveTranslator:
                     ))
                 self._last_offline_label = HYMT_LABEL
                 self._hymt_active = True
-                if self._abort_flag.is_set():
+                if self._aborted():
                     return ""
                 if not is_interim and zh and not self._detached():
                     with self._lock:
@@ -1482,8 +1541,13 @@ class LiveTranslator:
                 hymt_starting = str(exc) == "starting"
                 if str(exc) not in ("starting", "idle"):
                     _log.info("Hy-MT3 unavailable for this sentence (%s); using fallback chain", exc)
+                if not self._wait_hymt_local(str(exc)):  # 平常：這句馬上換別的來源；只有不准上網時才等
+                    break
+                hymt_starting = False
 
         mode, base_url, api_key, model = self._resolve_endpoint(cfg)
+        if self._local_only() and (mode == "online" or (mode != "offline" and not _is_loopback_url(base_url))):
+            mode = "offline"  # 不准上網：線上和雲端 LLM 都跳過，只剩離線語言包
         # v3.74（#103）：智慧自動這句還有沒有離線的可以接。AI 離線翻譯剛剛試過的話只算離線語言包（以前把它也算進去，
         # 結果跳過線上、又沒有語言包 → 翻譯失敗）；它只是還在啟動，定稿就等它（最後手段）。
         can_off = wait_hymt = False
@@ -1525,7 +1589,7 @@ class LiveTranslator:
             except Exception:
                 # 智慧自動斷網時若已下載對應離線包則無縫備援
                 if can_off:
-                    if not self._online_down_until and not self._abort_flag.is_set():
+                    if not self._online_down_until and not self._aborted():
                         # v3.36.1：接下來直接走離線（以前每一句都先等線上逾時，一句最多卡 5 秒）
                         self._online_down_until = time.monotonic() + ONLINE_DOWN_RETRY_S
                         _log.warning("Online translation failed in smart auto; using offline translation for %.0fs", ONLINE_DOWN_RETRY_S)
@@ -1535,7 +1599,7 @@ class LiveTranslator:
                     except PreviewCancelled:
                         raise
                     except Exception:
-                        if not skipped or self._abort_flag.is_set():
+                        if not skipped or self._aborted():
                             raise
                         # v3.74（#103）：離線也翻不出來，而線上這句只是被略過、沒有真的試 → 試一次再說失敗
                         zh = self._online_with_terms(cfg, clean_src, online_src, dst_lang, model)
@@ -1601,7 +1665,7 @@ class LiveTranslator:
                 is_rejected = isinstance(exc, LlmOutputRejected)
                 if is_local and not is_rejected:
                     self._local_up.pop(base, None)  # 下一句重新確認本機服務（輸出被拒＝服務正常，不必重試連）
-                if self._abort_flag.is_set():
+                if self._aborted():
                     return ""
                 _log.warning("Translator primary (%s) failed, fallback=%s: %s", model, cfg.translator_provider == "auto_best", exc)
                 is_timeout = isinstance(exc, httpx.TimeoutException)
@@ -1655,7 +1719,7 @@ class LiveTranslator:
                 else:
                     raise
 
-        if self._abort_flag.is_set():
+        if self._aborted():
             return ""
         if not is_interim and zh and not self._detached():
             with self._lock:

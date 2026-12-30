@@ -1,6 +1,28 @@
 {
  "_note": "v3.40 machine translation (Hy-MT3-1.8B + glossary) with hand fixes; keys = Traditional Chinese UI text",
  "strings": {
+  "（翻譯失敗：沒有譯文）": "(Dịch thất bại: không có bản dịch)",
+  "這台電腦上的翻譯翻不出這段，沒有送到網路": "Máy này không dịch được phần này; nội dung không được gửi lên mạng",
+  "需要先下載語音模型": "Cần tải mô hình giọng nói trước",
+  "送到網路翻譯": "Gửi lên mạng để dịch",
+  "這個語言方向沒有小型離線包；AI 高品質離線翻譯停用中，斷網時不能翻譯。": "Không có gói ngoại tuyến nhỏ cho chiều dịch này và Dịch ngoại tuyến bằng AI đang tắt, nên không có mạng thì không dịch được.",
+  "需要的離線翻譯包已安裝，但有停用的；要用時到「📦 離線包」按「啟用」。": "Các gói ngoại tuyến cần thiết đã được cài đặt nhưng có gói đang tắt. Khi cần, mở 📦 Gói ngoại tuyến và nhấn Bật.",
+  "AI 高品質離線翻譯已安裝，但停用中；要用時到「📦 離線包」按「啟用」。": "Dịch ngoại tuyến bằng AI đã được cài đặt nhưng đang tắt. Khi cần, mở 📦 Gói ngoại tuyến và nhấn Bật.",
+  "⏸ 暫停（需要的包停用中）": "⏸ Tạm dừng (gói cần thiết đang tắt)",
+  "停用": "Tắt",
+  "啟用": "Bật",
+  "停用 / 啟用": "Tắt / bật",
+  "⏸ 停用中（檔案還在）": "⏸ Đang tắt (vẫn giữ tệp)",
+  "檔案留在電腦上，只是不使用；隨時可以再啟用，不必重新下載": "Tệp vẫn ở trên máy này, chỉ là không dùng. Có thể bật lại bất cứ lúc nào, không cần tải lại",
+  "• 暫時不想用某一包：按「停用」，檔案會留著，要用時按「啟用」就好，不必重新下載。": "• Tạm thời không dùng một gói: nhấn Tắt, tệp vẫn được giữ. Khi cần, nhấn Bật, không phải tải lại.",
+  "離線包停用中": "gói ngoại tuyến đang tắt",
+  "NVIDIA 顯示卡加速包停用中": "gói tăng tốc NVIDIA đang tắt",
+  "內顯加速包停用中": "gói tăng tốc GPU tích hợp đang tắt",
+  "NVIDIA 顯示卡加速包停用中，用 CPU 辨識…": "Gói tăng tốc NVIDIA đang tắt, nhận dạng bằng CPU…",
+  "加速包有停用或啟用，重新載入語音模型…": "Gói tăng tốc vừa được bật hoặc tắt, đang tải lại mô hình giọng nói…",
+  "語音包：停用中": "Gói giọng nói: đang tắt",
+  "語音包停用中，請先啟用": "Gói giọng nói đang tắt, hãy bật trước",
+  "🔊 「念給對方聽（英文語音）」語音包停用中，請按「啟用」": "🔊 Gói giọng đọc cho đối phương (tiếng Anh) đang tắt. Hãy nhấn Bật",
   " 秒": " s",
   " 緒": " chuỗi",
   "AI 離線翻譯這句沒有翻出來，下一句會繼續翻譯": "Dịch ngoại tuyến bằng AI không thể dịch câu này; câu tiếp theo sẽ được dịch như thường lệ",
@@ -1722,6 +1744,42 @@
   "設定檔壞掉了，已換成預設值。翻譯先只用這台電腦上的，文字不會送到網路上；要用線上翻譯，請到 ⚙ 設定改": "Tệp cài đặt bị hỏng nên đã dùng cài đặt mặc định. Hiện chỉ dùng bản dịch trên máy tính này và văn bản không được gửi lên mạng; muốn dùng dịch trực tuyến, hãy đổi trong ⚙ Cài đặt"
  },
  "templates": [
+  [
+   "停用後語音辨識改用 CPU，要多下載語音模型 (.+)（約 (.+)），下次按「▶ 開始翻譯」時下載。要停用嗎？",
+   "Khi tắt, nhận dạng giọng nói chạy bằng CPU và cần thêm mô hình giọng nói {0} (khoảng {1}). Mô hình sẽ được tải vào lần nhấn ▶ Bắt đầu dịch tiếp theo. Tắt chứ?"
+  ],
+  [
+   "「(.+)」已停用，檔案還在。智慧自動接下來改用本機 LLM 或線上翻譯（線上會把文字送到網路）",
+   "Đã tắt \"{0}\". Tệp vẫn được giữ. Tự động thông minh giờ sẽ dùng LLM trên máy hoặc dịch trực tuyến (trực tuyến sẽ gửi văn bản lên mạng)"
+  ],
+  [
+   "(⚠ |)AI 離線翻譯停用中，請點工具列「📦 離線包」按「啟用」",
+   "{0}Dịch ngoại tuyến bằng AI đang tắt. Mở 📦 Gói ngoại tuyến trên thanh công cụ và nhấn Bật"
+  ],
+  [
+   "(⚠ |)「(.+)」停用中，請點工具列「📦 離線包」按「啟用」",
+   "{0}\"{1}\" đang tắt. Mở 📦 Gói ngoại tuyến trên thanh công cụ và nhấn Bật"
+  ],
+  [
+   "要先啟用「(.+)」才能用這一包",
+   "Hãy bật \"{0}\" trước để dùng gói này"
+  ],
+  [
+   "「(.+)」已停用，下次按「▶ 開始翻譯」時生效",
+   "Đã tắt \"{0}\". Có hiệu lực vào lần nhấn ▶ Bắt đầu dịch tiếp theo"
+  ],
+  [
+   "「(.+)」已啟用，下次按「▶ 開始翻譯」時生效",
+   "Đã bật \"{0}\". Có hiệu lực vào lần nhấn ▶ Bắt đầu dịch tiếp theo"
+  ],
+  [
+   "「(.+)」已停用，檔案還在，隨時可以再啟用",
+   "Đã tắt \"{0}\". Tệp vẫn được giữ, có thể bật lại bất cứ lúc nào"
+  ],
+  [
+   "「(.+)」已啟用",
+   "Đã bật \"{0}\""
+  ],
   [
    "「(.+)」下載失敗，可在 📦 離線包重試（照舊用 CPU）",
    "Tải \"{0}\" thất bại. Thử lại ở 📦 Gói ngoại tuyến (vẫn dùng CPU)"

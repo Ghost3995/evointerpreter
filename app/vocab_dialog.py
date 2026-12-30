@@ -49,6 +49,16 @@ def _dict_installed() -> bool:
     try:
         from . import term_dicts
 
+        return bool(term_dicts.usable())
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _dict_on_disk() -> bool:
+    """v4.0.10：辭典下載過（停用中也算）→ 不要再叫人下載。"""
+    try:
+        from . import term_dicts
+
         return bool(term_dicts.installed())
     except Exception:  # noqa: BLE001
         return False
@@ -248,7 +258,7 @@ class VocabDialog(QDialog):
         self.chk_collect.setChecked(bool(self._collect_on()))
         self.chk_collect.blockSignals(False)
         have_dict = self._dict_installed()
-        show_hint = self._zh_target() and not have_dict
+        show_hint = self._zh_target() and not have_dict and not _dict_on_disk()
         self.lbl_dict.setVisible(show_hint)
         self.btn_dict.setVisible(show_hint)
         self.table.setHorizontalHeaderLabels([i18n.t(h) for h in HEADERS])  # 表頭不會被自動翻

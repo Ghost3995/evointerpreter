@@ -16,7 +16,7 @@ from . import cloud_models, safe_file
 
 _log = logging.getLogger("tlt.config")
 
-APP_VERSION = "4.0.9"
+APP_VERSION = "4.0.10"
 # 4.0：中文「譯活」、英文 EvoInterpreter、簡稱 EI；取代含 Microsoft 商標的舊名 Teams Live Translator
 WINDOW_TITLE = "譯活 EvoInterpreter"  # 字幕視窗標題（QML 寫同一個字，刻意不翻譯：靠它認出自己的視窗）
 OWN_TITLES = (WINDOW_TITLE, "Teams 即時翻譯字幕")  # 舊名留著：還沒移除的 3.x 開著時也要認得
