@@ -422,10 +422,10 @@ def section_window():
     check("G7 LICENSE 是完整的 GPL-3.0", "GNU GENERAL PUBLIC LICENSE" in lic[:200] and "Version 3, 29 June 2007" in lic[:300] and len(lic) > 34000)
     check("G8 關於頁寫明官方下載處與授權", "lbl_official" in src and "GPL-3.0" in src)
     line = cfg_mod.COPYRIGHT
-    places = ["README.md", "README.zh-TW.md", "LICENSE-EXCEPTION.md", "installer/common.iss"]
+    places = ["README.md", "README.zh-TW.md", "README.th.md", "README.ar.md", "LICENSE-EXCEPTION.md", "installer/common.iss"]
     missing = [p for p in places if line not in (ROOT / p).read_text(encoding="utf-8-sig")]
     missing += [p for p in ("installer/setup.iss", "installer/setup_patch.iss") if "AppCopyright={#MyAppCopyright}" not in (ROOT / p).read_text(encoding="utf-8-sig")]
-    check("G11 著作權人在兩份 README、附加條款、安裝檔和關於頁都一樣", not missing and line == "Copyright (C) 2026 Ghost3995" and "QLabel(COPYRIGHT)" in src, missing)
+    check("G11 著作權人在四份 README、附加條款、安裝檔和關於頁都一樣", not missing and line == "Copyright (C) 2026 Ghost3995" and "QLabel(COPYRIGHT)" in src, missing)
 
 
 # ---------------------------------------------------------------- E

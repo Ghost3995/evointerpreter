@@ -155,9 +155,14 @@
   "例如：EVT、PCB、人名、產品代號": "ví dụ: EVT, PCB, một tên, mã sản phẩm",
   "依電腦等級一次套用建議設定（辨識模型、GPU/CPU、原文更新週期、停頓、聲紋與 OCR、字體自適應模式），": "Áp dụng các thiết lập được khuyến nghị cho cấp độ PC của bạn trong một bước (mô hình giọng nói, GPU/CPU, làm mới văn bản gốc, dừng, dấu vân giọng và OCR, chế độ tự động vừa khít phông chữ),",
   "俄文": "Nga",
+  "阿拉伯文": "Tiếng Ả Rập",
+  "阿文": "Tiếng Ả Rập",
   "俄文 (Русский)": "Nga (Русский)",
+  "阿拉伯文 (العربية)": "Tiếng Ả Rập (العربية)",
   "俄文 RU": "Tiếng Nga RU",
+  "阿文 AR": "Tiếng Ả Rập AR",
   "俄文 → 英文": "Nga → Tiếng Anh",
+  "阿拉伯文 → 英文": "Tiếng Ả Rập → Tiếng Anh",
   "保守（低：單人說長句不易誤切）": "Kiểu bảo thủ (thấp: câu đơn người nói dài hiếm khi bị chia)",
   "保留原文": "Giữ văn bản gốc",
   "個別微調（獨立設定工具列、原文、譯文、狀態列與選單字體）": "Cá nhân (đặt thanh công cụ, văn bản gốc, dịch vụ, thanh trạng thái và phông chữ menu riêng biệt)",
@@ -515,6 +520,7 @@
   "英文 (English)": "Tiếng Anh (Tiếng Anh)",
   "英文 EN": "Tiếng Anh EN",
   "英文 → 俄文": "Tiếng Anh → Tiếng Nga",
+  "英文 → 阿拉伯文": "Tiếng Anh → Tiếng Ả Rập",
   "英文 → 印尼文": "Tiếng Anh → Tiếng Indonesia",
   "英文 → 德文": "Tiếng Anh → Tiếng Đức",
   "英文 → 日文": "Tiếng Anh → Tiếng Nhật",
@@ -1741,7 +1747,11 @@
   "義文": "Tiếng Ý",
   "這個語言方向沒有小型離線包。要在斷網時翻譯，請勾選下面的 AI 高品質離線翻譯。": "Không có gói ngoại tuyến nhỏ cho chiều dịch này. Để dịch khi không có mạng, hãy chọn dịch ngoại tuyến AI chất lượng cao bên dưới.",
   "這個語言方向沒有小型離線包；斷網時會用已安裝的 AI 高品質離線翻譯。": "Không có gói ngoại tuyến nhỏ cho chiều dịch này; khi không có mạng sẽ dùng bản dịch ngoại tuyến AI đã cài.",
-  "設定檔壞掉了，已換成預設值。翻譯先只用這台電腦上的，文字不會送到網路上；要用線上翻譯，請到 ⚙ 設定改": "Tệp cài đặt bị hỏng nên đã dùng cài đặt mặc định. Hiện chỉ dùng bản dịch trên máy tính này và văn bản không được gửi lên mạng; muốn dùng dịch trực tuyến, hãy đổi trong ⚙ Cài đặt"
+  "設定檔壞掉了，已換成預設值。翻譯先只用這台電腦上的，文字不會送到網路上；要用線上翻譯，請到 ⚙ 設定改": "Tệp cài đặt bị hỏng nên đã dùng cài đặt mặc định. Hiện chỉ dùng bản dịch trên máy tính này và văn bản không được gửi lên mạng; muốn dùng dịch trực tuyến, hãy đổi trong ⚙ Cài đặt",
+  "搭配「英→繁中」即阿翻繁中": "Kết hợp với \"EN→ tiếng Trung phồn thể\" cho Ả Rập → tiếng Trung phồn thể",
+  "LLM 輸出夾帶阿拉伯文（目標不是阿拉伯文）": "Đầu ra LLM lẫn tiếng Ả Rập (ngôn ngữ đích không phải tiếng Ả Rập)",
+  "目前的語音模型聽阿拉伯文常常聽錯，譯文也會跟著錯。要聽得準，請在有 NVIDIA 顯示卡的電腦上用 large-v3-turbo，或到設定改用雲端辨識": "Mô hình giọng nói hiện tại thường nghe sai tiếng Ả Rập nên bản dịch cũng sai theo. Để nghe chính xác, hãy dùng large-v3-turbo trên máy có card đồ họa NVIDIA, hoặc chuyển sang nhận diện đám mây trong phần Cài đặt",
+  "目前的語音模型聽泰文常常聽錯，譯文也會跟著錯。要聽得準，請在有 NVIDIA 顯示卡的電腦上用 large-v3-turbo，或到設定改用雲端辨識": "Mô hình giọng nói hiện tại thường nghe sai tiếng Thái nên bản dịch cũng sai theo. Để nghe chính xác, hãy dùng large-v3-turbo trên máy có card đồ họa NVIDIA, hoặc chuyển sang nhận diện đám mây trong phần Cài đặt"
  },
  "templates": [
   [
@@ -3122,6 +3132,7 @@
   "印尼文": "ID",
   "葡文": "PT",
   "義文": "IT",
-  "俄文": "RU"
+  "俄文": "RU",
+  "阿文": "AR"
  }
 }

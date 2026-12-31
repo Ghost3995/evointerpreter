@@ -1,11 +1,15 @@
-English | [繁體中文](README.zh-TW.md)
+English | [繁體中文](README.zh-TW.md) | [ไทย](README.th.md) | [العربية](README.ar.md)
 
 # EvoInterpreter (EI)
 
 **Real-time translated subtitles for Windows: meetings, videos and live streams, translated while people are still talking.**
-English ⇄ Chinese plus Japanese, Korean, German, French, Spanish, Vietnamese, Thai and more. Speech is recognized on your own PC; translation can run fully offline, through free online services, or through a local LLM (LM Studio / Ollama).
+English ⇄ Chinese plus Japanese, Korean, German, French, Spanish, Vietnamese, Thai, Arabic and more. Speech is recognized on your own PC; translation can run fully offline, through free online services, or through a local LLM (LM Studio / Ollama).
 
 **譯活**：Windows 上的即時翻譯字幕。開會、看影片、聽直播，對方還在講就看到翻譯。[繁體中文說明在這裡](README.zh-TW.md)。
+
+**ภาษาไทย**: คำบรรยายแปลสดสำหรับ Windows ใช้ได้ทั้งการประชุม วิดีโอ และไลฟ์ [อ่านคำอธิบายภาษาไทย](README.th.md)
+
+<p dir="rtl"><strong>العربية</strong>: ترجمة فورية على الشاشة لنظام Windows في الاجتماعات ومقاطع الفيديو والبث المباشر. <a href="README.ar.md">اقرأ الشرح بالعربية</a></p>
 
 ## Demo video
 

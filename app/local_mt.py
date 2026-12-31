@@ -37,7 +37,7 @@ from typing import Callable, Dict, List, Optional
 
 import httpx
 
-from . import cuda_pack, pack_switch
+from . import bidi, cuda_pack, pack_switch
 from .config import APP_DIR, IS_FROZEN
 from .diagnostics import get_logger
 
@@ -108,12 +108,12 @@ SAMPLING = {"temperature": 0.7, "top_p": 0.6, "top_k": 20, "repeat_penalty": 1.0
 _ZH_NAMES = {
     "zh-TW": "繁体中文", "zh-CN": "简体中文", "zh": "中文", "en": "英语", "ja": "日语", "ko": "韩语", "de": "德语",
     "fr": "法语", "es": "西班牙语", "vi": "越南语", "th": "泰语", "id": "印尼语", "pt": "葡萄牙语", "it": "意大利语",
-    "ru": "俄语",
+    "ru": "俄语", "ar": "阿拉伯语",
 }
 _EN_NAMES = {
     "zh-TW": "Traditional Chinese", "zh-CN": "Simplified Chinese", "zh": "Chinese", "en": "English", "ja": "Japanese",
     "ko": "Korean", "de": "German", "fr": "French", "es": "Spanish", "vi": "Vietnamese", "th": "Thai",
-    "id": "Indonesian", "pt": "Portuguese", "it": "Italian", "ru": "Russian",
+    "id": "Indonesian", "pt": "Portuguese", "it": "Italian", "ru": "Russian", "ar": "Arabic",
 }
 SUPPORTED_TARGETS = frozenset(_EN_NAMES)
 
@@ -208,6 +208,12 @@ _HAN = re.compile(r"[一-鿿]")
 _TERM_CODE_RE = re.compile(r"\bZx[a-z]{1,2}\b")
 
 
+def arabic_left(out: str) -> bool:
+    """目標不是阿拉伯文，譯文卻還是一大段阿拉伯文（照抄原文）。夾一兩個照抄的人名不算。"""
+    n = bidi.arabic_letters(out)
+    return n >= 6 and n > 0.3 * len(re.sub(r"\s+", "", out))
+
+
 def output_problem(out: str, src_text: str, dst: str = "", detail: Optional[list] = None) -> str:
     """回傳非空字串表示這句輸出不可用（改用其他引擎），內容只描述原因、不含語句。
     v3.11：dst 給定時也檢查語言對不對（翻成英文卻留一大段中文、翻成中文卻原封不動回英文）。
@@ -230,6 +236,10 @@ def output_problem(out: str, src_text: str, dst: str = "", detail: Optional[list
         return why("untranslated", "cjk_left")
     if dst.startswith("zh") and han == 0 and not _HAN.search(src_text) and len(re.findall(r"[A-Za-z]{2,}", out)) >= 3:
         return why("untranslated", "latin_for_zh")
+    if dst == "ar" and not bidi.arabic_letters(out) and len(re.findall(r"[A-Za-z]{2,}", out)) >= 3:
+        return why("untranslated", "latin_for_ar")
+    if dst and dst != "ar" and arabic_left(out):
+        return why("untranslated", "arabic_left")
     src_units = max(1, len(re.findall(r"[一-鿿]", src_text)) or len(src_text.split()))
     out_units = len(re.findall(r"[一-鿿]", out)) or len(out.split())
     if out_units > 6 * src_units + 20:

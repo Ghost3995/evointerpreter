@@ -495,7 +495,7 @@ def section_f():
     print("[F] 沒有試用期的字眼")
     pat = re.compile(r"試用回饋|用 LINE 傳|傳給開發者。|向開發者索取|trial feedback", re.I)
     bad = []
-    for p in [*(ROOT / "app").glob("*.py"), *(ROOT / "app" / "qml").glob("*.qml"), *(ROOT / "app").glob("i18n_*.json"), ROOT / "README.md", ROOT / "README.zh-TW.md"]:
+    for p in [*(ROOT / "app").glob("*.py"), *(ROOT / "app" / "qml").glob("*.qml"), *(ROOT / "app").glob("i18n_*.json"), *ROOT.glob("README*.md")]:
         for i, ln in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
             if pat.search(ln) and not ln.lstrip().startswith("#"):
                 bad.append(f"{p.name}:{i}")
@@ -532,10 +532,12 @@ def section_g():
 def section_h():
     print("[H] README")
     zh, en = ((ROOT / n).read_text(encoding="utf-8") for n in ("README.zh-TW.md", "README.md"))
-    check("講清楚安裝檔沒有數位簽章、怎麼核對", all("SHA-256" in t and "Get-FileHash" in t and w in t for t, w in ((zh, "不明的發行者"), (en, "Unknown publisher"))))
-    check("講清楚舊的 Windows 10 的限制", all("20348" in t for t in (zh, en)))
+    th, ar = ((ROOT / n).read_text(encoding="utf-8") for n in ("README.th.md", "README.ar.md"))
+    check("講清楚安裝檔沒有數位簽章、怎麼核對", all("SHA-256" in t and "Get-FileHash" in t and w in t for t, w in (
+        (zh, "不明的發行者"), (en, "Unknown publisher"), (th, "Unknown publisher"), (ar, "Unknown publisher"))))
+    check("講清楚舊的 Windows 10 的限制", all("20348" in t for t in (zh, en, th, ar)))
     bad = []
-    for name, t in (("zh", zh), ("en", en)):
+    for name, t in (("zh", zh), ("en", en), ("th", th), ("ar", ar)):
         for link in re.findall(r"\]\((?!https?:|#|mailto:)([^)\s]+)\)|src=\"(?!https?:)([^\"]+)\"", t):
             rel = (link[0] or link[1]).split("#")[0]
             if rel and not (ROOT / rel).exists():

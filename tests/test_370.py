@@ -285,6 +285,10 @@ def section_tray():
         app.processEvents()
 
 
+# 在 Windows 是另外一個 .pyd 檔、在 Linux 卻內建的模組：不寫死的話，在 Linux 跑這一項會漏看（阿拉伯文那次就漏了 unicodedata）
+WINDOWS_PYD = frozenset({"pyexpat", "select", "unicodedata", "winsound"})
+
+
 def app_imports() -> set:
     import ast
 
@@ -299,7 +303,7 @@ def app_imports() -> set:
     keep = set()
     for m in mods:
         top = m.split(".")[0]
-        if top == "app" or m in sys.builtin_module_names or top in sys.builtin_module_names:
+        if top == "app" or (top not in WINDOWS_PYD and (m in sys.builtin_module_names or top in sys.builtin_module_names)):
             continue
         if top in std and top.startswith("_"):
             continue

@@ -81,6 +81,10 @@ HALLUCINATION_POLITE = {
     "ありがとうございます",
     "감사합니다",
     "고맙습니다",
+    "شكرا",
+    "شكرًا",
+    "شكراً",
+    "موسيقى",  # 「音樂」：聽到音樂時寫的標記
 }
 HALLUCINATION_EXACT = HALLUCINATION_SIGNATURES | HALLUCINATION_POLITE  # 舊名稱保留
 # v3.13：歌曲／影片片尾工作人員名單（v3.12 錄影時雙向對話出現「詞、作曲、編曲 初音ミク」）：
@@ -99,6 +103,11 @@ CREDIT_ROLE_NAME_RE = re.compile(
     r"^(?:" + _CREDIT_ROLE + r"|(?:" + _CREDIT_ROLE + r"|[詞词曲])(?:\s*[・·、/&]\s*(?:" + _CREDIT_ROLE + r"|[詞词曲]))+)"
     # 後面要是人名：2～5 個字，而且不含常用虛詞（「演唱 很好聽」「作曲 不容易」是真的在講話）
     r"[\s:：]+(?![\u4e00-\u9fff·]*[很的了是不要好太也都就嗎吗吧呢啊有在會会能可沒没])[\u4e00-\u9fff·]{2,5}[\s。.]*$")
+# v4.0.11 阿拉伯文：沒有人講話的聲音（ESC-50 風聲、雨聲、機器聲…）上，large-v3-turbo 幾乎每次都寫「請訂閱頻道」或「翻譯：某某」
+# （影片片尾）。訂閱那句整句相符就丟；「翻譯＋兩個不帶冠詞的詞」也可能是真的在講話，只在沒聽到多少人聲時丟。
+AR_SUBSCRIBE_RE = re.compile(r"^(?:اشتركوا في القناة[\s.!،]*)+$")
+AR_CREDIT_RE = re.compile(r"^ترجمة(?:\s+(?!ال)[\u0621-\u064A]+){2}[\s.]*$")
+AR_CREDIT_MIN_VOICED_S = 1.0
 # 客套句要有多少「串流 VAD 判為語音」的秒數才算真的有人說（tools/asr_halluc_bench.py 調出來的）
 POLITE_MIN_VOICED_S = 0.20  # AMI 幻覺謝謝 0～0.19 秒；TTS 快速「Bye.」0.22 秒要留著
 POLITE_MIN_VOICED_PER_WORD_S = 0.10
@@ -388,10 +397,66 @@ def counting_hallucination(text: str, duration_s: float, voiced_s: float = -1.0)
     return len(nums) > COUNTING_MAX_PER_S * max(seconds, 0.1)
 
 
+# 防重複的「連續 3 個符號不能再出現一次」（no_repeat_ngram_size）：Whisper 的詞表裡，泰文一個字常拆成好幾個符號，
+# 同一個詞第二次出現就被逼著寫成別的字（ยอดเยี่ยม 第二次變 ยอจเยี้ยม）。這些語言只留 repetition_penalty，不用這一條。
+# 只列實測有變好的語言；repetition_penalty 不能一起拿掉：拿掉後會卡在同一段一直寫（數字見 CLAUDE.md）。
+NO_REPEAT_NGRAM = 3
+LOOSE_NGRAM_LANGS = frozenset({"th", "ar"})
+STRICT_NGRAM_MODELS = frozenset({"tiny", "tiny.en", "base", "base.en"})
+LOOP_RATIO = 2.0  # 放寬後的結果，文字壓縮比超過這個數字＝卡在重複（泰文正常句最高 1.73，人工做的重複句最低 2.09）
+
+
+# v4.0.11：這些語言用小模型聽不準（數字見 CLAUDE.md），開始監聽時提醒一次
+_SMALL_MODELS = frozenset({"tiny", "base", "small"})
+WEAK_ASR = {"ar": _SMALL_MODELS, "th": _SMALL_MODELS}
+
+
+def running_model(label: str, cfg: AppConfig) -> str:
+    """現在真的在跑哪一個語音模型：沒有顯示卡時可能暫用 base，跟設定的不一樣。label＝WhisperASR.backend_label。"""
+    m = re.search(r"暫用 ([\w.-]+)|極省記憶體 CPU INT8 \(([\w.-]+)\)|內顯 Vulkan（.*，(base|small)）", label or "")
+    return next((g for g in m.groups() if g), "") if m else str(cfg.whisper_model or "")
+
+
+def weak_asr_language(lang: str, label: str, cfg: AppConfig) -> bool:
+    """這種語言用現在的語音模型常常聽錯嗎？雲端辨識不算（用的是大模型）。"""
+    if cfg.asr_provider != "local_whisper":
+        return False
+    return running_model(label, cfg).lower() in WEAK_ASR.get((lang or "").lower(), ())
+
+
+def needs_loose_ngram(lang: Optional[str], model: str) -> bool:
+    """model＝真的在跑的語音模型（running_model）。tiny／base 不放寬：量過沒有比較準，沒有人講話時卻常卡在重複。"""
+    return (lang or "").lower() in LOOSE_NGRAM_LANGS and (model or "").lower() not in STRICT_NGRAM_MODELS
+
+
+# 太短、壓縮比看不出來的：同一個字母連寫 6 次以上（牛叫聲寫成一長串 ว），或同一個詞連續 4 次以上（警笛聲寫成「喔 喔 喔 喔」）
+_SHORT_LOOP_RE = re.compile(r"(\w)\1{5,}|(?<!\S)(\S+)(?:\s+\2){3,}(?!\S)")
+
+
+def looks_looped(text: str) -> bool:
+    from .whisper_cpp import compression_ratio, stuck_repeat
+
+    return compression_ratio(text) > LOOP_RATIO or stuck_repeat(text) or _SHORT_LOOP_RE.search(text) is not None
+
+
+def _loosen_before_decode(info) -> bool:
+    """faster-whisper 的 transcribe() 先回傳偵測到的語言，拿第一段時才開始寫字，而且讀的就是 info.transcription_options 這一份。
+    回傳有沒有真的放寬（引擎沒有這一份設定就照原本的限制）。"""
+    opts = getattr(info, "transcription_options", None)
+    if opts is None or not hasattr(opts, "no_repeat_ngram_size"):
+        return False
+    opts.no_repeat_ngram_size = 0
+    return True
+
+
 def _is_hallucination(text: str, duration_s: float, avg_logprob: float, voiced_s: float = -1.0) -> bool:
     """voiced_s：這段音訊裡串流 VAD 判為語音的秒數（SegmentedEvent.voiced_s）；< 0 = 不知道（interim、舊呼叫端）。"""
     clean = re.sub(r"\s+", " ", text).strip()
     if not clean:
+        return True
+    if AR_SUBSCRIBE_RE.match(clean):
+        return True
+    if AR_CREDIT_RE.match(clean) and (duration_s < 2.2 if voiced_s < 0 else voiced_s < AR_CREDIT_MIN_VOICED_S):
         return True
     key = _phrase_key(clean)
     if key in HALLUCINATION_SIGNATURES and duration_s < 2.2:
@@ -499,13 +564,14 @@ def cloud_segments_filter(text: str, segments) -> tuple[str, float]:
 
 def cloud_prompt_trouble(text: str, segments, glossary_keys, tail: Optional[str]) -> str:
     """v3.38：帶 prompt 的雲端結果是不是被 prompt 帶壞了。回原因（loop／echo／thanks／credit），沒問題回空字串。"""
-    from .whisper_cpp import compression_ratio, prompt_echo, stuck_repeat
+    from .whisper_cpp import compression_ratio, multi_byte_script, prompt_echo, stuck_repeat
 
     clean = re.sub(r"\s+", " ", text or "").strip()
     if not clean:
         return ""
     ratios = [compression_ratio(clean)]
-    for seg in segments if isinstance(segments, list) else []:
+    # v4.0.11：服務端用 UTF-8 位元組算，泰文等正常的長句也會超過門檻 → 這些文字只看上面自己算的
+    for seg in segments if isinstance(segments, list) and not multi_byte_script(clean) else []:
         try:
             ratios.append(float(seg.get("compression_ratio") or 0.0))
         except (AttributeError, TypeError, ValueError):
@@ -1151,34 +1217,52 @@ class WhisperASR:
                      words: bool = False):
         lang_arg = None if cfg.source_language == "auto" else cfg.source_language
         self._run_words = [] if words else None
-        segments, info = model.transcribe(
-            audio_16k,
-            language=lang_arg,
-            beam_size=(2 if cfg.whisper_compute_type == "ultra_low_mem" else 3) if is_final else 1,
-            best_of=1,
-            temperature=0.0,
-            repetition_penalty=1.15,
-            no_repeat_ngram_size=3,
-            compression_ratio_threshold=2.2,
-            initial_prompt=self._build_initial_prompt(cfg),
-            hotwords=hotwords,
-            condition_on_previous_text=False,
-            vad_filter=False,
-            no_speech_threshold=0.65,
-            word_timestamps=bool(words),
-        )
-        texts: List[str] = []
-        logprobs: List[float] = []
-        for seg in segments:
-            if getattr(seg, "no_speech_prob", 0.0) > 0.85:
-                continue
-            t = seg.text.strip()
-            if t:
-                texts.append(t)
-                logprobs.append(float(getattr(seg, "avg_logprob", -0.3)))
-                if self._run_words is not None:
-                    for w in getattr(seg, "words", None) or []:
-                        self._run_words.append((str(w.word), float(w.start), float(w.end)))
+        name = running_model(getattr(self, "_backend_label", ""), cfg)
+        loose = needs_loose_ngram(lang_arg, name)
+
+        def decode(ngram: int):
+            segments, info = model.transcribe(
+                audio_16k,
+                language=lang_arg,
+                beam_size=(2 if cfg.whisper_compute_type == "ultra_low_mem" else 3) if is_final else 1,
+                best_of=1,
+                temperature=0.0,
+                repetition_penalty=1.15,
+                no_repeat_ngram_size=ngram,
+                compression_ratio_threshold=2.2,
+                initial_prompt=self._build_initial_prompt(cfg),
+                hotwords=hotwords,
+                condition_on_previous_text=False,
+                vad_filter=False,
+                no_speech_threshold=0.65,
+                word_timestamps=bool(words),
+            )
+            return segments, info
+
+        def collect(segments):
+            texts: List[str] = []
+            logprobs: List[float] = []
+            timed: List[tuple] = []
+            for seg in segments:
+                if getattr(seg, "no_speech_prob", 0.0) > 0.85:
+                    continue
+                t = seg.text.strip()
+                if t:
+                    texts.append(t)
+                    logprobs.append(float(getattr(seg, "avg_logprob", -0.3)))
+                    for w in (getattr(seg, "words", None) or []) if words else []:
+                        timed.append((str(w.word), float(w.start), float(w.end)))
+            return texts, logprobs, timed
+
+        segments, info = decode(0 if loose else NO_REPEAT_NGRAM)
+        if lang_arg is None and needs_loose_ngram(getattr(info, "language", None), name):
+            loose = _loosen_before_decode(info)  # 自動偵測：聽出是泰文才放寬（還沒開始寫字，不用重算一次）
+        texts, logprobs, timed = collect(segments)
+        if loose and looks_looped(" ".join(texts)):
+            # 放寬後卡在同一段一直寫 → 這一句照原本的限制再寫一次（U34：不能因為放寬多出亂出字）
+            texts, logprobs, timed = collect(decode(NO_REPEAT_NGRAM)[0])
+        if self._run_words is not None:
+            self._run_words.extend(timed)
         merged = " ".join(texts).strip()
         # 過濾 Whisper 偶發口吃重複詞（如 "the, the, the, the..."、"Okay. Okay. Okay. Okay."）
         merged = re.sub(r"\b([A-Za-z0-9']+)(?:[\s,.!?;]+\1){3,}\b", r"\1", merged, flags=re.IGNORECASE).strip()

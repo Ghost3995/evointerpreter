@@ -1,7 +1,7 @@
 """v3.49 公開前健檢（藍圖：「5 個公開門檻逐項附證據、整個 git 歷史掃金鑰與個資、README 中英＋第三方授權表、新名稱商標檢查」）。
 全部鎖螢幕可跑；3.48 跑會失敗。
 
-A README：英文為主、最上面一行「English | 繁體中文」互連；固定的「元件｜用途｜授權」表，
+A README：英文為主、最上面一行「English | 繁體中文 | ไทย | العربية」互連（v4.0.11 起四種語言）；固定的「元件｜用途｜授權」表，
   授權寫死、和 THIRD_PARTY_NOTICES 一致，不用 shields.io 徽章，連到完整授權檔；不寫已經拿掉的功能
 B 整個 git 歷史掃描（tools/secret_scan.py --history）：輸出不含找到的東西；不該 commit 的檔名
 C 5 個公開門檻的證據（tools/public_readiness.py）：只數數字、不讀會議內容；4 週、閃退一場算一次、內部例外不算
@@ -58,8 +58,13 @@ def section_readme():
         check("有 README.zh-TW.md", False)
         return
     en, zh = en_p.read_text(encoding="utf-8"), zh_p.read_text(encoding="utf-8")
-    check("英文 README 第一行「English | 繁體中文」連到中文", en.splitlines()[0].strip() == "English | [繁體中文](README.zh-TW.md)", en.splitlines()[0])
-    check("中文 README 第一行連回英文", zh.splitlines()[0].strip() == "[English](README.md) | 繁體中文", zh.splitlines()[0])
+    langs = (("English", "README.md"), ("繁體中文", "README.zh-TW.md"), ("ไทย", "README.th.md"), ("العربية", "README.ar.md"))
+    texts = {f: (ROOT / f).read_text(encoding="utf-8") if (ROOT / f).exists() else "" for _n, f in langs}
+    th, ar = texts["README.th.md"], texts["README.ar.md"]
+    for name, f in langs:
+        want = " | ".join(n if g == f else f"[{n}]({g})" for n, g in langs)
+        got = (texts[f].splitlines() or [""])[0].strip()
+        check(f"{f} 第一行可以切換到另外三種語言", got == want, got)
     check("英文 README 的中文只有第一行和連到中文版的那一行簡介", not any(CJK.search(ln) and "(README.zh-TW.md)" not in ln for ln in en.splitlines()[1:]),
           [ln for ln in en.splitlines()[1:] if CJK.search(ln)][:3])
     en_rows = table_rows(en, ("Component", "Purpose", "License"))
@@ -68,6 +73,14 @@ def section_readme():
     check("中文有「元件｜用途｜授權」表", len(zh_rows) >= 15, len(zh_rows))
     check("兩份的元件和授權一樣", [(r[0], r[2]) for r in en_rows] == [(r[0], r[2]) for r in zh_rows],
           set(map(tuple, en_rows)) ^ set(map(tuple, zh_rows)))
+    for label, t, head in (("泰文", th, ("ส่วนประกอบ", "ใช้ทำอะไร", "สัญญาอนุญาต")), ("阿拉伯文", ar, ("المكوّن", "الغرض", "الترخيص"))):
+        rows = table_rows(t, head)
+        check(f"{label}：元件和授權跟英文一樣", [(r[0], r[2]) for r in en_rows] == [(re.sub(r"<[^>]+>", "", r[0]), r[2]) for r in rows], len(rows))
+    check("阿拉伯文：整份由右到左，而且照實說介面還沒有阿拉伯文", ar.count('<div dir="rtl">') == 2 and ar.count("<div") == ar.count("</div>")
+          and "واجهة البرنامج ليست بالعربية بعد" in ar)
+    from app import i18n
+
+    check("泰文 README 說介面有泰文、阿拉伯文說沒有：跟程式一樣", "th" in i18n.LANGS and "ar" not in i18n.LANGS and "หน้าจอโปรแกรมมีภาษาไทย" in th)
     notices = notices_rows()
     bad = []
     # 授權檔是中文寫的：README 的英文寫法 → 授權檔裡的寫法
@@ -81,7 +94,7 @@ def section_readme():
     check("每個元件都在 THIRD_PARTY_NOTICES，授權和那裡寫的一樣", not bad, bad)
     for name in ("faster-whisper", "PySide6", "espeak-ng", "Hy-MT3-1.8B", "CC-CEDICT"):
         check(f"表裡有 {name}", any(r[0].startswith(name) for r in en_rows))
-    for t, label in ((en, "英文"), (zh, "中文")):
+    for t, label in ((en, "英文"), (zh, "中文"), (th, "泰文"), (ar, "阿拉伯文")):
         check(f"{label}：不用 shields.io 之類會自動抓授權的徽章", "shields.io" not in t and "badge" not in t.lower())
         check(f"{label}：連到完整授權檔", "(app/THIRD_PARTY_NOTICES.md)" in t)
         check(f"{label}：不寫已經拿掉的 NLLB", "NLLB" not in t)
@@ -89,7 +102,7 @@ def section_readme():
               and "teams-live-translator/releases" not in t)
     import secret_scan
 
-    hits = secret_scan.scan_text(en) + secret_scan.scan_text(zh)
+    hits = [h for t in texts.values() for h in secret_scan.scan_text(t)]
     check("README 沒有金鑰、信箱、使用者路徑", not hits, hits)
 
 

@@ -14,6 +14,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import List
 
+from . import bidi
+
 MODES = ("bilingual", "translation", "original")
 MIN_DURATION_S = 1.2
 MAX_TXT_DURATION_S = 6.0
@@ -158,8 +160,9 @@ def _lines_for(e: SubtitleEntry, mode: str, include_speaker: bool) -> List[str]:
     else:
         lines = [x for x in (tr, orig) if x]
     if include_speaker and e.speaker and lines:
-        lines[0] = f"【{e.speaker}】{lines[0]}"
-    return lines
+        # 阿拉伯文：名字後面加一個看不見的 RLM，不然英文名字會跟句首的英文品牌名黏在一起、括號也亂掉（用 libass 畫出來看到的）
+        lines[0] = f"【{e.speaker}】{bidi.RLM if bidi.is_rtl(lines[0]) else ''}{lines[0]}"
+    return [bidi.wrap_line(x) for x in lines]  # v4.0.11 阿拉伯文：標點和講者名要在對的那一邊
 
 
 def _srt_time(t: float) -> str:

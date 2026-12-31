@@ -33,6 +33,7 @@ from __future__ import annotations
 import ctypes
 import math
 import os
+import re
 import threading
 import zlib
 from pathlib import Path
@@ -178,9 +179,21 @@ def max_tokens_for(n_samples: int) -> int:
     return int(TOKENS_BASE + TOKENS_PER_S * n_samples / SR)
 
 
+def _one_byte_brahmic(text: str) -> str:
+    """印地、孟加拉、泰、寮文這一區（U+0900–U+0EFF）的字換成一個位元組的字。UTF-8 一個字三個位元組、前兩個幾乎都一樣，
+    正常的長句壓縮比就會超過 2.4（FLEURS 泰文 349 句有 14 句），整句被當成卡在重複丟掉。"""
+    return "".join(chr(ord(c) & 0x7F) if 0x0900 <= ord(c) <= 0x0EFF else c for c in text)
+
+
+def multi_byte_script(text: str) -> bool:
+    """文字以 _one_byte_brahmic 換算的那幾種文字為主。"""
+    n = sum(0x0900 <= ord(c) <= 0x0EFF for c in text)
+    return n > 0.5 * len(re.sub(r"\s+", "", text))
+
+
 def compression_ratio(text: str) -> float:
     """文字長度 ÷ 壓縮後長度（OpenAI Whisper 判斷「卡在重複」的算法）：正常句子約 1，「曲 曲 曲 曲…」這種會到 5 以上。"""
-    raw = text.encode("utf-8")
+    raw = _one_byte_brahmic(text).encode("utf-8")
     return len(raw) / len(zlib.compress(raw)) if raw else 0.0
 
 

@@ -1,6 +1,6 @@
 ﻿; 完整安裝檔（setup.iss）和更新檔（setup_patch.iss）共用：名稱、關掉開著的程式、裝完或失敗後重開。
 #define MyAppName "譯活 EvoInterpreter"
-#define MyAppVersion "4.0.10"
+#define MyAppVersion "4.0.11"
 #define MyAppPublisher "EvoInterpreter"
 #define MyAppCopyright "Copyright (C) 2026 Ghost3995"
 #define MyAppURL "https://github.com/Ghost3995/evointerpreter"

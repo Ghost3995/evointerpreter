@@ -7706,6 +7706,7 @@ class OverlayBridge(QObject):
             self._detected_lang = lang.upper()
             self._cfg.save()
             self.config_updated.emit(copy.deepcopy(self._cfg))
+            self._weak_lang_check(lang)
             self.prefsChanged.emit()
             self.state_changed.emit()
 
@@ -8579,6 +8580,8 @@ class OverlayBridge(QObject):
     def _igpu_hint_check(self) -> None:
         from . import igpu_asr
 
+        self._weak_lang_check(self._cfg.source_language)
+
         cfg = self._cfg
         want = ""
         if cfg.asr_provider == "local_whisper" and cfg.whisper_compute_type != "ultra_low_mem":
@@ -8597,6 +8600,22 @@ class OverlayBridge(QObject):
             if want:
                 _log.info("ASR acceleration pack hint shown (%s)", want)
             self.state_changed.emit()
+
+    WEAK_LANG_TEXT = {
+        "ar": "目前的語音模型聽阿拉伯文常常聽錯，譯文也會跟著錯。要聽得準，請在有 NVIDIA 顯示卡的電腦上用 large-v3-turbo，或到設定改用雲端辨識",
+        "th": "目前的語音模型聽泰文常常聽錯，譯文也會跟著錯。要聽得準，請在有 NVIDIA 顯示卡的電腦上用 large-v3-turbo，或到設定改用雲端辨識",
+    }
+
+    def _weak_lang_check(self, lang: str) -> bool:
+        """v4.0.11：開始監聽了，來源（或自動偵測聽到的）是阿拉伯文或泰文、語音模型又小 → 提醒一次聽不準。只講，不改設定（U1）。"""
+        from .vad_asr import weak_asr_language
+
+        langs = [lang, self._cfg.target_language] if two_way.is_two_way(self._cfg) else [lang]  # 雙向對話：我說的是目標語言
+        for low in (str(x or "").lower() for x in langs):
+            text = self.WEAK_LANG_TEXT.get(low)
+            if text and self._is_running and not self._disposed and weak_asr_language(low, self._backend_info, self._cfg):
+                return self.show_notice("weak_lang", text)
+        return False
 
     # ---- v3.47 通知列（資源及格線、本機 LLM 沒開）----
     NOTICE_ACTIONS = {"prepare_failed": "再試一次", "resource": "改成省資源設定", "llm_down": "改用智慧自動", "crashed": "回報問題", "hotkey": "換成沒被占用的組合",
@@ -8624,7 +8643,8 @@ class OverlayBridge(QObject):
         if shown:
             _log.info("Speaker sensitivity hint shown (Teams call, sensitivity high)")
         return shown
-    NOTICE_DISMISS = {"crashed": "知道了", "update_failed": "知道了", "settings_broken": "知道了", "model_replaced": "知道了", "prepare_failed": "知道了", "whats_new": "知道了", "deck_done": "知道了"}
+    NOTICE_DISMISS = {"crashed": "知道了", "update_failed": "知道了", "settings_broken": "知道了", "model_replaced": "知道了", "prepare_failed": "知道了", "whats_new": "知道了", "deck_done": "知道了",
+                      "weak_lang": "知道了"}
 
     def _on_power_kind(self, kind: str) -> None:
         """v3.55：插拔電源（WM_POWERBROADCAST PBT_APMPOWERSTATUSCHANGE，事件驅動，不輪詢）。每個頂層視窗都會收到，重複呼叫沒關係。"""
@@ -9433,6 +9453,8 @@ class OverlayBridge(QObject):
     def on_subtitle_update(self, item: SubtitleItem) -> None:
         if lang_badge_should_follow(item, self._cfg.source_language):
             self._detected_lang = (item.language or "auto").upper()
+            if item.is_final and self._cfg.source_language == "auto":
+                self._weak_lang_check(item.language)
         if item.is_final and self._error_status and self._status_text == self._error_status and translation_ok(item):
             # v3.71.1 (#85)：一句翻譯失敗的警告，下一句翻好了就拿掉（以前會一直掛到下次有別的狀態，隔天還在）
             self._status_text = self._status_before_error

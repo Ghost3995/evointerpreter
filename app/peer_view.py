@@ -16,7 +16,7 @@ from PySide6.QtCore import QRect, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QFontMetrics, QGuiApplication, QPainter
 from PySide6.QtWidgets import QWidget
 
-from . import two_way
+from . import bidi, two_way
 
 FAIL_PREFIX = "（翻譯失敗"  # pipeline 在翻譯出錯時放進譯文欄的說明，不是譯文
 KEEP_LINES = 40
@@ -29,6 +29,7 @@ FONT_LATIN = "Segoe UI"
 FONTS_ZH = ("Microsoft JhengHei UI", "Microsoft YaHei UI", "Yu Gothic UI", "Malgun Gothic")
 FONTS_JA = ("Yu Gothic UI", "Meiryo", "Microsoft JhengHei UI")
 FONTS_KO = ("Malgun Gothic", "Microsoft JhengHei UI")
+FONTS_AR = ("Segoe UI", "Tahoma", "Arial")
 MIN_PX, MAX_PX = 16, 96
 ROWS_PER_SENTENCE = 2  # 估字級時一句預留幾行
 MARGIN = 18
@@ -145,7 +146,9 @@ class PeerFeed:
 
 
 def families_for(text: str) -> List[str]:
-    """這句話用哪幾個字型（依序找字）：有假名＝日文、有諺文＝韓文，其餘照中文。"""
+    """這句話用哪幾個字型（依序找字）：有假名＝日文、有諺文＝韓文、以阿拉伯文為主＝阿拉伯文，其餘照中文。"""
+    if bidi.is_rtl(text):
+        return [*FONTS_AR, *FONTS_ZH]
     if any("぀" <= c <= "ヿ" for c in text):
         return [FONT_LATIN, *FONTS_JA]
     if any("가" <= c <= "힣" for c in text):
@@ -299,6 +302,8 @@ class PeerWindow(QWidget):
         y = self.height() - MARGIN - _total([h for _t, h in rows], px)  # 靠下排：最新一句貼著下緣
         for i, (text, h) in enumerate(rows):
             p.setFont(_font(px, text))
+            # QPainter 不看文字自己的方向，只看這個設定（預設由左到右：阿拉伯文的句點會跑到右邊、詞的順序會反）
+            p.setLayoutDirection(Qt.LayoutDirection.RightToLeft if bidi.is_rtl(text) else Qt.LayoutDirection.LeftToRight)
             p.setPen(FG_NEW if i == len(rows) - 1 else FG_OLD)
             p.drawText(QRect(MARGIN, y, w, h), WRAP_FLAGS, text)
             y += h + gap

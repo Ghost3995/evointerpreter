@@ -155,9 +155,14 @@
   "例如：EVT、PCB、人名、產品代號": "Contoh: EVT, PCB, nama, kode produk",
   "依電腦等級一次套用建議設定（辨識模型、GPU/CPU、原文更新週期、停頓、聲紋與 OCR、字體自適應模式），": "Melakukan pengaturan yang direkomendasikan untuk tingkat PC Anda dalam satu langkah (model bicara, GPU/CPU, pembaruan teks asli, hentikan, sidik suara dan OCR, mode sesuaikan otomatis font),",
   "俄文": "Rusia",
+  "阿拉伯文": "Arab",
+  "阿文": "Arab",
   "俄文 (Русский)": "Rusia (Русский)",
+  "阿拉伯文 (العربية)": "Arab (العربية)",
   "俄文 RU": "Rusia RU",
+  "阿文 AR": "Arab AR",
   "俄文 → 英文": "Rusia → Inggris",
+  "阿拉伯文 → 英文": "Arab → Inggris",
   "保守（低：單人說長句不易誤切）": "Konservatif (rendah: kalimat tunggal dengan satu pembicara jarang dipisahkan)",
   "保留原文": "Tinggalkan teks asli",
   "個別微調（獨立設定工具列、原文、譯文、狀態列與選單字體）": "Individu (atur bilah alat, teks asli, terjemahan, bilah status, dan font menu secara terpisah)",
@@ -516,6 +521,7 @@
   "英文 (English)": "Bahasa Inggris (Inggris)",
   "英文 EN": "Inggris EN",
   "英文 → 俄文": "Inggris → Rusia",
+  "英文 → 阿拉伯文": "Bahasa Inggris → Bahasa Arab",
   "英文 → 印尼文": "Bahasa Inggris → Bahasa Indonesia",
   "英文 → 德文": "Inggris → Jerman",
   "英文 → 日文": "Bahasa Inggris → Bahasa Jepang",
@@ -1741,7 +1747,11 @@
   "請先下載「🧠 AI 高品質離線翻譯（Hy-MT3）」（要有 NVIDIA 顯示卡）": "Unduh dulu 🧠 terjemahan offline AI (Hy-MT3) (perlu kartu grafis NVIDIA)",
   "這個語言方向沒有小型離線包。要在斷網時翻譯，請勾選下面的 AI 高品質離線翻譯。": "Tidak ada paket offline kecil untuk arah bahasa ini. Untuk menerjemahkan tanpa internet, centang terjemahan offline AI berkualitas tinggi di bawah.",
   "這個語言方向沒有小型離線包；斷網時會用已安裝的 AI 高品質離線翻譯。": "Tidak ada paket offline kecil untuk arah bahasa ini; tanpa internet, terjemahan offline AI yang terpasang akan dipakai.",
-  "設定檔壞掉了，已換成預設值。翻譯先只用這台電腦上的，文字不會送到網路上；要用線上翻譯，請到 ⚙ 設定改": "File pengaturan rusak, jadi pengaturan bawaan dipakai. Untuk sementara hanya terjemahan di komputer ini yang dipakai dan teks tidak dikirim ke internet; untuk memakai terjemahan online, ubah di ⚙ Pengaturan"
+  "設定檔壞掉了，已換成預設值。翻譯先只用這台電腦上的，文字不會送到網路上；要用線上翻譯，請到 ⚙ 設定改": "File pengaturan rusak, jadi pengaturan bawaan dipakai. Untuk sementara hanya terjemahan di komputer ini yang dipakai dan teks tidak dikirim ke internet; untuk memakai terjemahan online, ubah di ⚙ Pengaturan",
+  "搭配「英→繁中」即阿翻繁中": "Gabungkan dengan \"EN→Tionghoa Tradisional\" untuk Arab → Tionghoa Tradisional",
+  "LLM 輸出夾帶阿拉伯文（目標不是阿拉伯文）": "Keluaran LLM berisi teks Arab (bahasa tujuan bukan Arab)",
+  "目前的語音模型聽阿拉伯文常常聽錯，譯文也會跟著錯。要聽得準，請在有 NVIDIA 顯示卡的電腦上用 large-v3-turbo，或到設定改用雲端辨識": "Model suara saat ini sering salah mendengar bahasa Arab, jadi terjemahannya juga ikut salah. Agar akurat, gunakan large-v3-turbo di PC dengan kartu grafis NVIDIA, atau beralih ke pengenalan cloud di Pengaturan",
+  "目前的語音模型聽泰文常常聽錯，譯文也會跟著錯。要聽得準，請在有 NVIDIA 顯示卡的電腦上用 large-v3-turbo，或到設定改用雲端辨識": "Model suara saat ini sering salah mendengar bahasa Thailand, jadi terjemahannya juga ikut salah. Agar akurat, gunakan large-v3-turbo di PC dengan kartu grafis NVIDIA, atau beralih ke pengenalan cloud di Pengaturan"
  },
  "templates": [
   [
@@ -3122,6 +3132,7 @@
   "印尼文": "ID",
   "葡文": "PT",
   "義文": "IT",
-  "俄文": "RU"
+  "俄文": "RU",
+  "阿文": "AR"
  }
 }

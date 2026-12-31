@@ -13,7 +13,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 
 import httpx
 
-from . import cuda_pack, igpu_asr, local_mt, pack_switch, perf, term_dicts, voice_out
+from . import bidi, cuda_pack, igpu_asr, local_mt, pack_switch, perf, term_dicts, voice_out
 from .config import OFFLINE_MODELS_DIR
 from .diagnostics import get_logger
 from .zh_script import to_traditional_tw
@@ -157,6 +157,8 @@ OFFLINE_PACK_CATALOG: Tuple[OfflinePackSpec, ...] = (
     OfflinePackSpec("en_it", "英文 → 義大利文", "en", "it", 83.6, "argos", "https://argos-net.com/v1/translate-en_it-1_0.argosmodel", ""),
     OfflinePackSpec("ru_en", "俄文 → 英文", "ru", "en", 149.0, "argos", "https://argos-net.com/v1/translate-ru_en-1_9.argosmodel", ""),
     OfflinePackSpec("en_ru", "英文 → 俄文", "en", "ru", 186.7, "argos", "https://argos-net.com/v1/translate-en_ru-1_9.argosmodel", ""),
+    OfflinePackSpec("ar_en", "阿拉伯文 → 英文", "ar", "en", 78.1, "argos", "https://argos-net.com/v1/translate-ar_en-1_0.argosmodel", "搭配「英→繁中」即阿翻繁中"),
+    OfflinePackSpec("en_ar", "英文 → 阿拉伯文", "en", "ar", 84.4, "argos", "https://argos-net.com/v1/translate-en_ar-1_0.argosmodel", ""),
 )
 
 _PACK_BY_ID: Dict[str, OfflinePackSpec] = {p.pack_id: p for p in OFFLINE_PACK_CATALOG}
@@ -268,6 +270,8 @@ def _to_argos_code(code: str, text_hint: str = "") -> str:
             return "ko"
         if re.search(r"[\u4e00-\u9fff]", text_hint):
             return "zt"
+        if bidi.looks_arabic(text_hint):
+            return "ar"
         return "en"
     if c.lower() in ("zh-tw", "zh_tw", "zt", "zh-hant"):
         return "zt"

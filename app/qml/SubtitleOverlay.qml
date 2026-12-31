@@ -118,7 +118,8 @@ Window {
         { text: rootWin.tx("印尼 ID"), value: "id" },
         { text: rootWin.tx("葡文 PT"), value: "pt" },
         { text: rootWin.tx("義文 IT"), value: "it" },
-        { text: rootWin.tx("俄文 RU"), value: "ru" }
+        { text: rootWin.tx("俄文 RU"), value: "ru" },
+        { text: rootWin.tx("阿文 AR"), value: "ar" }
     ]
     readonly property var mDstLangs: [
         { text: rootWin.tx("繁體中文"), value: "zh-TW" },
@@ -134,7 +135,8 @@ Window {
         { text: "Indonesia", value: "id" },
         { text: "Português", value: "pt" },
         { text: "Italiano", value: "it" },
-        { text: "Русский", value: "ru" }
+        { text: "Русский", value: "ru" },
+        { text: "العربية", value: "ar" }
     ]
     readonly property var mEngines: [
         { text: rootWin.tx("智慧自動"), value: "auto_best" },
@@ -175,6 +177,21 @@ Window {
         var f = cTextPrimary, d = cSecondary, da = isLightSkin ? 0.55 : 0.45
         w = Math.max(0, Math.min(1, w))
         return argbHex(Qt.rgba(f.r + (d.r - f.r) * w, f.g + (d.g - f.g) * w, f.b + (d.b - f.b) * w, 1), 1.0 + (da - 1.0) * w)
+    }
+
+    // v4.0.11 阿拉伯文（由右到左）：規則跟 app/bidi.py 的 is_rtl 相同（tests/test_arabic.py 拿同一批例子對照）。
+    // 一行的方向看第一個有方向的字：前面加了 [講者]、或句子用英文品牌名開頭，句點和「⋯」就跑到錯的那一邊，
+    // 所以由右到左的行最前面加一個看不見的 RLM（U+200F）。
+    function isRtl(s) {
+        if (!s) return false
+        var r = String(s).match(/[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]/g)
+        if (!r) return false
+        var rtl = 0, other = 0
+        for (var ch of String(s)) {
+            if (/[\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0750-\u077F\u0870-\u0887\u08A0-\u08C9\uFB1D-\uFDFB\uFE70-\uFEFC]/.test(ch)) rtl++
+            else if (ch.toLowerCase() !== ch.toUpperCase() || /[\u0E00-\u0E3A\u0E40-\u0E46\u3041-\u30FF\u3400-\u9FFF\uAC00-\uD7AF]/.test(ch)) other++
+        }
+        return rtl > 0 && rtl >= other
     }
 
     function escapeStyled(s) {
@@ -653,12 +670,13 @@ Window {
         property string plain: ""
         property int px: 14
         property bool bold: false
+        property bool rtl: false
         // 高度用自己排出來的字高（不跟底下那行字的版面高度綁：版面晚一個畫面才更新時反白層才不會被截掉）
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
         height: contentHeight
-        text: plain
+        text: (rtl && plain.length > 0 ? "\u200f" : "") + plain
         textFormat: TextEdit.PlainText
         readOnly: true
         selectByMouse: true
@@ -673,7 +691,7 @@ Window {
         font.pixelSize: px
         font.bold: bold
         wrapMode: TextEdit.WordWrap
-        horizontalAlignment: rootWin.isCinema ? TextEdit.AlignHCenter : TextEdit.AlignLeft
+        horizontalAlignment: rootWin.isCinema ? TextEdit.AlignHCenter : (rtl ? TextEdit.AlignRight : TextEdit.AlignLeft)
         cursorDelegate: Item {}
         function overGlyph(x, y) {
             if (!enabled || !visible || !src.visible || length === 0 || x < 0 || y < 0 || x > width || y > height)
@@ -684,7 +702,7 @@ Window {
             return Math.abs(x - r.x) <= Math.max(4, font.pixelSize * 0.62)
         }
         containmentMask: QtObject { function contains(p: point): bool { return selEd.overGlyph(p.x, p.y) } }
-        onSelectedTextChanged: if (selectedText.length > 0) rootWin.lookupText = selectedText
+        onSelectedTextChanged: if (selectedText.length > 0) rootWin.lookupText = selectedText.replace(/\u200f/g, "")
     }
 
     // --- 共用 1% 透視度滑桿元件（主視窗與電影字幕工具列共用，各自記憶模式透視值） ---
@@ -3486,29 +3504,34 @@ Window {
                                 }
                                 NumberAnimation { id: guideAnim; target: cardOrigText; property: "guideShown"; easing.type: Easing.Linear
                                                   onFinished: cardOrigText.guideStep() }
+                                readonly property bool rtl: rootWin.isRtl(original)
+                                readonly property string mark: rtl ? "\u200f" : ""
                                 readonly property real guideFrac: guideShown - Math.floor(guideShown)
                                 readonly property bool guide: bridge.sourceReadingGuide && guideTimed && guideShown > 0 && (isLive || guideShown < original.length)
                                 textFormat: guide ? Text.StyledText : Text.PlainText
                                 text: guide
-                                      ? ("<font color='" + rootWin.guideDimColor + "'>" + rootWin.escapeStyled(original.substring(0, guideAt)) + "</font>"
+                                      ? (mark + "<font color='" + rootWin.guideDimColor + "'>" + rootWin.escapeStyled(original.substring(0, guideAt)) + "</font>"
                                          + (guideAt < original.length
                                             ? ("<font color='" + rootWin.guideMix(guideFrac) + "'>" + rootWin.escapeStyled(original.charAt(guideAt)) + "</font>"
                                                + "<font color='" + rootWin.guideFreshColor + "'>" + rootWin.escapeStyled(original.substring(guideAt + 1)) + "</font>")
                                             : ""))
-                                      : original
+                                      : (mark + original)
                                 color: isLive ? rootWin.cSecondary : rootWin.cTextSecondary
                                 style: useHalo ? Text.Outline : Text.Normal
                                 styleColor: rootWin.isLightSkin ? "#FFFFFF" : "#000000"
                                 font.family: bridge.subtitleFontFamily
                                 font.pixelSize: rootWin.activeFontOrig
-                                horizontalAlignment: rootWin.isCinema ? Text.AlignHCenter : Text.AlignLeft  // v3.24 U24：電影模式置中（擺視窗有參考點），一般模式靠左；一行放得下才不換行
+                                horizontalAlignment: rootWin.isCinema ? Text.AlignHCenter : (rtl ? Text.AlignRight : Text.AlignLeft)  // v3.24 U24：電影模式置中（擺視窗有參考點），一般模式靠左（v4.0.11 阿拉伯文靠右）；一行放得下才不換行
                                 wrapMode: Text.WordWrap
-                                SelText { id: selOrig; objectName: "selOriginal"; plain: original; px: rootWin.activeFontOrig }
+                                SelText { id: selOrig; objectName: "selOriginal"; plain: original; rtl: cardOrigText.rtl; px: rootWin.activeFontOrig }
                             }
 
                             Text {
+                                id: cardTrText
                                 objectName: "cardTranslation"
                                 Layout.fillWidth: true
+                                readonly property bool rtl: rootWin.isRtl(translation + pending)
+                                readonly property string mark: rtl ? "\u200f" : ""
                                 // v3.14：已定稿的譯文白字（cTextPrimary），尾段預翻譯與「⋯」橘字
                                 readonly property string liveColor: rootWin.isLightSkin ? rootWin.cAccent : "#FBBF24"
                                 readonly property string rawTr: isLive
@@ -3526,19 +3549,20 @@ Window {
                                       ? ("<font color='" + speakerColor + "'><b>[" + rootWin.escapeStyled(rootWin.tx(speakerName)) + "]</b></font> ")
                                       : ""
                                 textFormat: (rootWin.isCinema || isLive) ? Text.StyledText : Text.PlainText
-                                text: isLive ? (inlineSpk + liveHtml) : (rootWin.isCinema ? (inlineSpk + rootWin.escapeStyled(rawTr)) : rawTr)
+                                text: mark + (isLive ? (inlineSpk + liveHtml) : (rootWin.isCinema ? (inlineSpk + rootWin.escapeStyled(rawTr)) : rawTr))
                                 color: rootWin.cTextPrimary
                                 style: useHalo ? Text.Outline : Text.Normal
                                 styleColor: rootWin.isLightSkin ? "#FFFFFF" : "#000000"
                                 font.family: bridge.subtitleFontFamily
                                 font.pixelSize: rootWin.activeFontZh
                                 font.bold: true
-                                horizontalAlignment: rootWin.isCinema ? Text.AlignHCenter : Text.AlignLeft  // v3.24 U24：電影模式置中（擺視窗有參考點），一般模式靠左；一行放得下才不換行
+                                horizontalAlignment: rootWin.isCinema ? Text.AlignHCenter : (rtl ? Text.AlignRight : Text.AlignLeft)  // v3.24 U24：電影模式置中（擺視窗有參考點），一般模式靠左（v4.0.11 阿拉伯文靠右）；一行放得下才不換行
                                 wrapMode: Text.WordWrap
                                 // 反白用的純文字＝畫面上的字（電影模式前面的 [講者]、未定稿的橘字與「⋯」都算在內，位置才對得上）
                                 SelText {
                                     id: selTr
                                     objectName: "selTranslation"
+                                    rtl: cardTrText.rtl
                                     px: rootWin.activeFontZh
                                     bold: true
                                     plain: (rootWin.isCinema && bridge.showSpeakerName && speakerName.length > 0 ? "[" + rootWin.tx(speakerName) + "] " : "")

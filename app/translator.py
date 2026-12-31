@@ -14,9 +14,9 @@ from urllib.parse import urlsplit, urlunsplit
 import httpx
 
 from .config import ONLINE_SERVICES, PROVIDER_PRESETS, TARGET_LANGUAGES, AppConfig
-from . import cloud_models, learning
+from . import bidi, cloud_models, learning
 from .diagnostics import get_logger
-from .local_mt import STATE_IDLE, STATE_STARTING, HymtUnavailable, PreviewCancelled, cancellable, current_stream, partial_view, streaming
+from .local_mt import STATE_IDLE, STATE_STARTING, HymtUnavailable, PreviewCancelled, arabic_left, cancellable, current_stream, partial_view, streaming
 from .offline_nmt import HYMT_LABEL, OfflineNmtManager, OfflinePackMissingError
 from .zh_script import has_english_clause, to_simplified, to_traditional_tw
 
@@ -145,6 +145,8 @@ def _guess_source_lang(text: str) -> str:
         return "ko"
     if re.search(r"[\u4e00-\u9fff]", text):
         return "zh-TW"
+    if bidi.looks_arabic(text):
+        return "ar"
     return "en"
 
 
@@ -210,6 +212,11 @@ def wrong_target_language(out: str, source: str, dst_lang: str) -> str:
         foreign = [ch for ch in out if (_OUT_HAN_RE.match(ch) or _OUT_KANA_RE.match(ch) or _OUT_HANGUL_RE.match(ch)) and ch not in source]
         if foreign or (dense and (han + kana + hangul) / dense > 0.3):
             return "LLM 輸出夾帶中日韓文字（目標不是中日韓）"
+    if dst == "ar":
+        if not bidi.arabic_letters(out) and len(re.findall(r"[A-Za-z]{2,}", out)) >= 3:
+            return "LLM 輸出沒有翻成目標語言（整句英文）"
+    elif arabic_left(out):
+        return "LLM 輸出夾帶阿拉伯文（目標不是阿拉伯文）"
     return ""
 
 

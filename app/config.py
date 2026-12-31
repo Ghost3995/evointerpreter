@@ -16,7 +16,7 @@ from . import cloud_models, safe_file
 
 _log = logging.getLogger("tlt.config")
 
-APP_VERSION = "4.0.10"
+APP_VERSION = "4.0.11"
 # 4.0：中文「譯活」、英文 EvoInterpreter、簡稱 EI；取代含 Microsoft 商標的舊名 Teams Live Translator
 WINDOW_TITLE = "譯活 EvoInterpreter"  # 字幕視窗標題（QML 寫同一個字，刻意不翻譯：靠它認出自己的視窗）
 OWN_TITLES = (WINDOW_TITLE, "Teams 即時翻譯字幕")  # 舊名留著：還沒移除的 3.x 開著時也要認得
@@ -174,6 +174,7 @@ SOURCE_LANGUAGES: list[tuple[str, str]] = [
     ("pt", "葡萄牙文 (Português)"),
     ("it", "義大利文 (Italiano)"),
     ("ru", "俄文 (Русский)"),
+    ("ar", "阿拉伯文 (العربية)"),
 ]
 
 TARGET_LANGUAGES: list[tuple[str, str]] = [
@@ -191,6 +192,7 @@ TARGET_LANGUAGES: list[tuple[str, str]] = [
     ("pt", "葡萄牙文 (Português)"),
     ("it", "義大利文 (Italiano)"),
     ("ru", "俄文 (Русский)"),
+    ("ar", "阿拉伯文 (العربية)"),
 ]
 
 TARGET_SHORT_LABELS: Dict[str, str] = {
@@ -208,6 +210,7 @@ TARGET_SHORT_LABELS: Dict[str, str] = {
     "pt": "葡文",
     "it": "義文",
     "ru": "俄文",
+    "ar": "阿文",
 }
 
 ONLINE_SERVICES: Dict[str, str] = {

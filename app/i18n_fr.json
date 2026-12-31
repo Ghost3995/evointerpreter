@@ -155,9 +155,14 @@
   "例如：EVT、PCB、人名、產品代號": "p. ex. EVT, PCB, nom, code de produit",
   "依電腦等級一次套用建議設定（辨識模型、GPU/CPU、原文更新週期、停頓、聲紋與 OCR、字體自適應模式），": "Applique les paramètres recommandés pour votre niveau PC en un seul pas (modèle de parole, GPU/CPU, mise à jour du texte original, pause, empreinte vocale et OCR, mode ajustement automatique de polices),",
   "俄文": "Russe",
+  "阿拉伯文": "Arabe",
+  "阿文": "Arabe",
   "俄文 (Русский)": "Russe (Русский)",
+  "阿拉伯文 (العربية)": "Arabe (العربية)",
   "俄文 RU": "Russe RU",
+  "阿文 AR": "Arabe AR",
   "俄文 → 英文": "Russe → Anglais",
+  "阿拉伯文 → 英文": "Arabe → Anglais",
   "保守（低：單人說長句不易誤切）": "Conservateur (bas : les phrases à un locuteur longues et simples sont rarement divisées)",
   "保留原文": "Conserver l'original",
   "個別微調（獨立設定工具列、原文、譯文、狀態列與選單字體）": "Individuel (définir la barre d'outils, l'original, la traduction, la barre de statut et les polices du menu séparément)",
@@ -516,6 +521,7 @@
   "英文 (English)": "Anglais (anglais)",
   "英文 EN": "Anglais EN",
   "英文 → 俄文": "Anglais → Russe",
+  "英文 → 阿拉伯文": "Anglais → Arabe",
   "英文 → 印尼文": "Anglais → Indonésien",
   "英文 → 德文": "Anglais → Allemand",
   "英文 → 日文": "Anglais → Japonais",
@@ -1741,7 +1747,11 @@
   "請先下載「🧠 AI 高品質離線翻譯（Hy-MT3）」（要有 NVIDIA 顯示卡）": "Téléchargez d’abord 🧠 la traduction hors ligne par IA (Hy-MT3) (carte NVIDIA requise)",
   "這個語言方向沒有小型離線包。要在斷網時翻譯，請勾選下面的 AI 高品質離線翻譯。": "Aucun petit pack hors ligne pour ce sens de traduction. Pour traduire sans Internet, cochez ci-dessous la traduction hors ligne IA de haute qualité.",
   "這個語言方向沒有小型離線包；斷網時會用已安裝的 AI 高品質離線翻譯。": "Aucun petit pack hors ligne pour ce sens de traduction ; sans Internet, la traduction hors ligne IA installée est utilisée.",
-  "設定檔壞掉了，已換成預設值。翻譯先只用這台電腦上的，文字不會送到網路上；要用線上翻譯，請到 ⚙ 設定改": "Le fichier de paramètres était endommagé ; les paramètres par défaut sont utilisés. Pour l'instant, seule la traduction sur cet ordinateur est utilisée et aucun texte n'est envoyé sur Internet ; pour utiliser la traduction en ligne, changez-le dans ⚙ Paramètres"
+  "設定檔壞掉了，已換成預設值。翻譯先只用這台電腦上的，文字不會送到網路上；要用線上翻譯，請到 ⚙ 設定改": "Le fichier de paramètres était endommagé ; les paramètres par défaut sont utilisés. Pour l'instant, seule la traduction sur cet ordinateur est utilisée et aucun texte n'est envoyé sur Internet ; pour utiliser la traduction en ligne, changez-le dans ⚙ Paramètres",
+  "搭配「英→繁中」即阿翻繁中": "Associez avec \"EN→chinois trad.\" pour arabe → chinois trad.",
+  "LLM 輸出夾帶阿拉伯文（目標不是阿拉伯文）": "La sortie du LLM contenait de l’arabe (la langue cible n’est pas l’arabe)",
+  "目前的語音模型聽阿拉伯文常常聽錯，譯文也會跟著錯。要聽得準，請在有 NVIDIA 顯示卡的電腦上用 large-v3-turbo，或到設定改用雲端辨識": "Le modèle vocal actuel comprend souvent mal l’arabe, la traduction sera donc fausse aussi. Pour plus de précision, utilisez large-v3-turbo sur un PC avec une carte graphique NVIDIA, ou passez à la reconnaissance dans le cloud dans les paramètres",
+  "目前的語音模型聽泰文常常聽錯，譯文也會跟著錯。要聽得準，請在有 NVIDIA 顯示卡的電腦上用 large-v3-turbo，或到設定改用雲端辨識": "Le modèle vocal actuel comprend souvent mal le thaï, la traduction sera donc fausse aussi. Pour plus de précision, utilisez large-v3-turbo sur un PC avec une carte graphique NVIDIA, ou passez à la reconnaissance dans le cloud dans les paramètres"
  },
  "templates": [
   [
@@ -3122,6 +3132,7 @@
   "印尼文": "ID",
   "葡文": "PT",
   "義文": "IT",
-  "俄文": "RU"
+  "俄文": "RU",
+  "阿文": "AR"
  }
 }

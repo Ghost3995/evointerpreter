@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 from xml.sax.saxutils import escape
 
+from . import bidi
 from . import subtitle_export as se
 from .zh_script import to_simplified
 
@@ -295,16 +296,17 @@ _STYLES = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xm
 
 
 def _run(text: str, bold: bool = False, color: str = "", size: int = 0) -> str:
-    props = ("<w:b/>" if bold else "") + (f'<w:color w:val="{color}"/>' if color else "") + (f'<w:sz w:val="{size}"/>' if size else "")
+    rtl = bidi.is_rtl(text)  # v4.0.11 阿拉伯文：Word 要另外標 w:rtl，粗體、字級也有自己的一份（bCs、szCs）
+    props = (("<w:b/>" + ("<w:bCs/>" if rtl else "") if bold else "") + (f'<w:color w:val="{color}"/>' if color else "")
+             + (f'<w:sz w:val="{size}"/>' + (f'<w:szCs w:val="{size}"/>' if rtl else "") if size else "") + ("<w:rtl/>" if rtl else ""))
     rpr = f"<w:rPr>{props}</w:rPr>" if props else ""
     return f'<w:r>{rpr}<w:t xml:space="preserve">{escape(text)}</w:t></w:r>'
 
 
 def _para(runs: str, style: str = "", after: int = -1) -> str:
-    ppr = ""
-    if style or after >= 0:
-        ppr = "<w:pPr>" + (f'<w:pStyle w:val="{style}"/>' if style else "") + (f'<w:spacing w:after="{after}"/>' if after >= 0 else "") + "</w:pPr>"
-    return f"<w:p>{ppr}{runs}</w:p>"
+    ppr = ((f'<w:pStyle w:val="{style}"/>' if style else "") + ("<w:bidi/>" if "<w:rtl/>" in runs else "")
+           + (f'<w:spacing w:after="{after}"/>' if after >= 0 else ""))
+    return f"<w:p>{f'<w:pPr>{ppr}</w:pPr>' if ppr else ''}{runs}</w:p>"
 
 
 def entry_paras(entries: List[se.SubtitleEntry], mode: str = "bilingual", timestamps: bool = True,

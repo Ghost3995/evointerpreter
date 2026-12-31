@@ -269,8 +269,9 @@ def section_cinema_left():
         block = qml[qml.index(f'objectName: "{name}"'):]
         block = block[: block.index("wrapMode:") + 40]
         al = [ln.strip() for ln in block.splitlines() if "horizontalAlignment" in ln]
-        check(f"{name} 電影模式置中、一般模式靠左",
-              bool(al) and al[0].startswith("horizontalAlignment: rootWin.isCinema ? Text.AlignHCenter : Text.AlignLeft"), al)
+        # 阿拉伯文由右到左、一般模式靠右；其他語言還是靠左（真的畫出來的位置在 test_arabic.py F）
+        check(f"{name} 電影模式置中、一般模式靠左（只有由右到左的文字靠右）",
+              bool(al) and al[0].startswith("horizontalAlignment: rootWin.isCinema ? Text.AlignHCenter : (rtl ? Text.AlignRight : Text.AlignLeft)"), al)
         check(f"{name} 放不下才換行（WordWrap）", "wrapMode: Text.WordWrap" in block, block[-80:])
 
 
